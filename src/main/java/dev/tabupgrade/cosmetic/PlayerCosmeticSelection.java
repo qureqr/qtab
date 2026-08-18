@@ -3,7 +3,16 @@ package dev.tabupgrade.cosmetic;
 import java.util.Locale;
 
 /** UUID-associated player choice; authorization is deliberately checked elsewhere. */
-public record PlayerCosmeticSelection(String backgroundId, String prefixId, String suffixId) {
+public record PlayerCosmeticSelection(
+        String backgroundId,
+        String prefixId,
+        String suffixId,
+        boolean animationsEnabled
+) {
+    public PlayerCosmeticSelection(String backgroundId, String prefixId, String suffixId) {
+        this(backgroundId, prefixId, suffixId, true);
+    }
+
     public PlayerCosmeticSelection {
         backgroundId = normalize(backgroundId);
         prefixId = normalize(prefixId);
@@ -24,10 +33,14 @@ public record PlayerCosmeticSelection(String backgroundId, String prefixId, Stri
 
     public PlayerCosmeticSelection with(CosmeticType type, String cosmeticId) {
         return switch (type) {
-            case BACKGROUND -> new PlayerCosmeticSelection(cosmeticId, prefixId, suffixId);
-            case PREFIX -> new PlayerCosmeticSelection(backgroundId, cosmeticId, suffixId);
-            case SUFFIX -> new PlayerCosmeticSelection(backgroundId, prefixId, cosmeticId);
+            case BACKGROUND -> new PlayerCosmeticSelection(cosmeticId, prefixId, suffixId, animationsEnabled);
+            case PREFIX -> new PlayerCosmeticSelection(backgroundId, cosmeticId, suffixId, animationsEnabled);
+            case SUFFIX -> new PlayerCosmeticSelection(backgroundId, prefixId, cosmeticId, animationsEnabled);
         };
+    }
+
+    public PlayerCosmeticSelection withAnimationsEnabled(boolean enabled) {
+        return new PlayerCosmeticSelection(backgroundId, prefixId, suffixId, enabled);
     }
 
     private static String normalize(String value) {

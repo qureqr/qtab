@@ -21,6 +21,7 @@ import java.util.stream.Stream;
 public final class QChatCommand implements CommandExecutor, TabCompleter {
     private static final List<String> ADMIN_SUBCOMMANDS =
             List.of("reload", "refresh", "debug", "debugstyle");
+    private static final List<String> ANIMATION_VALUES = List.of("on", "off");
 
     private final TabUpgradePlugin plugin;
 
@@ -38,6 +39,9 @@ public final class QChatCommand implements CommandExecutor, TabCompleter {
         boolean qchatCommand = command.getName().equalsIgnoreCase("qchat");
         if (qchatCommand && args.length == 0) {
             return openOwnMenu(sender);
+        }
+        if (qchatCommand && args.length >= 1 && args[0].equalsIgnoreCase("animations")) {
+            return animations(sender, args);
         }
         if (qchatCommand && args.length == 1 && !isAdminSubcommand(args[0])) {
             return openTargetMenu(sender, args[0]);
@@ -159,6 +163,37 @@ public final class QChatCommand implements CommandExecutor, TabCompleter {
                 "Временный стиль применён до выхода, /qchat reload или выбора оформления в меню.");
     }
 
+    private boolean animations(CommandSender sender, String[] args) {
+        if (!hasPermission(sender, "qchat.use")) {
+            error(sender, "Недостаточно прав: qchat.use");
+            return true;
+        }
+        if (!(sender instanceof Player player)) {
+            error(sender, "Переключать анимации можно только из игры.");
+            return true;
+        }
+        if (args.length > 2) {
+            return usage(sender);
+        }
+
+        boolean enabled;
+        if (args.length == 1) {
+            enabled = !this.plugin.tabManager().animationsEnabled(player);
+        } else if (args[1].equalsIgnoreCase("on")) {
+            enabled = true;
+        } else if (args[1].equalsIgnoreCase("off")) {
+            enabled = false;
+        } else {
+            error(sender, "Использование: /qchat animations [on|off]");
+            return true;
+        }
+
+        this.plugin.tabManager().setAnimationsEnabled(player, enabled);
+        this.plugin.gui().refresh(player);
+        success(sender, "Glitch-анимации " + (enabled ? "включены." : "выключены."));
+        return true;
+    }
+
     private String unknownCosmetic(String background, String prefix, String suffix) {
         var cosmetics = this.plugin.configuration().cosmetics();
         if (!cosmetics.contains(CosmeticType.BACKGROUND, background)) {
@@ -177,6 +212,7 @@ public final class QChatCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(Component.text(
                 "/qchat — открыть своё меню\n"
                         + "/qchat <игрок> — изменить оформление онлайн-игрока\n"
+                        + "/qchat animations [on|off] — переключить glitch-анимации\n"
                         + "/qchat reload — перезагрузить плагин\n"
                         + "/qchat refresh [игрок] — обновить права и TAB\n"
                         + "/qchat debug <игрок> — показать диагностику\n"
@@ -232,18 +268,31 @@ public final class QChatCommand implements CommandExecutor, TabCompleter {
             @NotNull String alias,
             String[] args
     ) {
-        if (!hasPermission(sender, "qchat.admin")) {
-            return List.of();
-        }
         if (args.length == 1) {
-            Stream<String> values = ADMIN_SUBCOMMANDS.stream();
-            if (command.getName().equalsIgnoreCase("qchat") && sender instanceof Player) {
+            Stream<String> values = Stream.empty();
+            if (command.getName().equalsIgnoreCase("qchat") && hasPermission(sender, "qchat.use")) {
+                values = Stream.of("animations");
+            }
+            if (hasPermission(sender, "qchat.admin")) {
+                values = Stream.concat(values, ADMIN_SUBCOMMANDS.stream());
+            }
+            if (hasPermission(sender, "qchat.admin")
+                    && command.getName().equalsIgnoreCase("qchat") && sender instanceof Player) {
                 values = Stream.concat(values,
                         Bukkit.getOnlinePlayers().stream()
                                 .map(Player::getName)
                                 .map(name -> isAdminSubcommand(name) ? '"' + name + '"' : name));
             }
             return matches(args[0], values.distinct().toList());
+        }
+        if (command.getName().equalsIgnoreCase("qchat")
+                && args.length == 2
+                && args[0].equalsIgnoreCase("animations")
+                && hasPermission(sender, "qchat.use")) {
+            return matches(args[1], ANIMATION_VALUES);
+        }
+        if (!hasPermission(sender, "qchat.admin")) {
+            return List.of();
         }
         if (args.length == 2
                 && (args[0].equalsIgnoreCase("refresh") || args[0].equalsIgnoreCase("debug"))) {

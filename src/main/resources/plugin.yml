@@ -9,7 +9,7 @@ softdepend: [LuckPerms, TAB]
 commands:
   qchat:
     description: Открывает меню QChat или выполняет административные действия
-    usage: /qchat [игрок|reload|refresh|debug|debugstyle]
+    usage: /qchat [игрок|animations|reload|refresh|debug|debugstyle]
   customtab:
     description: Устаревший административный псевдоним команды QChat
     usage: /customtab <reload|refresh|debug> [игрок]

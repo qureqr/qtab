@@ -28,7 +28,8 @@ import java.util.regex.Pattern;
  */
 public final class YamlCosmeticStorage implements CosmeticStorage {
     private static final Pattern PLAYER = Pattern.compile("^\\s{2}([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}):\\s*$");
-    private static final Pattern FIELD = Pattern.compile("^\\s{4}(background|prefix|suffix):\\s*(.*?)\\s*$");
+    private static final Pattern FIELD = Pattern.compile(
+            "^\\s{4}(background|prefix|suffix|animations):\\s*(.*?)\\s*$");
 
     private final Path file;
     private final Object lock = new Object();
@@ -185,6 +186,7 @@ public final class YamlCosmeticStorage implements CosmeticStorage {
                     yaml.append("    background: \"").append(escape(selection.backgroundId())).append("\"\n");
                     yaml.append("    prefix: \"").append(escape(selection.prefixId())).append("\"\n");
                     yaml.append("    suffix: \"").append(escape(selection.suffixId())).append("\"\n");
+                    yaml.append("    animations: ").append(selection.animationsEnabled()).append("\n");
                 });
         return yaml.toString();
     }
@@ -253,6 +255,8 @@ public final class YamlCosmeticStorage implements CosmeticStorage {
         private boolean hasBackground;
         private boolean hasPrefix;
         private boolean hasSuffix;
+        private boolean animations = true;
+        private boolean hasAnimations;
 
         private void set(String field, String value, int lineIndex) throws IOException {
             switch (field) {
@@ -277,12 +281,22 @@ public final class YamlCosmeticStorage implements CosmeticStorage {
                     suffix = value;
                     hasSuffix = true;
                 }
+                case "animations" -> {
+                    if (hasAnimations) {
+                        throw malformed(lineIndex, "поле animations указано повторно");
+                    }
+                    if (!value.equalsIgnoreCase("true") && !value.equalsIgnoreCase("false")) {
+                        throw malformed(lineIndex, "поле animations должно содержать true или false");
+                    }
+                    animations = Boolean.parseBoolean(value);
+                    hasAnimations = true;
+                }
                 default -> throw malformed(lineIndex, "неизвестное поле " + field);
             }
         }
 
         private PlayerCosmeticSelection toSelection() {
-            return new PlayerCosmeticSelection(background, prefix, suffix);
+            return new PlayerCosmeticSelection(background, prefix, suffix, animations);
         }
     }
 }

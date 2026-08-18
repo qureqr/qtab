@@ -1,5 +1,6 @@
 package dev.tabupgrade;
 
+import dev.tabupgrade.animation.GlitchFrameRegistry;
 import dev.tabupgrade.badge.BackgroundBuilder;
 import dev.tabupgrade.command.QChatCommand;
 import dev.tabupgrade.compat.PlayerListNamePublisher;
@@ -59,7 +60,8 @@ public final class TabUpgradePlugin extends JavaPlugin {
                 new YamlCosmeticStorage(getDataFolder().toPath().resolve("players.yml")), luckPerms
         );
         TabRenderer renderer = new TabRenderer(
-                new MinecraftFontMetrics(), new BackgroundBuilder(configuration.spaces()), configuration.spaces()
+                new MinecraftFontMetrics(), new BackgroundBuilder(configuration.spaces()), configuration.spaces(),
+                new GlitchFrameRegistry(getLogger())
         );
         tabs = new TabManager(
                 this, cosmetics, packs, playerListNames, renderer, configuration.updatePeriod()

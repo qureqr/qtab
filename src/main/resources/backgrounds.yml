@@ -39,7 +39,7 @@ backgrounds:
       64: "\\uE110"
     right: "\\uE111"
     right-width: 3
-    text-color: "#202020"
+    text-color: "#FFFFFF"
     gui-material: "WHITE_DYE"
   black:
     display-name: "Чёрный"
@@ -123,7 +123,7 @@ backgrounds:
       64: "\\uE134"
     right: "\\uE135"
     right-width: 3
-    text-color: "#202020"
+    text-color: "#FFFFFF"
     gui-material: "YELLOW_DYE"
   green:
     display-name: "Зелёный"
@@ -165,7 +165,7 @@ backgrounds:
       64: "\\uE146"
     right: "\\uE147"
     right-width: 3
-    text-color: "#202020"
+    text-color: "#FFFFFF"
     gui-material: "LIME_DYE"
   cyan:
     display-name: "Бирюзовый"
@@ -396,7 +396,7 @@ backgrounds:
       64: "\\uE1A9"
     right: "\\uE1AA"
     right-width: 3
-    text-color: "#202020"
+    text-color: "#FFFFFF"
     gui-material: "IRON_INGOT"
   gold:
     display-name: "Золотой"
@@ -417,7 +417,7 @@ backgrounds:
       64: "\\uE1B2"
     right: "\\uE1B3"
     right-width: 3
-    text-color: "#202020"
+    text-color: "#FFFFFF"
     gui-material: "GOLD_INGOT"
   ice:
     display-name: "Ледяной"
@@ -459,5 +459,5 @@ backgrounds:
       64: "\\uE1C4"
     right: "\\uE1C5"
     right-width: 3
-    text-color: "#202020"
+    text-color: "#FFFFFF"
     gui-material: "SLIME_BALL"

@@ -1,5 +1,7 @@
 package dev.tabupgrade.badge;
 
+import dev.tabupgrade.animation.GlitchFrame;
+import dev.tabupgrade.animation.GlitchFrameRegistry;
 import dev.tabupgrade.cosmetic.BackgroundCosmetic;
 import dev.tabupgrade.cosmetic.GlyphAsset;
 import dev.tabupgrade.font.SpaceGlyphs;
@@ -12,7 +14,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class BackgroundBuilder {
-    private record CacheKey(String style, int width) { }
+    private record CacheKey(String style, int width, String variant) { }
 
     private final Map<CacheKey, BackgroundResult> cache = new ConcurrentHashMap<>();
     private final SpaceGlyphs spaces;
@@ -30,18 +32,42 @@ public final class BackgroundBuilder {
         if (style.id().equals("none")) return new BackgroundResult(Component.empty(), 0);
         if (spaces == null) throw new IllegalStateException("SpaceGlyphs are required for bitmap advance correction");
         int target = Math.max(requiredPixelWidth, style.leftWidth() + style.rightWidth());
-        return cache.computeIfAbsent(new CacheKey(style.id(), target), ignored -> create(style, target));
+        return cache.computeIfAbsent(new CacheKey(style.id(), target, "static"),
+                ignored -> create(style, target, null, null));
     }
 
-    private BackgroundResult create(BackgroundCosmetic style, int targetWidth) {
+    public BackgroundResult build(BackgroundCosmetic style, int requiredPixelWidth,
+                                  GlitchFrame frame, GlitchFrameRegistry animations) {
+        if (style.id().equals("none")) return new BackgroundResult(Component.empty(), 0);
+        if (spaces == null) throw new IllegalStateException("SpaceGlyphs are required for bitmap advance correction");
+        int target = Math.max(requiredPixelWidth, style.leftWidth() + style.rightWidth());
+        String variant = frame == null ? "static" : frame.id();
+        return cache.computeIfAbsent(new CacheKey(style.id(), target, variant),
+                ignored -> create(style, target, frame, animations));
+    }
+
+    private BackgroundResult create(BackgroundCosmetic style, int targetWidth,
+                                    GlitchFrame frame, GlitchFrameRegistry animations) {
         int remaining = targetWidth - style.leftWidth() - style.rightWidth();
         List<Integer> decomposition = decompose(remaining, style.bodySegments());
-        Component result = corrected(style.leftCap(), style.leftWidth());
+        GlyphAsset left = animated(style, "left", style.leftCap(), frame, animations);
+        Component result = corrected(left, style.leftWidth());
         for (int width : decomposition) {
-            result = result.append(corrected(style.bodySegments().get(width), width));
+            GlyphAsset body = style.bodySegments().get(width);
+            result = result.append(corrected(
+                    animated(style, Integer.toString(width), body, frame, animations), width
+            ));
         }
-        result = result.append(corrected(style.rightCap(), style.rightWidth()));
+        GlyphAsset right = animated(style, "right", style.rightCap(), frame, animations);
+        result = result.append(corrected(right, style.rightWidth()));
         return new BackgroundResult(result, targetWidth, decomposition);
+    }
+
+    private static GlyphAsset animated(BackgroundCosmetic style, String piece, GlyphAsset idle,
+                                       GlitchFrame frame, GlitchFrameRegistry animations) {
+        return frame == null || animations == null
+                ? idle
+                : animations.backgroundAsset(style, piece, idle, frame);
     }
 
     private Component corrected(GlyphAsset asset, int logicalWidth) {
@@ -66,7 +92,7 @@ public final class BackgroundBuilder {
 
     /** Original model overload retained for binary-decomposition compatibility. */
     public BackgroundResult build(BadgeStyle style, int requiredPixelWidth) {
-        return cache.computeIfAbsent(new CacheKey(style.id(), requiredPixelWidth),
+        return cache.computeIfAbsent(new CacheKey(style.id(), requiredPixelWidth, "legacy"),
                 ignored -> createLegacy(style, requiredPixelWidth));
     }
 

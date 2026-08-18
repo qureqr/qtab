@@ -1,7 +1,11 @@
 package dev.tabupgrade.tab;
 
+import dev.tabupgrade.animation.GlitchAnimationSnapshot;
+import dev.tabupgrade.animation.GlitchElement;
 import dev.tabupgrade.cosmetic.ModelGlyph;
 import dev.tabupgrade.cosmetic.ResolvedTabStyle;
+
+import java.util.StringJoiner;
 
 public record RenderDebug(
         String player,
@@ -9,7 +13,10 @@ public record RenderDebug(
         String resourcePackState,
         String playerListOutput,
         ResolvedTabStyle style,
-        RenderLayout layout
+        RenderLayout layout,
+        boolean animationsEnabled,
+        GlitchAnimationSnapshot animation,
+        long animationTick
 ) {
     public String describe() {
         ModelGlyph prefix = style.prefix();
@@ -29,7 +36,22 @@ public record RenderDebug(
                 + "\n  отрицательный сдвиг: "
                 + (style.background().id().equals("none") ? 0 : -layout.backgroundWidth()) + "px\n\n"
                 + model("Суффикс", suffix)
-                + "\nИтоговая расчётная ширина: " + layout.totalAdvance() + "px";
+                + "\nИтоговая расчётная ширина: " + layout.totalAdvance() + "px"
+                + animationDescription();
+    }
+
+    private String animationDescription() {
+        StringJoiner states = new StringJoiner("\n");
+        for (GlitchElement element : GlitchElement.values()) {
+            GlitchAnimationSnapshot.ElementState state = animation.elements().get(element);
+            if (state == null) continue;
+            long remaining = Math.max(0L, state.nextTransitionTick() - animationTick);
+            states.add("  " + element.name().toLowerCase() + ": " + state.cosmeticId()
+                    + " / " + state.frame().id() + " / следующий переход через " + remaining + " тиков");
+        }
+        String renderedStates = states.length() == 0 ? "  активных glitch-элементов нет" : states.toString();
+        return "\n\nGlitch-анимации:\n  настройка игрока: "
+                + (animationsEnabled ? "включены" : "выключены") + '\n' + renderedStates;
     }
 
     private static String model(String label, ModelGlyph model) {

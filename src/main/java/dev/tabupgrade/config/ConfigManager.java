@@ -109,7 +109,8 @@ public final class ConfigManager {
                     left, leftWidth, segments, right, rightWidth,
                     section.getInt("padding.left", rendering.paddingLeft()),
                     section.getInt("padding.right", rendering.paddingRight()),
-                    section.getString("text-color", "#FFFFFF"),
+                    RussianDefaults.backgroundTextColor(
+                            id, section.getString("text-color", "#FFFFFF")),
                     section.getInt("gap-before", 0), section.getInt("gap-after", 0),
                     section.getString("gui-material", "PAPER")
             ));

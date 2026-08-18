@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "dev.tabupgrade"
-version = "1.2.0"
+version = "1.3.0"
 
 repositories {
     mavenCentral()
@@ -58,10 +58,6 @@ val buildResourcePack by tasks.registering(Zip::class) {
     description = "Builds the QChat resource pack with the correct ZIP root."
     from(layout.projectDirectory.dir("resource-pack")) {
         include("pack.mcmeta", "assets/**")
-        exclude(
-            "assets/qchat/font/animations/**",
-            "assets/qchat/textures/font/animations/**"
-        )
     }
     archiveFileName = "qchat-resource-pack.zip"
     destinationDirectory = layout.buildDirectory

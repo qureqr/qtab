@@ -1,0 +1,1444 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/prefixes/glitch/idle.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue500"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/prefixes/glitch/tear.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue501"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/prefixes/glitch/echo.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue502"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/prefixes/glitch/fragment.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue503"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/prefixes/glitch/recovery.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue504"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch/idle.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue520"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch/tear.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue521"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch/echo.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue522"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch/fragment.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue523"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch/recovery.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue524"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_red/idle.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue525"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_red/tear.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue526"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_red/echo.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue527"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_red/fragment.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue528"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_red/recovery.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue529"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_blue/idle.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue52a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_blue/tear.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue52b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_blue/echo.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue52c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_blue/fragment.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue52d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_blue/recovery.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue52e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_purple/idle.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue52f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_purple/tear.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue530"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_purple/echo.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue531"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_purple/fragment.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue532"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/suffixes/glitch_purple/recovery.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue533"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/idle/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue600"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/idle/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue601"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/idle/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue602"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/idle/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue603"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/idle/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue604"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/idle/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue605"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/idle/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue606"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/idle/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue607"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/idle/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue608"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/tear/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue609"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/tear/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue60a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/tear/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue60b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/tear/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue60c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/tear/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue60d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/tear/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue60e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/tear/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue60f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/tear/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue610"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/tear/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue611"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/echo/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue612"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/echo/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue613"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/echo/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue614"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/echo/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue615"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/echo/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue616"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/echo/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue617"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/echo/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue618"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/echo/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue619"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/echo/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue61a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/fragment/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue61b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/fragment/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue61c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/fragment/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue61d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/fragment/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue61e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/fragment/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue61f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/fragment/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue620"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/fragment/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue621"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/fragment/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue622"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/fragment/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue623"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/recovery/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue624"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/recovery/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue625"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/recovery/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue626"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/recovery/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue627"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/recovery/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue628"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/recovery/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue629"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/recovery/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue62a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/recovery/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue62b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_red/recovery/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue62c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/idle/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue62d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/idle/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue62e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/idle/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue62f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/idle/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue630"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/idle/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue631"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/idle/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue632"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/idle/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue633"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/idle/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue634"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/idle/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue635"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/tear/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue636"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/tear/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue637"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/tear/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue638"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/tear/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue639"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/tear/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue63a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/tear/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue63b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/tear/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue63c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/tear/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue63d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/tear/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue63e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/echo/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue63f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/echo/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue640"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/echo/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue641"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/echo/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue642"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/echo/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue643"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/echo/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue644"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/echo/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue645"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/echo/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue646"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/echo/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue647"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/fragment/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue648"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/fragment/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue649"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/fragment/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue64a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/fragment/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue64b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/fragment/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue64c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/fragment/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue64d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/fragment/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue64e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/fragment/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue64f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/fragment/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue650"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/recovery/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue651"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/recovery/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue652"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/recovery/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue653"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/recovery/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue654"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/recovery/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue655"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/recovery/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue656"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/recovery/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue657"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/recovery/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue658"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_blue/recovery/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue659"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/idle/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue65a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/idle/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue65b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/idle/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue65c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/idle/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue65d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/idle/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue65e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/idle/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue65f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/idle/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue660"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/idle/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue661"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/idle/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue662"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/tear/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue663"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/tear/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue664"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/tear/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue665"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/tear/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue666"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/tear/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue667"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/tear/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue668"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/tear/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue669"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/tear/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue66a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/tear/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue66b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/echo/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue66c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/echo/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue66d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/echo/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue66e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/echo/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue66f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/echo/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue670"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/echo/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue671"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/echo/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue672"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/echo/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue673"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/echo/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue674"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/fragment/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue675"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/fragment/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue676"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/fragment/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue677"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/fragment/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue678"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/fragment/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue679"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/fragment/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue67a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/fragment/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue67b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/fragment/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue67c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/fragment/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue67d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/recovery/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue67e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/recovery/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue67f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/recovery/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue680"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/recovery/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue681"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/recovery/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue682"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/recovery/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue683"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/recovery/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue684"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/recovery/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue685"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/frames/backgrounds/glitch_purple/recovery/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue686"
+      ]
+    }
+  ]
+}

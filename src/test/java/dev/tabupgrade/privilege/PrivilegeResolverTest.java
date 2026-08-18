@@ -165,6 +165,20 @@ class PrivilegeResolverTest {
     }
 
     @Test
+    void validationAndPromotionPreserveDisabledAnimations() {
+        PlayerEntitlements before = resolver.resolve(subject(Set.of("default", "vip"), Set.of()));
+        PlayerEntitlements after = resolver.resolve(subject(Set.of("default", "vip", "admin"), Set.of()));
+        PlayerCosmeticSelection oldPreset = resolver.defaultSelection(before).withAnimationsEnabled(false);
+
+        PlayerCosmeticSelection promoted = resolver.reconcileSelection(oldPreset, before, after);
+
+        assertEquals("admin_red", promoted.backgroundId());
+        assertEquals("admin", promoted.prefixId());
+        assertFalse(promoted.animationsEnabled());
+        assertFalse(resolver.validateSelection(promoted, after).animationsEnabled());
+    }
+
+    @Test
     void equalPriorityUsesLexicallySmallestId() {
         PrivilegeDefinition zebra = privilege(
                 "zebra", 200, Set.of("staff"), Set.of(), Set.of(), Set.of(), PlayerCosmeticSelection.none()

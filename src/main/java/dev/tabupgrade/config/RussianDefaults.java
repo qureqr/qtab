@@ -3,9 +3,14 @@ package dev.tabupgrade.config;
 import dev.tabupgrade.cosmetic.CosmeticType;
 
 import java.util.Map;
+import java.util.Set;
 
 /** Мягко локализует только неизменённые английские значения из старых стандартных YAML. */
 final class RussianDefaults {
+    private static final Set<String> LEGACY_DARK_TEXT_BACKGROUNDS = Set.of(
+            "white", "yellow", "lime", "toxic", "silver", "gold"
+    );
+
     private static final Map<String, Translation> BACKGROUNDS = Map.ofEntries(
             entry("admin_red", "Admin Red", "Админский красный"),
             entry("white", "Pure White", "Чистый белый"),
@@ -133,6 +138,17 @@ final class RussianDefaults {
     static String resourcePackPrompt(String configured) {
         if ("This server uses custom TAB graphics.".equals(configured)) {
             return "<yellow>Для правильного отображения TAB требуется ресурспак.</yellow>";
+        }
+        return configured;
+    }
+
+    /**
+     * Migrates the exact dark nickname color shipped for these presets in older split YAML files.
+     * Any other background id or configured color is preserved verbatim.
+     */
+    static String backgroundTextColor(String id, String configured) {
+        if ("#202020".equals(configured) && LEGACY_DARK_TEXT_BACKGROUNDS.contains(id)) {
+            return "#FFFFFF";
         }
         return configured;
     }

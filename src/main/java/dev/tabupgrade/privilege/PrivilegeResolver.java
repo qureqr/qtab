@@ -107,8 +107,9 @@ public final class PrivilegeResolver {
         int currentPriority = current.highestPrivilege()
                 .map(PrivilegeDefinition::priority)
                 .orElse(Integer.MIN_VALUE);
-        if (currentPriority > previousPriority && candidate.equals(defaultSelection(previous))) {
-            return defaultSelection(current);
+        if (currentPriority > previousPriority
+                && sameCosmetics(candidate, defaultSelection(previous))) {
+            return defaultSelection(current).withAnimationsEnabled(candidate.animationsEnabled());
         }
         return validateSelection(candidate, current);
     }
@@ -123,7 +124,7 @@ public final class PrivilegeResolver {
         String background = validatedOrFallback(CosmeticType.BACKGROUND, candidate.backgroundId(), entitlements);
         String prefix = validatedOrFallback(CosmeticType.PREFIX, candidate.prefixId(), entitlements);
         String suffix = validatedOrFallback(CosmeticType.SUFFIX, candidate.suffixId(), entitlements);
-        return new PlayerCosmeticSelection(background, prefix, suffix);
+        return new PlayerCosmeticSelection(background, prefix, suffix, candidate.animationsEnabled());
     }
 
     /** Always validates first, so a hand-edited storage file cannot grant a locked cosmetic. */
@@ -191,5 +192,11 @@ public final class PrivilegeResolver {
             return Cosmetic.NONE_ID;
         }
         return value.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private static boolean sameCosmetics(PlayerCosmeticSelection first, PlayerCosmeticSelection second) {
+        return first.backgroundId().equals(second.backgroundId())
+                && first.prefixId().equals(second.prefixId())
+                && first.suffixId().equals(second.suffixId());
     }
 }

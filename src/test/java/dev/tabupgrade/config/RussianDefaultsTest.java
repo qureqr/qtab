@@ -3,6 +3,8 @@ package dev.tabupgrade.config;
 import dev.tabupgrade.cosmetic.CosmeticType;
 import org.junit.jupiter.api.Test;
 
+import java.util.Set;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class RussianDefaultsTest {
@@ -26,5 +28,18 @@ class RussianDefaultsTest {
                 RussianDefaults.fallbackText(CosmeticType.PREFIX, "crown", "[My Crown]"));
         assertEquals("<red>Мой текст</red>",
                 RussianDefaults.resourcePackPrompt("<red>Мой текст</red>"));
+    }
+
+    @Test
+    void configurationLoadMigratesOnlyKnownLegacyBackgroundColors() {
+        for (String id : Set.of("white", "yellow", "lime", "toxic", "silver", "gold")) {
+            assertEquals("#FFFFFF", RussianDefaults.backgroundTextColor(id, "#202020"), id);
+            assertEquals("#123456", RussianDefaults.backgroundTextColor(id, "#123456"), id);
+            assertEquals("#ffffff", RussianDefaults.backgroundTextColor(id, "#ffffff"), id);
+        }
+
+        assertEquals("#202020", RussianDefaults.backgroundTextColor("cyan", "#202020"));
+        assertEquals("#202020", RussianDefaults.backgroundTextColor("ice", "#202020"));
+        assertEquals("#FFFFFF", RussianDefaults.backgroundTextColor("white", "#FFFFFF"));
     }
 }

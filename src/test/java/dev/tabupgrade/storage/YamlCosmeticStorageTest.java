@@ -22,7 +22,8 @@ class YamlCosmeticStorageTest {
         Path file = temporaryDirectory.resolve("players.yml");
         UUID first = UUID.fromString("11111111-1111-1111-1111-111111111111");
         UUID second = UUID.fromString("22222222-2222-2222-2222-222222222222");
-        PlayerCosmeticSelection firstSelection = new PlayerCosmeticSelection("admin_red", "admin", "flame");
+        PlayerCosmeticSelection firstSelection = new PlayerCosmeticSelection(
+                "admin_red", "admin", "flame", false);
         PlayerCosmeticSelection secondSelection = new PlayerCosmeticSelection("green", "vip", "none");
 
         YamlCosmeticStorage writer = new YamlCosmeticStorage(file);
@@ -36,6 +37,7 @@ class YamlCosmeticStorageTest {
 
         String yaml = Files.readString(file, StandardCharsets.UTF_8);
         assertTrue(yaml.contains(first.toString()));
+        assertTrue(yaml.contains("animations: false"));
         assertFalse(yaml.toLowerCase().contains("player-name"));
     }
 
@@ -55,5 +57,21 @@ class YamlCosmeticStorageTest {
         assertEquals(updated, storage.load(first).orElseThrow());
         assertTrue(storage.load(second).isEmpty());
         assertEquals(1, storage.loadAll().size());
+    }
+
+    @Test
+    void oldFilesWithoutAnimationPreferenceDefaultToEnabled() throws Exception {
+        Path file = temporaryDirectory.resolve("legacy.yml");
+        UUID uuid = UUID.fromString("cccccccc-cccc-cccc-cccc-cccccccccccc");
+        Files.writeString(file, """
+                players:
+                  cccccccc-cccc-cccc-cccc-cccccccccccc:
+                    background: "glitch_red"
+                    prefix: "glitch"
+                    suffix: "glitch_blue"
+                """, StandardCharsets.UTF_8);
+
+        PlayerCosmeticSelection loaded = new YamlCosmeticStorage(file).load(uuid).orElseThrow();
+        assertTrue(loaded.animationsEnabled());
     }
 }

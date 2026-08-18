@@ -45,6 +45,8 @@ final class GuiItemFactory {
         lore.add(muted("Префикс: " + selectedDisplayName(view, CosmeticType.PREFIX)));
         lore.add(muted("Фон: " + selectedDisplayName(view, CosmeticType.BACKGROUND)));
         lore.add(muted("Суффикс: " + selectedDisplayName(view, CosmeticType.SUFFIX)));
+        lore.add(muted("Glitch-анимации: "
+                + (view.selection().animationsEnabled() ? "включены" : "выключены")));
         view.entitlements().highestPrivilege().ifPresent(privilege ->
                 lore.add(muted("Привилегия: " + privilege.displayName())));
         return item(Material.BOOK, info("Текущее оформление"), lore);
@@ -59,6 +61,9 @@ final class GuiItemFactory {
         };
         List<Component> lore = new ArrayList<>();
         lore.add(muted("ID: " + cosmetic.id()));
+        if (isAnimatedGlitch(cosmetic)) {
+            lore.add(info("Анимировано"));
+        }
         lore.add(statusLine(status));
         switch (status) {
             case AVAILABLE -> {
@@ -108,6 +113,19 @@ final class GuiItemFactory {
             case PREFIX -> "Префиксы";
             case BACKGROUND -> "Фоны";
             case SUFFIX -> "Суффиксы";
+        };
+    }
+
+    private static boolean isAnimatedGlitch(Cosmetic cosmetic) {
+        return switch (cosmetic.type()) {
+            case PREFIX -> cosmetic.id().equals("glitch");
+            case SUFFIX -> cosmetic.id().equals("glitch")
+                    || cosmetic.id().equals("glitch_red")
+                    || cosmetic.id().equals("glitch_blue")
+                    || cosmetic.id().equals("glitch_purple");
+            case BACKGROUND -> cosmetic.id().equals("glitch_red")
+                    || cosmetic.id().equals("glitch_blue")
+                    || cosmetic.id().equals("glitch_purple");
         };
     }
 

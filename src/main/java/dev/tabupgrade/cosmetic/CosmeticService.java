@@ -76,6 +76,15 @@ public final class CosmeticService implements AutoCloseable {
         return true;
     }
 
+    public boolean setAnimationsEnabled(Player player, boolean enabled) {
+        PlayerCosmeticSelection current = selection(player);
+        if (current.animationsEnabled() == enabled) return false;
+        PlayerCosmeticSelection updated = current.withAnimationsEnabled(enabled);
+        selections.put(player.getUniqueId(), updated);
+        save(player, updated);
+        return true;
+    }
+
     /** Admin-only caller validation is deliberately performed by the command layer. */
     public void setDebugStyle(Player player, String background, String prefix, String suffix) {
         debugStyles.put(player.getUniqueId(), new ResolvedTabStyle(
