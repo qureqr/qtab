@@ -1,0 +1,136 @@
+name: TABUpgrade
+version: '${version}'
+main: dev.tabupgrade.TabUpgradePlugin
+description: Пиксельная косметика TAB с поддержкой LuckPerms и NEZNAMY/TAB
+api-version: '1.21.11'
+author: TABUpgrade
+softdepend: [LuckPerms, TAB]
+
+commands:
+  qchat:
+    description: Открывает меню QChat или выполняет административные действия
+    usage: /qchat [игрок|reload|refresh|debug|debugstyle]
+  customtab:
+    description: Устаревший административный псевдоним команды QChat
+    usage: /customtab <reload|refresh|debug> [игрок]
+
+permissions:
+  qchat.use:
+    description: Разрешает открывать собственное меню QChat
+    default: true
+  qchat.admin:
+    description: Разрешает административные команды и изменение оформления других игроков
+    default: op
+  qchat.cosmetics.*:
+    default: false
+    children:
+      qchat.background.*: true
+      qchat.prefix.*: true
+      qchat.suffix.*: true
+  qchat.background.*:
+    default: false
+    children:
+      qchat.background.admin_red: true
+      qchat.background.white: true
+      qchat.background.black: true
+      qchat.background.gray: true
+      qchat.background.orange: true
+      qchat.background.yellow: true
+      qchat.background.green: true
+      qchat.background.lime: true
+      qchat.background.cyan: true
+      qchat.background.blue: true
+      qchat.background.dark_blue: true
+      qchat.background.purple: true
+      qchat.background.pink: true
+      qchat.background.crimson: true
+      qchat.background.void: true
+      qchat.background.glitch_red: true
+      qchat.background.glitch_blue: true
+      qchat.background.glitch_purple: true
+      qchat.background.silver: true
+      qchat.background.gold: true
+      qchat.background.ice: true
+      qchat.background.toxic: true
+  qchat.prefix.*:
+    default: false
+    children:
+      qchat.prefix.admin: true
+      qchat.prefix.crown: true
+      qchat.prefix.pentagram: true
+      qchat.prefix.star: true
+      qchat.prefix.diamond: true
+      qchat.prefix.wing: true
+      qchat.prefix.skull: true
+      qchat.prefix.eye: true
+      qchat.prefix.lightning: true
+      qchat.prefix.flame: true
+      qchat.prefix.glitch: true
+      qchat.prefix.void: true
+  qchat.suffix.*:
+    default: false
+    children:
+      qchat.suffix.heart: true
+      qchat.suffix.flame: true
+      qchat.suffix.spark: true
+      qchat.suffix.star: true
+      qchat.suffix.diamond: true
+      qchat.suffix.cross: true
+      qchat.suffix.glitch: true
+      qchat.suffix.glitch_red: true
+      qchat.suffix.glitch_blue: true
+      qchat.suffix.glitch_purple: true
+      qchat.suffix.eye: true
+      qchat.suffix.moon: true
+      qchat.suffix.void: true
+      qchat.suffix.lightning: true
+      qchat.suffix.pixel_wing: true
+  qchat.background.admin_red: { default: false }
+  qchat.background.white: { default: false }
+  qchat.background.black: { default: false }
+  qchat.background.gray: { default: false }
+  qchat.background.orange: { default: false }
+  qchat.background.yellow: { default: false }
+  qchat.background.green: { default: false }
+  qchat.background.lime: { default: false }
+  qchat.background.cyan: { default: false }
+  qchat.background.blue: { default: false }
+  qchat.background.dark_blue: { default: false }
+  qchat.background.purple: { default: false }
+  qchat.background.pink: { default: false }
+  qchat.background.crimson: { default: false }
+  qchat.background.void: { default: false }
+  qchat.background.glitch_red: { default: false }
+  qchat.background.glitch_blue: { default: false }
+  qchat.background.glitch_purple: { default: false }
+  qchat.background.silver: { default: false }
+  qchat.background.gold: { default: false }
+  qchat.background.ice: { default: false }
+  qchat.background.toxic: { default: false }
+  qchat.prefix.admin: { default: false }
+  qchat.prefix.crown: { default: false }
+  qchat.prefix.pentagram: { default: false }
+  qchat.prefix.star: { default: false }
+  qchat.prefix.diamond: { default: false }
+  qchat.prefix.wing: { default: false }
+  qchat.prefix.skull: { default: false }
+  qchat.prefix.eye: { default: false }
+  qchat.prefix.lightning: { default: false }
+  qchat.prefix.flame: { default: false }
+  qchat.prefix.glitch: { default: false }
+  qchat.prefix.void: { default: false }
+  qchat.suffix.heart: { default: false }
+  qchat.suffix.flame: { default: false }
+  qchat.suffix.spark: { default: false }
+  qchat.suffix.star: { default: false }
+  qchat.suffix.diamond: { default: false }
+  qchat.suffix.cross: { default: false }
+  qchat.suffix.glitch: { default: false }
+  qchat.suffix.glitch_red: { default: false }
+  qchat.suffix.glitch_blue: { default: false }
+  qchat.suffix.glitch_purple: { default: false }
+  qchat.suffix.eye: { default: false }
+  qchat.suffix.moon: { default: false }
+  qchat.suffix.void: { default: false }
+  qchat.suffix.lightning: { default: false }
+  qchat.suffix.pixel_wing: { default: false }

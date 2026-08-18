@@ -1,0 +1,181 @@
+suffixes:
+  heart:
+    display-name: "Сердце"
+    permission: "qchat.suffix.heart"
+    font: "qchat:models"
+    glyph: "\\uE400"
+    texture: "qchat:font/suffixes/heart.png"
+    texture-width: 10
+    advance-width: 11
+    ascent: 8
+    height: 10
+    gui-material: "RED_DYE"
+    fallback-text: "<3"
+  flame:
+    display-name: "Пламя"
+    permission: "qchat.suffix.flame"
+    font: "qchat:models"
+    glyph: "\\uE401"
+    texture: "qchat:font/suffixes/flame.png"
+    texture-width: 10
+    advance-width: 11
+    ascent: 8
+    height: 10
+    gui-material: "BLAZE_POWDER"
+    fallback-text: "*"
+  spark:
+    display-name: "Искра"
+    permission: "qchat.suffix.spark"
+    font: "qchat:models"
+    glyph: "\\uE402"
+    texture: "qchat:font/suffixes/spark.png"
+    texture-width: 9
+    advance-width: 10
+    ascent: 8
+    height: 10
+    gui-material: "GLOWSTONE_DUST"
+    fallback-text: "*"
+  star:
+    display-name: "Звезда"
+    permission: "qchat.suffix.star"
+    font: "qchat:models"
+    glyph: "\\uE403"
+    texture: "qchat:font/suffixes/star.png"
+    texture-width: 11
+    advance-width: 12
+    ascent: 8
+    height: 10
+    gui-material: "NETHER_STAR"
+    fallback-text: "*"
+  diamond:
+    display-name: "Алмаз"
+    permission: "qchat.suffix.diamond"
+    font: "qchat:models"
+    glyph: "\\uE404"
+    texture: "qchat:font/suffixes/diamond.png"
+    texture-width: 11
+    advance-width: 12
+    ascent: 8
+    height: 10
+    gui-material: "DIAMOND"
+    fallback-text: "<>"
+  cross:
+    display-name: "Крест"
+    permission: "qchat.suffix.cross"
+    font: "qchat:models"
+    glyph: "\\uE405"
+    texture: "qchat:font/suffixes/cross.png"
+    texture-width: 9
+    advance-width: 10
+    ascent: 8
+    height: 10
+    gui-material: "QUARTZ"
+    fallback-text: "+"
+  glitch:
+    display-name: "Глитч"
+    permission: "qchat.suffix.glitch"
+    font: "qchat:models"
+    glyph: "\\uE406"
+    texture: "qchat:font/suffixes/glitch.png"
+    texture-width: 15
+    advance-width: 16
+    ascent: 8
+    height: 10
+    gui-material: "AMETHYST_SHARD"
+    fallback-text: "~"
+  glitch_red:
+    display-name: "Красный глитч"
+    permission: "qchat.suffix.glitch_red"
+    font: "qchat:models"
+    glyph: "\\uE407"
+    texture: "qchat:font/suffixes/glitch_red.png"
+    texture-width: 15
+    advance-width: 16
+    ascent: 8
+    height: 10
+    gui-material: "REDSTONE"
+    fallback-text: "~"
+  glitch_blue:
+    display-name: "Синий глитч"
+    permission: "qchat.suffix.glitch_blue"
+    font: "qchat:models"
+    glyph: "\\uE408"
+    texture: "qchat:font/suffixes/glitch_blue.png"
+    texture-width: 15
+    advance-width: 16
+    ascent: 8
+    height: 10
+    gui-material: "PRISMARINE_CRYSTALS"
+    fallback-text: "~"
+  glitch_purple:
+    display-name: "Фиолетовый глитч"
+    permission: "qchat.suffix.glitch_purple"
+    font: "qchat:models"
+    glyph: "\\uE409"
+    texture: "qchat:font/suffixes/glitch_purple.png"
+    texture-width: 15
+    advance-width: 16
+    ascent: 8
+    height: 10
+    gui-material: "AMETHYST_SHARD"
+    fallback-text: "~"
+  eye:
+    display-name: "Глаз"
+    permission: "qchat.suffix.eye"
+    font: "qchat:models"
+    glyph: "\\uE40A"
+    texture: "qchat:font/suffixes/eye.png"
+    texture-width: 15
+    advance-width: 16
+    ascent: 8
+    height: 10
+    gui-material: "ENDER_EYE"
+    fallback-text: "(o)"
+  moon:
+    display-name: "Луна"
+    permission: "qchat.suffix.moon"
+    font: "qchat:models"
+    glyph: "\\uE40B"
+    texture: "qchat:font/suffixes/moon.png"
+    texture-width: 9
+    advance-width: 10
+    ascent: 8
+    height: 10
+    gui-material: "END_STONE"
+    fallback-text: "C"
+  void:
+    display-name: "Пустота"
+    permission: "qchat.suffix.void"
+    font: "qchat:models"
+    glyph: "\\uE40C"
+    texture: "qchat:font/suffixes/void.png"
+    texture-width: 12
+    advance-width: 13
+    ascent: 8
+    height: 10
+    gui-material: "ENDER_PEARL"
+    fallback-text: "@"
+  lightning:
+    display-name: "Молния"
+    permission: "qchat.suffix.lightning"
+    font: "qchat:models"
+    glyph: "\\uE40D"
+    texture: "qchat:font/suffixes/lightning.png"
+    texture-width: 9
+    advance-width: 10
+    ascent: 8
+    height: 10
+    gui-material: "LIGHTNING_ROD"
+    fallback-text: "!"
+  pixel_wing:
+    display-name: "Пиксельное крыло"
+    permission: "qchat.suffix.pixel_wing"
+    font: "qchat:models"
+    glyph: "\\uE40E"
+    texture: "qchat:font/suffixes/pixel_wing.png"
+    texture-width: 13
+    advance-width: 14
+    ascent: 8
+    height: 10
+    gui-material: "FEATHER"
+    fallback-text: ">>"

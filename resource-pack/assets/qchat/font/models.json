@@ -1,0 +1,247 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/admin.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue300"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/crown.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue301"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/pentagram.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue302"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/star.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue303"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/diamond.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue304"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/wing.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue305"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/skull.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue306"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/eye.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue307"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/lightning.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue308"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/flame.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue309"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/glitch.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue30a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/void.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue30b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/heart.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue400"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/flame.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue401"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/spark.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue402"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/star.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue403"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/diamond.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue404"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/cross.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue405"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/glitch.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue406"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/glitch_red.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue407"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/glitch_blue.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue408"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/glitch_purple.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue409"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/eye.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue40a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/moon.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue40b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/void.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue40c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/lightning.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue40d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/suffixes/pixel_wing.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue40e"
+      ]
+    }
+  ]
+}

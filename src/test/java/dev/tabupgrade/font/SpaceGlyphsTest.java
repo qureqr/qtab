@@ -1,0 +1,3 @@
+package dev.tabupgrade.font;
+import net.kyori.adventure.key.Key;import net.kyori.adventure.text.TextComponent;import org.junit.jupiter.api.Test;import java.util.*;import static org.junit.jupiter.api.Assertions.*;
+class SpaceGlyphsTest {@Test void decomposesPowers(){Map<Integer,String> p=new HashMap<>(),n=new HashMap<>();for(int b=1;b<=128;b<<=1){p.put(b,"+"+b);n.put(b,"-"+b);}SpaceGlyphs s=new SpaceGlyphs(Key.key("custom:space"),p,n);for(int x:new int[]{1,2,3,7,31,53,128,255})assertFalse(((TextComponent)s.positiveSpace(x)).content().isEmpty());assertEquals("-32-16-4-1",((TextComponent)s.negativeSpace(53)).content());}}

@@ -1,0 +1,40 @@
+privileges:
+  default:
+    display-name: "Обычный"
+    priority: 0
+    luckperms-groups: ["default"]
+    defaults: { background: "orange", prefix: "none", suffix: "none" }
+    unlocks:
+      backgrounds: ["orange", "gray"]
+      prefixes: []
+      suffixes: ["heart"]
+
+  vip:
+    display-name: "VIP"
+    priority: 10
+    luckperms-groups: ["vip"]
+    defaults: { background: "green", prefix: "star", suffix: "heart" }
+    unlocks:
+      backgrounds: ["green", "lime", "cyan", "blue", "orange", "gray"]
+      prefixes: ["star", "diamond"]
+      suffixes: ["heart", "spark", "star", "diamond"]
+
+  premium:
+    display-name: "Премиум"
+    priority: 50
+    luckperms-groups: ["premium"]
+    defaults: { background: "white", prefix: "pentagram", suffix: "glitch_purple" }
+    unlocks:
+      backgrounds: ["white", "black", "purple", "pink", "silver", "gold", "ice", "void", "glitch_blue", "glitch_purple"]
+      prefixes: ["pentagram", "crown", "wing", "eye", "glitch", "void"]
+      suffixes: ["heart", "flame", "star", "glitch", "glitch_blue", "glitch_purple", "eye", "moon", "void", "pixel_wing"]
+
+  admin:
+    display-name: "Администратор"
+    priority: 100
+    luckperms-groups: ["admin"]
+    defaults: { background: "admin_red", prefix: "admin", suffix: "none" }
+    unlocks:
+      backgrounds: ["admin_red", "white", "black", "gray", "orange", "yellow", "green", "lime", "cyan", "blue", "dark_blue", "purple", "pink", "crimson", "void", "glitch_red", "glitch_blue", "glitch_purple", "silver", "gold", "ice", "toxic"]
+      prefixes: ["admin", "crown", "pentagram", "star", "diamond", "wing", "skull", "eye", "lightning", "flame", "glitch", "void"]
+      suffixes: ["heart", "flame", "spark", "star", "diamond", "cross", "glitch", "glitch_red", "glitch_blue", "glitch_purple", "eye", "moon", "void", "lightning", "pixel_wing"]

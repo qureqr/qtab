@@ -1,0 +1,26 @@
+# Основная конфигурация QChat для Paper 1.21.11
+update-period-ticks: 20
+
+rendering:
+  prefix-gap: 2
+  suffix-gap: 2
+  nickname-padding:
+    left: 5
+    right: 5
+
+gui:
+  show-locked-cosmetics: true
+
+resource-pack:
+  enabled: false
+  # Если пак отправляет server.properties, укажите там такой же UUID в resource-pack-id.
+  id: "6b3f10f2-4348-40c1-9f72-946668f7e7e1"
+  url: "http://195.58.152.222:8123/qtab.zip"
+  sha1: "ea41e3d3b75e61a0252774f16573add68e2447a5"
+  required: true
+  prompt: "<yellow>Для правильного отображения TAB требуется ресурспак.</yellow>"
+
+spaces:
+  font: "qchat:spaces"
+  positive: { 1: "\\uE200", 2: "\\uE201", 4: "\\uE202", 8: "\\uE203", 16: "\\uE204", 32: "\\uE205", 64: "\\uE206", 128: "\\uE207" }
+  negative: { 1: "\\uE210", 2: "\\uE211", 4: "\\uE212", 8: "\\uE213", 16: "\\uE214", 32: "\\uE215", 64: "\\uE216", 128: "\\uE217" }

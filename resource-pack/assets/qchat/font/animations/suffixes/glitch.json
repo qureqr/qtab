@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "qchat:font/animations/suffixes/glitch.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue500\ue501\ue502\ue503"
+      ]
+    }
+  ]
+}

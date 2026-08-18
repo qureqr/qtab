@@ -1,0 +1,67 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "qchat:font/animations/backgrounds/glitch_blue/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue500\ue501\ue502\ue503"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/animations/backgrounds/glitch_blue/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue504\ue505\ue506\ue507"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/animations/backgrounds/glitch_blue/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue508\ue509\ue50a\ue50b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/animations/backgrounds/glitch_blue/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue50c\ue50d\ue50e\ue50f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/animations/backgrounds/glitch_blue/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue510\ue511\ue512\ue513"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/animations/backgrounds/glitch_blue/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue514\ue515\ue516\ue517"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/animations/backgrounds/glitch_blue/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue518\ue519\ue51a\ue51b"
+      ]
+    }
+  ]
+}

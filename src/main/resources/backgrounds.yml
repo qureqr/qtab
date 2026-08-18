@@ -1,0 +1,463 @@
+backgrounds:
+  admin_red:
+    display-name: "Админский красный"
+    permission: "qchat.background.admin_red"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/admin_red"
+    ascent: 8
+    height: 10
+    left: "\\uE100"
+    left-width: 3
+    segments:
+      1: "\\uE101"
+      2: "\\uE102"
+      4: "\\uE103"
+      8: "\\uE104"
+      16: "\\uE105"
+      32: "\\uE106"
+      64: "\\uE107"
+    right: "\\uE108"
+    right-width: 3
+    text-color: "#FFFFFF"
+    gui-material: "RED_DYE"
+  white:
+    display-name: "Чистый белый"
+    permission: "qchat.background.white"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/white"
+    ascent: 8
+    height: 10
+    left: "\\uE109"
+    left-width: 3
+    segments:
+      1: "\\uE10A"
+      2: "\\uE10B"
+      4: "\\uE10C"
+      8: "\\uE10D"
+      16: "\\uE10E"
+      32: "\\uE10F"
+      64: "\\uE110"
+    right: "\\uE111"
+    right-width: 3
+    text-color: "#202020"
+    gui-material: "WHITE_DYE"
+  black:
+    display-name: "Чёрный"
+    permission: "qchat.background.black"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/black"
+    ascent: 8
+    height: 10
+    left: "\\uE112"
+    left-width: 3
+    segments:
+      1: "\\uE113"
+      2: "\\uE114"
+      4: "\\uE115"
+      8: "\\uE116"
+      16: "\\uE117"
+      32: "\\uE118"
+      64: "\\uE119"
+    right: "\\uE11A"
+    right-width: 3
+    text-color: "#FFFFFF"
+    gui-material: "BLACK_DYE"
+  gray:
+    display-name: "Серый"
+    permission: "qchat.background.gray"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/gray"
+    ascent: 8
+    height: 10
+    left: "\\uE11B"
+    left-width: 3
+    segments:
+      1: "\\uE11C"
+      2: "\\uE11D"
+      4: "\\uE11E"
+      8: "\\uE11F"
+      16: "\\uE120"
+      32: "\\uE121"
+      64: "\\uE122"
+    right: "\\uE123"
+    right-width: 3
+    text-color: "#FFFFFF"
+    gui-material: "GRAY_DYE"
+  orange:
+    display-name: "Оранжевый"
+    permission: "qchat.background.orange"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/orange"
+    ascent: 8
+    height: 10
+    left: "\\uE124"
+    left-width: 3
+    segments:
+      1: "\\uE125"
+      2: "\\uE126"
+      4: "\\uE127"
+      8: "\\uE128"
+      16: "\\uE129"
+      32: "\\uE12A"
+      64: "\\uE12B"
+    right: "\\uE12C"
+    right-width: 3
+    text-color: "#FFFFFF"
+    gui-material: "ORANGE_DYE"
+  yellow:
+    display-name: "Жёлтый"
+    permission: "qchat.background.yellow"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/yellow"
+    ascent: 8
+    height: 10
+    left: "\\uE12D"
+    left-width: 3
+    segments:
+      1: "\\uE12E"
+      2: "\\uE12F"
+      4: "\\uE130"
+      8: "\\uE131"
+      16: "\\uE132"
+      32: "\\uE133"
+      64: "\\uE134"
+    right: "\\uE135"
+    right-width: 3
+    text-color: "#202020"
+    gui-material: "YELLOW_DYE"
+  green:
+    display-name: "Зелёный"
+    permission: "qchat.background.green"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/green"
+    ascent: 8
+    height: 10
+    left: "\\uE136"
+    left-width: 3
+    segments:
+      1: "\\uE137"
+      2: "\\uE138"
+      4: "\\uE139"
+      8: "\\uE13A"
+      16: "\\uE13B"
+      32: "\\uE13C"
+      64: "\\uE13D"
+    right: "\\uE13E"
+    right-width: 3
+    text-color: "#FFFFFF"
+    gui-material: "GREEN_DYE"
+  lime:
+    display-name: "Лаймовый"
+    permission: "qchat.background.lime"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/lime"
+    ascent: 8
+    height: 10
+    left: "\\uE13F"
+    left-width: 3
+    segments:
+      1: "\\uE140"
+      2: "\\uE141"
+      4: "\\uE142"
+      8: "\\uE143"
+      16: "\\uE144"
+      32: "\\uE145"
+      64: "\\uE146"
+    right: "\\uE147"
+    right-width: 3
+    text-color: "#202020"
+    gui-material: "LIME_DYE"
+  cyan:
+    display-name: "Бирюзовый"
+    permission: "qchat.background.cyan"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/cyan"
+    ascent: 8
+    height: 10
+    left: "\\uE148"
+    left-width: 3
+    segments:
+      1: "\\uE149"
+      2: "\\uE14A"
+      4: "\\uE14B"
+      8: "\\uE14C"
+      16: "\\uE14D"
+      32: "\\uE14E"
+      64: "\\uE14F"
+    right: "\\uE150"
+    right-width: 3
+    text-color: "#202020"
+    gui-material: "CYAN_DYE"
+  blue:
+    display-name: "Синий"
+    permission: "qchat.background.blue"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/blue"
+    ascent: 8
+    height: 10
+    left: "\\uE151"
+    left-width: 3
+    segments:
+      1: "\\uE152"
+      2: "\\uE153"
+      4: "\\uE154"
+      8: "\\uE155"
+      16: "\\uE156"
+      32: "\\uE157"
+      64: "\\uE158"
+    right: "\\uE159"
+    right-width: 3
+    text-color: "#FFFFFF"
+    gui-material: "BLUE_DYE"
+  dark_blue:
+    display-name: "Тёмно-синий"
+    permission: "qchat.background.dark_blue"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/dark_blue"
+    ascent: 8
+    height: 10
+    left: "\\uE15A"
+    left-width: 3
+    segments:
+      1: "\\uE15B"
+      2: "\\uE15C"
+      4: "\\uE15D"
+      8: "\\uE15E"
+      16: "\\uE15F"
+      32: "\\uE160"
+      64: "\\uE161"
+    right: "\\uE162"
+    right-width: 3
+    text-color: "#FFFFFF"
+    gui-material: "LAPIS_LAZULI"
+  purple:
+    display-name: "Фиолетовый"
+    permission: "qchat.background.purple"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/purple"
+    ascent: 8
+    height: 10
+    left: "\\uE163"
+    left-width: 3
+    segments:
+      1: "\\uE164"
+      2: "\\uE165"
+      4: "\\uE166"
+      8: "\\uE167"
+      16: "\\uE168"
+      32: "\\uE169"
+      64: "\\uE16A"
+    right: "\\uE16B"
+    right-width: 3
+    text-color: "#FFFFFF"
+    gui-material: "PURPLE_DYE"
+  pink:
+    display-name: "Розовый"
+    permission: "qchat.background.pink"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/pink"
+    ascent: 8
+    height: 10
+    left: "\\uE16C"
+    left-width: 3
+    segments:
+      1: "\\uE16D"
+      2: "\\uE16E"
+      4: "\\uE16F"
+      8: "\\uE170"
+      16: "\\uE171"
+      32: "\\uE172"
+      64: "\\uE173"
+    right: "\\uE174"
+    right-width: 3
+    text-color: "#202020"
+    gui-material: "PINK_DYE"
+  crimson:
+    display-name: "Багровый"
+    permission: "qchat.background.crimson"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/crimson"
+    ascent: 8
+    height: 10
+    left: "\\uE175"
+    left-width: 3
+    segments:
+      1: "\\uE176"
+      2: "\\uE177"
+      4: "\\uE178"
+      8: "\\uE179"
+      16: "\\uE17A"
+      32: "\\uE17B"
+      64: "\\uE17C"
+    right: "\\uE17D"
+    right-width: 3
+    text-color: "#FFFFFF"
+    gui-material: "NETHER_WART"
+  void:
+    display-name: "Пустота"
+    permission: "qchat.background.void"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/void"
+    ascent: 8
+    height: 10
+    left: "\\uE17E"
+    left-width: 3
+    segments:
+      1: "\\uE17F"
+      2: "\\uE180"
+      4: "\\uE181"
+      8: "\\uE182"
+      16: "\\uE183"
+      32: "\\uE184"
+      64: "\\uE185"
+    right: "\\uE186"
+    right-width: 3
+    text-color: "#FFFFFF"
+    gui-material: "ENDER_EYE"
+  glitch_red:
+    display-name: "Красный глитч"
+    permission: "qchat.background.glitch_red"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/glitch_red"
+    ascent: 8
+    height: 10
+    left: "\\uE187"
+    left-width: 3
+    segments:
+      1: "\\uE188"
+      2: "\\uE189"
+      4: "\\uE18A"
+      8: "\\uE18B"
+      16: "\\uE18C"
+      32: "\\uE18D"
+      64: "\\uE18E"
+    right: "\\uE18F"
+    right-width: 3
+    text-color: "#FFFFFF"
+    gui-material: "REDSTONE"
+  glitch_blue:
+    display-name: "Синий глитч"
+    permission: "qchat.background.glitch_blue"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/glitch_blue"
+    ascent: 8
+    height: 10
+    left: "\\uE190"
+    left-width: 3
+    segments:
+      1: "\\uE191"
+      2: "\\uE192"
+      4: "\\uE193"
+      8: "\\uE194"
+      16: "\\uE195"
+      32: "\\uE196"
+      64: "\\uE197"
+    right: "\\uE198"
+    right-width: 3
+    text-color: "#FFFFFF"
+    gui-material: "PRISMARINE_CRYSTALS"
+  glitch_purple:
+    display-name: "Фиолетовый глитч"
+    permission: "qchat.background.glitch_purple"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/glitch_purple"
+    ascent: 8
+    height: 10
+    left: "\\uE199"
+    left-width: 3
+    segments:
+      1: "\\uE19A"
+      2: "\\uE19B"
+      4: "\\uE19C"
+      8: "\\uE19D"
+      16: "\\uE19E"
+      32: "\\uE19F"
+      64: "\\uE1A0"
+    right: "\\uE1A1"
+    right-width: 3
+    text-color: "#FFFFFF"
+    gui-material: "AMETHYST_SHARD"
+  silver:
+    display-name: "Серебряный"
+    permission: "qchat.background.silver"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/silver"
+    ascent: 8
+    height: 10
+    left: "\\uE1A2"
+    left-width: 3
+    segments:
+      1: "\\uE1A3"
+      2: "\\uE1A4"
+      4: "\\uE1A5"
+      8: "\\uE1A6"
+      16: "\\uE1A7"
+      32: "\\uE1A8"
+      64: "\\uE1A9"
+    right: "\\uE1AA"
+    right-width: 3
+    text-color: "#202020"
+    gui-material: "IRON_INGOT"
+  gold:
+    display-name: "Золотой"
+    permission: "qchat.background.gold"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/gold"
+    ascent: 8
+    height: 10
+    left: "\\uE1AB"
+    left-width: 3
+    segments:
+      1: "\\uE1AC"
+      2: "\\uE1AD"
+      4: "\\uE1AE"
+      8: "\\uE1AF"
+      16: "\\uE1B0"
+      32: "\\uE1B1"
+      64: "\\uE1B2"
+    right: "\\uE1B3"
+    right-width: 3
+    text-color: "#202020"
+    gui-material: "GOLD_INGOT"
+  ice:
+    display-name: "Ледяной"
+    permission: "qchat.background.ice"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/ice"
+    ascent: 8
+    height: 10
+    left: "\\uE1B4"
+    left-width: 3
+    segments:
+      1: "\\uE1B5"
+      2: "\\uE1B6"
+      4: "\\uE1B7"
+      8: "\\uE1B8"
+      16: "\\uE1B9"
+      32: "\\uE1BA"
+      64: "\\uE1BB"
+    right: "\\uE1BC"
+    right-width: 3
+    text-color: "#202020"
+    gui-material: "PACKED_ICE"
+  toxic:
+    display-name: "Токсичный"
+    permission: "qchat.background.toxic"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/toxic"
+    ascent: 8
+    height: 10
+    left: "\\uE1BD"
+    left-width: 3
+    segments:
+      1: "\\uE1BE"
+      2: "\\uE1BF"
+      4: "\\uE1C0"
+      8: "\\uE1C1"
+      16: "\\uE1C2"
+      32: "\\uE1C3"
+      64: "\\uE1C4"
+    right: "\\uE1C5"
+    right-width: 3
+    text-color: "#202020"
+    gui-material: "SLIME_BALL"

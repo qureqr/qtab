@@ -1,0 +1,11 @@
+{"providers":[
+{"type":"bitmap","file":"custom:font/badges/orange_left.png","ascent":8,"height":10,"chars":["\uE101"]},
+{"type":"bitmap","file":"custom:font/badges/orange_1.png","ascent":8,"height":10,"chars":["\uE102"]},
+{"type":"bitmap","file":"custom:font/badges/orange_2.png","ascent":8,"height":10,"chars":["\uE103"]},
+{"type":"bitmap","file":"custom:font/badges/orange_4.png","ascent":8,"height":10,"chars":["\uE104"]},
+{"type":"bitmap","file":"custom:font/badges/orange_8.png","ascent":8,"height":10,"chars":["\uE105"]},
+{"type":"bitmap","file":"custom:font/badges/orange_16.png","ascent":8,"height":10,"chars":["\uE106"]},
+{"type":"bitmap","file":"custom:font/badges/orange_32.png","ascent":8,"height":10,"chars":["\uE107"]},
+{"type":"bitmap","file":"custom:font/badges/orange_right.png","ascent":8,"height":10,"chars":["\uE108"]},
+{"type":"bitmap","file":"custom:font/icons/bread.png","ascent":8,"height":10,"chars":["\uE201"]},
+{"type":"bitmap","file":"custom:font/icons/heart.png","ascent":8,"height":10,"chars":["\uE202"]}]}

@@ -1,0 +1,1786 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/admin_red/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue100"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/admin_red/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue101"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/admin_red/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue102"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/admin_red/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue103"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/admin_red/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue104"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/admin_red/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue105"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/admin_red/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue106"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/admin_red/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue107"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/admin_red/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue108"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/white/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue109"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/white/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue10a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/white/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue10b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/white/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue10c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/white/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue10d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/white/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue10e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/white/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue10f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/white/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue110"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/white/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue111"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/black/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue112"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/black/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue113"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/black/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue114"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/black/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue115"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/black/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue116"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/black/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue117"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/black/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue118"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/black/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue119"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/black/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue11a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gray/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue11b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gray/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue11c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gray/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue11d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gray/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue11e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gray/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue11f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gray/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue120"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gray/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue121"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gray/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue122"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gray/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue123"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/orange/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue124"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/orange/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue125"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/orange/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue126"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/orange/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue127"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/orange/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue128"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/orange/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue129"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/orange/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue12a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/orange/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue12b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/orange/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue12c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/yellow/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue12d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/yellow/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue12e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/yellow/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue12f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/yellow/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue130"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/yellow/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue131"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/yellow/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue132"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/yellow/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue133"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/yellow/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue134"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/yellow/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue135"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/green/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue136"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/green/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue137"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/green/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue138"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/green/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue139"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/green/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue13a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/green/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue13b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/green/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue13c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/green/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue13d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/green/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue13e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lime/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue13f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lime/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue140"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lime/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue141"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lime/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue142"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lime/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue143"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lime/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue144"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lime/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue145"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lime/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue146"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lime/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue147"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/cyan/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue148"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/cyan/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue149"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/cyan/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue14a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/cyan/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue14b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/cyan/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue14c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/cyan/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue14d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/cyan/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue14e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/cyan/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue14f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/cyan/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue150"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/blue/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue151"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/blue/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue152"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/blue/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue153"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/blue/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue154"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/blue/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue155"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/blue/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue156"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/blue/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue157"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/blue/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue158"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/blue/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue159"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/dark_blue/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue15a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/dark_blue/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue15b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/dark_blue/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue15c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/dark_blue/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue15d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/dark_blue/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue15e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/dark_blue/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue15f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/dark_blue/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue160"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/dark_blue/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue161"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/dark_blue/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue162"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/purple/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue163"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/purple/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue164"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/purple/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue165"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/purple/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue166"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/purple/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue167"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/purple/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue168"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/purple/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue169"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/purple/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue16a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/purple/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue16b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/pink/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue16c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/pink/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue16d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/pink/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue16e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/pink/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue16f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/pink/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue170"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/pink/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue171"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/pink/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue172"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/pink/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue173"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/pink/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue174"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/crimson/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue175"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/crimson/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue176"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/crimson/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue177"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/crimson/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue178"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/crimson/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue179"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/crimson/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue17a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/crimson/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue17b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/crimson/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue17c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/crimson/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue17d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue17e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue17f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue180"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue181"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue182"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue183"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue184"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue185"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue186"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_red/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue187"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_red/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue188"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_red/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue189"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_red/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue18a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_red/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue18b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_red/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue18c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_red/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue18d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_red/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue18e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_red/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue18f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_blue/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue190"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_blue/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue191"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_blue/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue192"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_blue/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue193"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_blue/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue194"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_blue/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue195"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_blue/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue196"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_blue/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue197"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_blue/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue198"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_purple/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue199"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_purple/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue19a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_purple/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue19b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_purple/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue19c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_purple/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue19d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_purple/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue19e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_purple/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue19f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_purple/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1a0"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/glitch_purple/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1a1"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/silver/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1a2"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/silver/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1a3"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/silver/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1a4"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/silver/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1a5"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/silver/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1a6"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/silver/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1a7"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/silver/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1a8"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/silver/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1a9"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/silver/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1aa"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gold/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1ab"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gold/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1ac"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gold/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1ad"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gold/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1ae"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gold/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1af"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gold/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1b0"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gold/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1b1"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gold/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1b2"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/gold/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1b3"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1b4"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1b5"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1b6"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1b7"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1b8"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1b9"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1ba"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1bb"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1bc"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1bd"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1be"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1bf"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1c0"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1c1"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1c2"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1c3"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1c4"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue1c5"
+      ]
+    }
+  ]
+}

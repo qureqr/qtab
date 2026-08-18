@@ -1,0 +1,1038 @@
+#!/usr/bin/env python3
+"""Generate the QChat resource-pack pixel art and its visual catalogue.
+
+The output is deliberately drawn on the integer pixel grid.  No font file,
+random source, resampling filter, or platform-specific drawing primitive is
+used, so repeated runs produce the same pixels on every Pillow-supported OS.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Iterable
+
+try:
+    from PIL import Image, ImageColor, ImageDraw
+except ImportError as exc:  # pragma: no cover - developer convenience
+    raise SystemExit("Pillow is required: py -3 -m pip install Pillow") from exc
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PACK = ROOT / "resource-pack"
+QCHAT = PACK / "assets" / "qchat"
+FONT_DIR = QCHAT / "font"
+TEXTURE_DIR = QCHAT / "textures" / "font"
+BACKGROUND_DIR = TEXTURE_DIR / "backgrounds"
+PREFIX_DIR = TEXTURE_DIR / "prefixes"
+SUFFIX_DIR = TEXTURE_DIR / "suffixes"
+DOCS = ROOT / "docs"
+
+TEXTURE_HEIGHT = 10
+FONT_ASCENT = 8
+FONT_HEIGHT = 10
+SEGMENT_WIDTHS = (1, 2, 4, 8, 16, 32, 64)
+BACKGROUND_BASE = 0xE100
+POSITIVE_SPACE_BASE = 0xE200
+NEGATIVE_SPACE_BASE = 0xE210
+PREFIX_BASE = 0xE300
+SUFFIX_BASE = 0xE400
+
+
+def color(value: str) -> tuple[int, int, int, int]:
+    return (*ImageColor.getrgb(value), 255)
+
+
+TRANSPARENT = (0, 0, 0, 0)
+
+
+@dataclass(frozen=True)
+class Theme:
+    id: str
+    display_name: str
+    group: str
+    shape: str
+    outline: str
+    base: str
+    highlight: str
+    shadow: str
+    accent: str
+    pattern: str
+    text_color: str
+
+
+THEMES = (
+    Theme("admin_red", "Admin Red", "clean", "angled", "#310407", "#c4141f", "#ff4a3f", "#770711", "#ffd05a", "admin", "#ffffff"),
+    Theme("white", "Pure White", "clean", "round", "#343943", "#e8edf2", "#ffffff", "#aab2bd", "#cbd4df", "clean", "#202020"),
+    Theme("black", "Obsidian Black", "clean", "square", "#05070a", "#151a21", "#303946", "#080a0e", "#667386", "rivets", "#f2f4f8"),
+    Theme("gray", "Steel Gray", "clean", "notched", "#20252c", "#626b76", "#939da8", "#343a43", "#bac3cc", "brushed", "#ffffff"),
+    Theme("orange", "Ember Orange", "clean", "round", "#4c1900", "#e65d00", "#ffad24", "#8f2c00", "#ffe36a", "ember", "#ffffff"),
+    Theme("yellow", "Sun Yellow", "clean", "angled", "#5b3d00", "#e9b900", "#ffe45a", "#9c6d00", "#fff7a8", "rays", "#25200b"),
+    Theme("green", "Forest Green", "clean", "round", "#072d16", "#13843f", "#45ce68", "#075527", "#9df27b", "vine", "#ffffff"),
+    Theme("lime", "Slime Lime", "clean", "soft", "#234800", "#73c900", "#c2ff38", "#397d00", "#ecff84", "bubbles", "#183000"),
+    Theme("cyan", "Aqua Circuit", "clean", "notched", "#003c48", "#008fa5", "#30e6eb", "#005867", "#9fffff", "circuit", "#ffffff"),
+    Theme("blue", "Royal Blue", "clean", "round", "#071d55", "#164fbd", "#4c92ff", "#0b2d79", "#8fc7ff", "wave", "#ffffff"),
+    Theme("dark_blue", "Midnight Blue", "clean", "angled", "#040d2b", "#132f72", "#2856ad", "#081940", "#5189dd", "deep", "#ffffff"),
+    Theme("purple", "Arcane Purple", "clean", "notched", "#260642", "#7221aa", "#b84fe1", "#420b68", "#e990ff", "runes", "#ffffff"),
+    Theme("pink", "Rose Pink", "clean", "round", "#57112f", "#d63d82", "#ff8fbe", "#8d1d53", "#ffd0df", "sparkle", "#ffffff"),
+    Theme("crimson", "Crimson", "premium", "spike", "#26000c", "#8e0f32", "#e12a55", "#52051b", "#ff718c", "slashes", "#ffffff"),
+    Theme("void", "Void", "premium", "void", "#08030f", "#180d2b", "#48206e", "#08050f", "#a641f4", "void", "#f1dcff"),
+    Theme("glitch_red", "Red Glitch", "glitch", "glitch", "#190309", "#520914", "#d31834", "#25030b", "#ff4962", "glitch_red", "#ffffff"),
+    Theme("glitch_blue", "Blue Glitch", "glitch", "glitch", "#020d21", "#062e69", "#087fe0", "#031633", "#25e1ff", "glitch_blue", "#ffffff"),
+    Theme("glitch_purple", "Purple Glitch", "glitch", "glitch", "#13051f", "#3f115f", "#9d20cf", "#240832", "#f03dff", "glitch_purple", "#ffffff"),
+    Theme("silver", "Silver", "premium", "gem", "#2d333b", "#89929c", "#e7edf2", "#555d66", "#ffffff", "metal", "#171a1e"),
+    Theme("gold", "Royal Gold", "premium", "gem", "#4f2c00", "#c88700", "#ffd83d", "#805000", "#fff1a0", "jewel", "#2d1b00"),
+    Theme("ice", "Glacial Ice", "premium", "crystal", "#044463", "#25a6ca", "#a7f6ff", "#087493", "#e5ffff", "crystal", "#062c3d"),
+    Theme("toxic", "Toxic", "premium", "hazard", "#182900", "#4e8e00", "#b7f116", "#2d5800", "#e9ff57", "hazard", "#102000"),
+)
+
+
+PREFIX_NAMES = (
+    "admin", "crown", "pentagram", "star", "diamond", "wing",
+    "skull", "eye", "lightning", "flame", "glitch", "void",
+)
+
+SUFFIX_NAMES = (
+    "heart", "flame", "spark", "star", "diamond", "cross", "glitch",
+    "glitch_red", "glitch_blue", "glitch_purple", "eye", "moon", "void",
+    "lightning", "pixel_wing",
+)
+
+
+PIECE_NAMES = ("left", *(str(width) for width in SEGMENT_WIDTHS), "right")
+
+
+def shade_rows(theme: Theme) -> tuple[tuple[int, int, int, int], ...]:
+    return (
+        color(theme.outline),
+        color(theme.highlight),
+        color(theme.base),
+        color(theme.base),
+        color(theme.base),
+        color(theme.base),
+        color(theme.base),
+        color(theme.base),
+        color(theme.shadow),
+        color(theme.outline),
+    )
+
+
+def decorate_background(img: Image.Image, theme: Theme) -> None:
+    """Add low-contrast, tile-safe detail without opening alpha holes."""
+    width = img.width
+    px = img.load()
+    accent = color(theme.accent)
+    highlight = color(theme.highlight)
+    shadow = color(theme.shadow)
+    pattern = theme.pattern
+
+    for x in range(width):
+        if pattern == "admin":
+            if x % 8 in (1, 2):
+                px[x, 1] = accent
+            if x % 8 == 6:
+                px[x, 7] = shadow
+        elif pattern == "clean":
+            if x % 8 == 3:
+                px[x, 2] = accent
+        elif pattern == "rivets":
+            if x % 8 == 1:
+                px[x, 2] = accent
+                px[x, 7] = shadow
+        elif pattern == "brushed":
+            if x % 4 in (0, 1):
+                px[x, 3] = highlight
+            if x % 4 == 2:
+                px[x, 6] = shadow
+        elif pattern == "ember":
+            if x % 8 in (1, 5):
+                px[x, 2 + (x % 3)] = accent
+            if x % 8 == 3:
+                px[x, 7] = shadow
+        elif pattern == "rays":
+            if x % 8 in (0, 4):
+                px[x, 2] = accent
+            if x % 8 in (2, 6):
+                px[x, 7] = highlight
+        elif pattern == "vine":
+            px[x, 6 if x % 4 < 2 else 5] = shadow
+            if x % 8 in (1, 6):
+                px[x, 3] = accent
+        elif pattern == "bubbles":
+            if x % 8 in (1, 5):
+                px[x, 3 if x % 8 == 1 else 6] = accent
+        elif pattern == "circuit":
+            if x % 8 in (0, 1, 4):
+                px[x, 2] = accent
+            if x % 8 in (4, 5, 6):
+                px[x, 7] = shadow
+            if x % 8 == 4:
+                px[x, 3] = accent
+        elif pattern == "wave":
+            px[x, 2 if x % 8 < 4 else 3] = accent
+            px[x, 7 if x % 8 < 4 else 6] = shadow
+        elif pattern == "deep":
+            if x % 8 in (2, 3):
+                px[x, 2] = accent
+            if x % 8 in (0, 5):
+                px[x, 7] = shadow
+        elif pattern == "runes":
+            if x % 8 in (1, 2, 5):
+                px[x, 2 + ((x // 2) % 2)] = accent
+            if x % 8 == 5:
+                px[x, 6] = highlight
+        elif pattern == "sparkle":
+            if x % 8 == 2:
+                px[x, 2] = accent
+                px[x, 3] = accent
+            if x % 8 == 6:
+                px[x, 6] = highlight
+        elif pattern == "slashes":
+            if x % 8 in (1, 2):
+                px[x, 2 + (x % 2)] = accent
+            if x % 8 in (5, 6):
+                px[x, 6 + (x % 2)] = shadow
+        elif pattern == "void":
+            if x % 8 == 1:
+                px[x, 3] = accent
+            if x % 8 == 5:
+                px[x, 6] = highlight
+            if x % 8 == 7:
+                px[x, 2] = shadow
+        elif pattern == "glitch_red":
+            if x % 8 in (0, 1, 5):
+                px[x, 2] = accent
+            if x % 8 in (3, 4):
+                px[x, 6] = highlight
+            if x % 8 == 6:
+                px[x, 4] = shadow
+        elif pattern == "glitch_blue":
+            if x % 8 in (2, 3, 7):
+                px[x, 2] = accent
+            if x % 8 in (0, 5):
+                px[x, 7] = highlight
+            if x % 8 == 4:
+                px[x, 4] = shadow
+        elif pattern == "glitch_purple":
+            if x % 8 in (1, 4, 5):
+                px[x, 3] = accent
+            if x % 8 in (2, 6):
+                px[x, 7] = highlight
+            if x % 8 == 0:
+                px[x, 5] = shadow
+        elif pattern == "metal":
+            if x % 8 < 4:
+                px[x, 2] = accent
+            if x % 8 in (3, 7):
+                px[x, 7] = shadow
+        elif pattern == "jewel":
+            if x % 8 in (0, 1, 2):
+                px[x, 2] = accent
+            if x % 8 in (4, 5):
+                px[x, 7] = shadow
+            if x % 8 == 6:
+                px[x, 3] = highlight
+        elif pattern == "crystal":
+            if x % 8 in (0, 4):
+                px[x, 2] = accent
+                px[x, 3] = accent
+            if x % 8 in (2, 6):
+                px[x, 7] = highlight
+        elif pattern == "hazard":
+            if x % 8 in (0, 1, 2):
+                px[x, 2] = accent
+            if x % 8 in (4, 5, 6):
+                px[x, 7] = shadow
+            if x % 8 == 3:
+                px[x, 3] = highlight
+
+
+def clip_cap(img: Image.Image, side: str, shape: str) -> None:
+    outer_x = 0 if side == "left" else img.width - 1
+    next_x = 1 if side == "left" else img.width - 2
+    clear: set[tuple[int, int]] = set()
+
+    if shape in {"round", "soft"}:
+        clear.update((outer_x, y) for y in (0, 1, 8, 9))
+    elif shape in {"angled", "gem"}:
+        clear.update((outer_x, y) for y in (0, 1, 8, 9))
+        clear.update((next_x, y) for y in (0, 9))
+    elif shape == "notched":
+        clear.update((outer_x, y) for y in (0, 4, 5, 9))
+    elif shape == "spike":
+        clear.update((outer_x, y) for y in (0, 1, 3, 6, 8, 9))
+        clear.update((next_x, y) for y in (0, 9))
+    elif shape == "void":
+        clear.update((outer_x, y) for y in (0, 1, 2, 7, 8, 9))
+    elif shape == "glitch":
+        clear.update((outer_x, y) for y in ((0, 1, 4, 8, 9) if side == "left" else (0, 1, 5, 8, 9)))
+    elif shape == "crystal":
+        clear.update((outer_x, y) for y in (0, 1, 3, 6, 8, 9))
+        clear.update((next_x, y) for y in (0, 9))
+    elif shape == "hazard":
+        clear.update((outer_x, y) for y in (0, 2, 5, 8, 9))
+
+    for point in clear:
+        img.putpixel(point, TRANSPARENT)
+
+
+def make_background_piece(theme: Theme, piece: str) -> Image.Image:
+    width = 3 if piece in {"left", "right"} else int(piece)
+    img = Image.new("RGBA", (width, TEXTURE_HEIGHT), TRANSPARENT)
+    rows = shade_rows(theme)
+    px = img.load()
+    for y, row_color in enumerate(rows):
+        for x in range(width):
+            px[x, y] = row_color
+    decorate_background(img, theme)
+    if piece in {"left", "right"}:
+        clip_cap(img, piece, theme.shape)
+        inner_x = width - 1 if piece == "left" else 0
+        accent = color(theme.accent)
+        img.putpixel((inner_x, 1), accent)
+        img.putpixel((inner_x, 8), color(theme.shadow))
+    return img
+
+
+TINY_FONT = {
+    "A": ("010", "101", "111", "101", "101"),
+    "D": ("110", "101", "101", "101", "110"),
+    "I": ("111", "010", "010", "010", "111"),
+    "M": ("10001", "11011", "10101", "10001", "10001"),
+    "N": ("1001", "1101", "1011", "1001", "1001"),
+}
+
+
+def draw_tiny_text(draw: ImageDraw.ImageDraw, xy: tuple[int, int], text: str, fill: tuple[int, int, int, int]) -> None:
+    x, y = xy
+    for char in text:
+        rows = TINY_FONT[char]
+        for row_y, row in enumerate(rows):
+            for col_x, bit in enumerate(row):
+                if bit == "1":
+                    draw.point((x + col_x, y + row_y), fill=fill)
+        x += len(rows[0]) + 1
+
+
+def crop_horizontal(img: Image.Image) -> Image.Image:
+    alpha = img.getchannel("A")
+    bbox = alpha.getbbox()
+    if bbox is None:
+        raise ValueError("Generated an empty sprite")
+    return img.crop((bbox[0], 0, bbox[2], TEXTURE_HEIGHT))
+
+
+def make_admin() -> Image.Image:
+    img = Image.new("RGBA", (29, 10), TRANSPARENT)
+    draw = ImageDraw.Draw(img)
+    outline = color("#270306")
+    red = color("#d21520")
+    light = color("#ff5144")
+    dark = color("#71060d")
+    draw.polygon(((1, 0), (27, 0), (28, 1), (28, 8), (27, 9), (1, 9), (0, 8), (0, 1)), fill=outline)
+    draw.rectangle((1, 1, 27, 8), fill=red)
+    draw.line((2, 1, 26, 1), fill=light)
+    draw.line((2, 8, 26, 8), fill=dark)
+    draw.point((1, 2), fill=color("#ffb228"))
+    draw.point((27, 7), fill=color("#ffb228"))
+    draw_tiny_text(draw, (3, 2), "ADMIN", color("#fff2c7"))
+    return crop_horizontal(img)
+
+
+def make_crown(width: int = 13) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, gold, hi, dark, jewel = map(color, ("#3b2100", "#e6a500", "#fff04a", "#8c5000", "#ef344c"))
+    d.polygon(((0, 2), (2, 4), (3, 0), (6, 4), (9, 0), (10, 4), (12, 2), (11, 8), (1, 8)), fill=o)
+    d.polygon(((1, 3), (3, 5), (4, 2), (6, 5), (8, 2), (9, 5), (11, 3), (10, 7), (2, 7)), fill=gold)
+    d.line((3, 6, 9, 6), fill=hi)
+    d.line((2, 8, 10, 8), fill=dark)
+    d.point((6, 6), fill=jewel)
+    d.point((0, 2), fill=hi)
+    d.point((12, 2), fill=hi)
+    return crop_horizontal(img)
+
+
+def make_pentagram(width: int = 13) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, red, hi = map(color, ("#250208", "#b80c24", "#ff3b4c"))
+    d.ellipse((1, 0, 11, 9), fill=o)
+    d.ellipse((2, 1, 10, 8), outline=red)
+    points = ((6, 1), (8, 7), (2, 3), (10, 3), (4, 7), (6, 1))
+    d.line(points, fill=hi, width=1)
+    d.point((0, 5), fill=red)
+    d.point((12, 4), fill=red)
+    return crop_horizontal(img)
+
+
+def make_star(width: int = 11) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, gold, hi, dark = map(color, ("#3a2100", "#e9a900", "#fff35b", "#9b5900"))
+    outer = ((5, 0), (7, 3), (10, 3), (8, 5), (9, 9), (5, 7), (1, 9), (2, 5), (0, 3), (3, 3))
+    inner = ((5, 1), (6, 4), (9, 4), (7, 5), (8, 8), (5, 6), (2, 8), (3, 5), (1, 4), (4, 4))
+    d.polygon(outer, fill=o)
+    d.polygon(inner, fill=gold)
+    d.line((4, 2, 6, 2), fill=hi)
+    d.point((8, 8), fill=dark)
+    return crop_horizontal(img)
+
+
+def make_diamond(width: int = 11) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, cyan, hi, blue, dark = map(color, ("#002a3e", "#1acded", "#b5ffff", "#1687d2", "#075387"))
+    d.polygon(((2, 0), (8, 0), (10, 3), (5, 9), (0, 3)), fill=o)
+    d.polygon(((2, 1), (8, 1), (9, 3), (5, 8), (1, 3)), fill=cyan)
+    d.polygon(((2, 2), (5, 1), (4, 4), (1, 3)), fill=hi)
+    d.polygon(((5, 1), (8, 2), (9, 3), (6, 4)), fill=blue)
+    d.polygon(((4, 4), (6, 4), (5, 8)), fill=dark)
+    return crop_horizontal(img)
+
+
+def make_wing(width: int = 15) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, blue, white, hi = map(color, ("#07152d", "#308bd6", "#d9efff", "#ffffff"))
+    d.polygon(((14, 0), (11, 1), (8, 3), (5, 2), (6, 5), (2, 4), (4, 7), (0, 7), (5, 9), (9, 8), (12, 5)), fill=o)
+    d.polygon(((13, 1), (10, 2), (8, 4), (6, 3), (7, 6), (3, 5), (5, 7), (2, 7), (6, 8), (9, 7), (11, 4)), fill=white)
+    d.line((4, 6, 9, 5, 12, 2), fill=blue)
+    d.line((7, 7, 10, 6), fill=hi)
+    return crop_horizontal(img)
+
+
+def make_skull(width: int = 11) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, bone, hi, shade = map(color, ("#12151a", "#dce2e6", "#ffffff", "#87909a"))
+    d.polygon(((2, 0), (8, 0), (10, 2), (10, 6), (8, 8), (8, 9), (2, 9), (2, 8), (0, 6), (0, 2)), fill=o)
+    d.polygon(((2, 1), (8, 1), (9, 3), (9, 6), (7, 7), (7, 8), (3, 8), (3, 7), (1, 6), (1, 3)), fill=bone)
+    d.rectangle((2, 3, 4, 5), fill=o)
+    d.rectangle((6, 3, 8, 5), fill=o)
+    d.point((5, 6), fill=o)
+    d.point((3, 1), fill=hi)
+    d.line((4, 8, 6, 8), fill=shade)
+    return crop_horizontal(img)
+
+
+def make_eye(width: int = 15) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, teal, pale, green, dark = map(color, ("#031b22", "#1d9aa8", "#9cfff2", "#58dc38", "#073e22"))
+    d.polygon(((0, 5), (3, 1), (7, 0), (11, 1), (14, 5), (11, 8), (7, 9), (3, 8)), fill=o)
+    d.polygon(((2, 5), (4, 2), (7, 1), (10, 2), (12, 5), (10, 7), (7, 8), (4, 7)), fill=pale)
+    d.ellipse((4, 1, 10, 8), fill=teal)
+    d.rectangle((6, 2, 8, 7), fill=green)
+    d.rectangle((7, 3, 8, 6), fill=dark)
+    d.point((6, 2), fill=color("#ffffff"))
+    return crop_horizontal(img)
+
+
+def make_lightning(width: int = 9) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, gold, hi, orange = map(color, ("#3b2200", "#f2b500", "#fff760", "#e56800"))
+    outer = ((5, 0), (8, 0), (6, 3), (8, 3), (2, 9), (3, 5), (0, 5))
+    inner = ((5, 1), (7, 1), (5, 4), (6, 4), (3, 7), (4, 4), (2, 4))
+    d.polygon(outer, fill=o)
+    d.polygon(inner, fill=gold)
+    d.line((5, 1, 6, 1), fill=hi)
+    d.point((2, 8), fill=orange)
+    return crop_horizontal(img)
+
+
+def make_flame(width: int = 10) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, red, orange, yellow, pale = map(color, ("#330906", "#df2608", "#ff7509", "#ffc928", "#fff275"))
+    d.polygon(((5, 0), (7, 3), (9, 4), (9, 7), (7, 9), (2, 9), (0, 7), (1, 4), (3, 5), (3, 2)), fill=o)
+    d.polygon(((5, 1), (6, 4), (8, 4), (8, 7), (6, 8), (2, 8), (1, 7), (2, 5), (4, 6), (4, 3)), fill=red)
+    d.polygon(((5, 3), (7, 6), (6, 8), (3, 8), (2, 7), (4, 5)), fill=orange)
+    d.polygon(((5, 5), (6, 7), (5, 8), (4, 8), (3, 7)), fill=yellow)
+    d.point((5, 6), fill=pale)
+    return crop_horizontal(img)
+
+
+def make_glitch(width: int = 15, variant: str = "rgb") -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    palettes = {
+        "rgb": ("#03070b", "#11deed", "#ed28dc", "#fafafa"),
+        "red": ("#190307", "#ff213f", "#851020", "#ffd5d8"),
+        "blue": ("#020c22", "#22bcff", "#1d4fdd", "#d8f7ff"),
+        "purple": ("#10021c", "#d62fff", "#6414b9", "#f4c9ff"),
+    }
+    o, a, b, hi = map(color, palettes[variant])
+    if variant == "rgb":
+        d.rectangle((2, 1, 11, 2), fill=o)
+        d.rectangle((0, 3, 9, 4), fill=a)
+        d.rectangle((5, 5, 14, 6), fill=b)
+        d.rectangle((2, 7, 11, 8), fill=o)
+        d.rectangle((4, 2, 8, 7), fill=o)
+        d.line((5, 3, 10, 3), fill=hi)
+    elif variant == "red":
+        d.rectangle((0, 1, 8, 2), fill=a)
+        d.rectangle((4, 3, 13, 4), fill=o)
+        d.rectangle((2, 5, 10, 6), fill=b)
+        d.rectangle((6, 7, 14, 8), fill=a)
+        d.point((11, 5), fill=hi)
+    elif variant == "blue":
+        d.rectangle((3, 0, 12, 1), fill=b)
+        d.rectangle((0, 2, 8, 3), fill=a)
+        d.rectangle((5, 4, 14, 5), fill=o)
+        d.rectangle((1, 6, 11, 7), fill=a)
+        d.rectangle((4, 8, 13, 9), fill=b)
+        d.line((6, 4, 9, 4), fill=hi)
+    else:
+        d.rectangle((1, 1, 11, 2), fill=b)
+        d.rectangle((4, 3, 14, 4), fill=a)
+        d.rectangle((0, 5, 8, 6), fill=o)
+        d.rectangle((3, 7, 12, 8), fill=a)
+        d.point((13, 6), fill=hi)
+        d.point((1, 8), fill=hi)
+    return crop_horizontal(img)
+
+
+def make_void(width: int = 12) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, dark, purple, hi = map(color, ("#08030f", "#160722", "#7b18b6", "#d744ff"))
+    d.ellipse((1, 0, 10, 9), fill=o)
+    d.ellipse((2, 1, 9, 8), fill=purple)
+    d.ellipse((3, 2, 8, 7), fill=dark)
+    d.arc((1, 0, 10, 9), 190, 320, fill=hi)
+    d.point((0, 2), fill=purple)
+    d.point((11, 7), fill=hi)
+    return crop_horizontal(img)
+
+
+def make_heart(width: int = 10) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, pink, red, hi = map(color, ("#41091c", "#ff3f7a", "#d3154e", "#ffb0c7"))
+    d.polygon(((1, 1), (4, 1), (5, 3), (6, 1), (9, 1), (9, 5), (5, 9), (0, 5), (0, 2)), fill=o)
+    d.polygon(((1, 2), (4, 2), (5, 4), (6, 2), (8, 2), (8, 5), (5, 8), (1, 5)), fill=pink)
+    d.polygon(((5, 5), (8, 3), (8, 5), (5, 8)), fill=red)
+    d.point((2, 2), fill=hi)
+    return crop_horizontal(img)
+
+
+def make_spark(width: int = 9) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, gold, hi, cyan = map(color, ("#372100", "#ffc91c", "#fff7a0", "#43eaff"))
+    d.polygon(((4, 0), (5, 3), (8, 4), (5, 5), (4, 9), (3, 5), (0, 4), (3, 3)), fill=o)
+    d.polygon(((4, 1), (4, 4), (7, 4), (4, 5), (4, 8), (3, 5), (1, 4), (4, 4)), fill=gold)
+    d.point((4, 2), fill=hi)
+    d.point((8, 1), fill=cyan)
+    d.point((0, 8), fill=cyan)
+    return crop_horizontal(img)
+
+
+def make_cross(width: int = 9) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, gold, hi, shadow = map(color, ("#3a2400", "#eab20b", "#fff07a", "#946200"))
+    d.polygon(((3, 0), (6, 0), (6, 3), (8, 3), (8, 6), (6, 6), (6, 9), (3, 9), (3, 6), (0, 6), (0, 3), (3, 3)), fill=o)
+    d.polygon(((4, 1), (5, 1), (5, 4), (7, 4), (7, 5), (5, 5), (5, 8), (4, 8), (4, 5), (1, 5), (1, 4), (4, 4)), fill=gold)
+    d.line((4, 1, 5, 1), fill=hi)
+    d.line((5, 6, 5, 8), fill=shadow)
+    return crop_horizontal(img)
+
+
+def make_moon(width: int = 9) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, blue, pale, white = map(color, ("#071b42", "#228ee1", "#9deaff", "#e8ffff"))
+    d.ellipse((0, 0, 8, 9), fill=o)
+    d.ellipse((1, 1, 7, 8), fill=blue)
+    d.ellipse((4, 0, 8, 6), fill=TRANSPARENT)
+    d.line((2, 2, 3, 1), fill=pale)
+    d.point((1, 4), fill=white)
+    return crop_horizontal(img)
+
+
+def make_pixel_wing(width: int = 13) -> Image.Image:
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    d = ImageDraw.Draw(img)
+    o, blue, white, hi = map(color, ("#081a3a", "#3188d5", "#d8f0ff", "#ffffff"))
+    d.polygon(((0, 1), (3, 2), (5, 4), (7, 4), (9, 2), (12, 1), (11, 5), (9, 8), (7, 6), (5, 6), (3, 8), (1, 5)), fill=o)
+    d.polygon(((1, 2), (4, 3), (5, 5), (3, 6), (2, 4)), fill=white)
+    d.polygon(((11, 2), (8, 3), (7, 5), (9, 6), (10, 4)), fill=white)
+    d.line((2, 3, 4, 4), fill=hi)
+    d.line((8, 4, 10, 3), fill=blue)
+    return crop_horizontal(img)
+
+
+def make_prefix(name: str) -> Image.Image:
+    makers = {
+        "admin": make_admin,
+        "crown": make_crown,
+        "pentagram": make_pentagram,
+        "star": make_star,
+        "diamond": make_diamond,
+        "wing": make_wing,
+        "skull": make_skull,
+        "eye": make_eye,
+        "lightning": make_lightning,
+        "flame": make_flame,
+        "glitch": make_glitch,
+        "void": make_void,
+    }
+    return makers[name]()
+
+
+def make_suffix(name: str) -> Image.Image:
+    makers = {
+        "heart": make_heart,
+        "flame": lambda: make_flame(10),
+        "spark": make_spark,
+        "star": lambda: make_star(11),
+        "diamond": lambda: make_diamond(11),
+        "cross": make_cross,
+        "glitch": lambda: make_glitch(15, "rgb"),
+        "glitch_red": lambda: make_glitch(15, "red"),
+        "glitch_blue": lambda: make_glitch(15, "blue"),
+        "glitch_purple": lambda: make_glitch(15, "purple"),
+        "eye": lambda: make_eye(15),
+        "moon": make_moon,
+        "void": lambda: make_void(12),
+        "lightning": lambda: make_lightning(9),
+        "pixel_wing": make_pixel_wing,
+    }
+    return makers[name]()
+
+
+def save_png(img: Image.Image, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path, format="PNG", optimize=False, compress_level=9)
+
+
+def codepoint(value: int) -> str:
+    return f"U+{value:04X}"
+
+
+def background_codepoints() -> dict[str, dict[str, int]]:
+    result: dict[str, dict[str, int]] = {}
+    cursor = BACKGROUND_BASE
+    for theme in THEMES:
+        result[theme.id] = {}
+        for piece in PIECE_NAMES:
+            result[theme.id][piece] = cursor
+            cursor += 1
+    return result
+
+
+def write_json(path: Path, payload: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=True) + "\n", encoding="utf-8", newline="\n")
+
+
+def make_font_jsons(
+    bg_codes: dict[str, dict[str, int]],
+) -> None:
+    background_providers = []
+    for theme in THEMES:
+        for piece in PIECE_NAMES:
+            background_providers.append({
+                "type": "bitmap",
+                "file": f"qchat:font/backgrounds/{theme.id}/{piece}.png",
+                "ascent": FONT_ASCENT,
+                "height": FONT_HEIGHT,
+                "chars": [chr(bg_codes[theme.id][piece])],
+            })
+
+    model_providers = []
+    for index, name in enumerate(PREFIX_NAMES):
+        model_providers.append({
+            "type": "bitmap",
+            "file": f"qchat:font/prefixes/{name}.png",
+            "ascent": FONT_ASCENT,
+            "height": FONT_HEIGHT,
+            "chars": [chr(PREFIX_BASE + index)],
+        })
+    for index, name in enumerate(SUFFIX_NAMES):
+        model_providers.append({
+            "type": "bitmap",
+            "file": f"qchat:font/suffixes/{name}.png",
+            "ascent": FONT_ASCENT,
+            "height": FONT_HEIGHT,
+            "chars": [chr(SUFFIX_BASE + index)],
+        })
+
+    positive = {chr(POSITIVE_SPACE_BASE + index): width for index, width in enumerate((*SEGMENT_WIDTHS, 128))}
+    negative = {chr(NEGATIVE_SPACE_BASE + index): -width for index, width in enumerate((*SEGMENT_WIDTHS, 128))}
+
+    write_json(FONT_DIR / "backgrounds.json", {"providers": background_providers})
+    write_json(FONT_DIR / "models.json", {"providers": model_providers})
+    write_json(FONT_DIR / "spaces.json", {"providers": [{"type": "space", "advances": {**positive, **negative}}]})
+
+
+PIXEL_FONT = {
+    "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
+    "B": ("11110", "10001", "10001", "11110", "10001", "10001", "11110"),
+    "C": ("01111", "10000", "10000", "10000", "10000", "10000", "01111"),
+    "D": ("11110", "10001", "10001", "10001", "10001", "10001", "11110"),
+    "E": ("11111", "10000", "10000", "11110", "10000", "10000", "11111"),
+    "F": ("11111", "10000", "10000", "11110", "10000", "10000", "10000"),
+    "G": ("01111", "10000", "10000", "10111", "10001", "10001", "01111"),
+    "H": ("10001", "10001", "10001", "11111", "10001", "10001", "10001"),
+    "I": ("1", "1", "1", "1", "1", "1", "1"),
+    "J": ("00111", "00010", "00010", "00010", "00010", "10010", "01100"),
+    "K": ("10001", "10010", "10100", "11000", "10100", "10010", "10001"),
+    "L": ("10000", "10000", "10000", "10000", "10000", "10000", "11111"),
+    "M": ("10001", "11011", "10101", "10101", "10001", "10001", "10001"),
+    "N": ("10001", "11001", "10101", "10011", "10001", "10001", "10001"),
+    "O": ("01110", "10001", "10001", "10001", "10001", "10001", "01110"),
+    "P": ("11110", "10001", "10001", "11110", "10000", "10000", "10000"),
+    "Q": ("01110", "10001", "10001", "10001", "10101", "10010", "01101"),
+    "R": ("11110", "10001", "10001", "11110", "10100", "10010", "10001"),
+    "S": ("01111", "10000", "10000", "01110", "00001", "00001", "11110"),
+    "T": ("11111", "00100", "00100", "00100", "00100", "00100", "00100"),
+    "U": ("10001", "10001", "10001", "10001", "10001", "10001", "01110"),
+    "V": ("10001", "10001", "10001", "10001", "10001", "01010", "00100"),
+    "W": ("10001", "10001", "10001", "10101", "10101", "11011", "10001"),
+    "X": ("10001", "10001", "01010", "00100", "01010", "10001", "10001"),
+    "Y": ("10001", "10001", "01010", "00100", "00100", "00100", "00100"),
+    "Z": ("11111", "00001", "00010", "00100", "01000", "10000", "11111"),
+    "0": ("01110", "10001", "10011", "10101", "11001", "10001", "01110"),
+    "1": ("010", "110", "010", "010", "010", "010", "111"),
+    "2": ("11110", "00001", "00001", "01110", "10000", "10000", "11111"),
+    "3": ("11110", "00001", "00001", "01110", "00001", "00001", "11110"),
+    "4": ("10010", "10010", "10010", "11111", "00010", "00010", "00010"),
+    "5": ("11111", "10000", "10000", "11110", "00001", "00001", "11110"),
+    "6": ("01111", "10000", "10000", "11110", "10001", "10001", "01110"),
+    "7": ("11111", "00001", "00010", "00100", "01000", "01000", "01000"),
+    "8": ("01110", "10001", "10001", "01110", "10001", "10001", "01110"),
+    "9": ("01110", "10001", "10001", "01111", "00001", "00001", "11110"),
+    "_": ("00000", "00000", "00000", "00000", "00000", "00000", "11111"),
+    "-": ("000", "000", "000", "111", "000", "000", "000"),
+    "/": ("00001", "00010", "00010", "00100", "01000", "01000", "10000"),
+    "+": ("000", "010", "010", "111", "010", "010", "000"),
+    ":": ("0", "1", "0", "0", "1", "0", "0"),
+    ".": ("0", "0", "0", "0", "0", "0", "1"),
+    " ": ("000", "000", "000", "000", "000", "000", "000"),
+    "a": ("0000", "0000", "0110", "0001", "0111", "1001", "0111"),
+    "e": ("0000", "0000", "0110", "1001", "1111", "1000", "0111"),
+    "f": ("0011", "0100", "1110", "0100", "0100", "0100", "0100"),
+    "h": ("1000", "1000", "1010", "1101", "1001", "1001", "1001"),
+    "i": ("1", "0", "1", "1", "1", "1", "1"),
+    "m": ("00000", "00000", "11010", "10101", "10101", "10101", "10101"),
+    "o": ("0000", "0000", "0110", "1001", "1001", "1001", "0110"),
+    "p": ("0000", "0000", "1110", "1001", "1110", "1000", "1000"),
+    "r": ("0000", "0000", "1011", "1100", "1000", "1000", "1000"),
+    "u": ("0000", "0000", "1001", "1001", "1001", "1011", "0111"),
+}
+
+
+def pixel_text_width(text: str) -> int:
+    if not text:
+        return 0
+    return sum(len(PIXEL_FONT.get(char, PIXEL_FONT[char.upper()])[0]) + 1 for char in text) - 1
+
+
+def draw_pixel_text(
+    image: Image.Image,
+    xy: tuple[int, int],
+    text: str,
+    fill: tuple[int, int, int, int],
+    max_width: int | None = None,
+) -> None:
+    x, y = xy
+    origin = x
+    for char in text:
+        rows = PIXEL_FONT.get(char, PIXEL_FONT.get(char.upper(), PIXEL_FONT[" "]))
+        glyph_width = len(rows[0])
+        if max_width is not None and x + glyph_width - origin > max_width:
+            break
+        for row_y, row in enumerate(rows):
+            for col_x, bit in enumerate(row):
+                if bit == "1":
+                    image.putpixel((x + col_x, y + row_y), fill)
+        x += glyph_width + 1
+
+
+def decompose_width(width: int) -> list[int]:
+    parts: list[int] = []
+    remaining = width
+    for segment in reversed(SEGMENT_WIDTHS):
+        while remaining >= segment:
+            parts.append(segment)
+            remaining -= segment
+    if remaining:
+        raise AssertionError(f"Could not decompose {width}")
+    return parts
+
+
+def compose_badge(theme: Theme, name: str, background_images: dict[tuple[str, str], Image.Image]) -> Image.Image:
+    text_width = pixel_text_width(name)
+    padding_left = 5
+    padding_right = 5
+    left_cap = background_images[(theme.id, "left")]
+    right_cap = background_images[(theme.id, "right")]
+    target_width = text_width + padding_left + padding_right
+    body_width = target_width - left_cap.width - right_cap.width
+    parts = [left_cap]
+    parts.extend(background_images[(theme.id, str(width))] for width in decompose_width(body_width))
+    parts.append(right_cap)
+    result = Image.new("RGBA", (sum(part.width for part in parts), TEXTURE_HEIGHT), TRANSPARENT)
+    cursor = 0
+    for part in parts:
+        result.alpha_composite(part, (cursor, 0))
+        cursor += part.width
+    if result.width != target_width:
+        raise AssertionError(f"Preview/runtime background width mismatch for {name}: {result.width} != {target_width}")
+    draw_pixel_text(result, (padding_left, 1), name, color(theme.text_color))
+    return result
+
+
+def draw_panel(img: Image.Image, box: tuple[int, int, int, int]) -> None:
+    d = ImageDraw.Draw(img)
+    d.rectangle(box, fill=color("#111a29"), outline=color("#33465d"))
+    x0, y0, x1, _ = box
+    d.line((x0 + 1, y0 + 1, x1 - 1, y0 + 1), fill=color("#465d78"))
+
+
+def make_preview(
+    background_images: dict[tuple[str, str], Image.Image],
+    prefixes: dict[str, Image.Image],
+    suffixes: dict[str, Image.Image],
+) -> None:
+    logical_width = 560
+    prefix_rows = (len(PREFIX_NAMES) + 3) // 4
+    suffix_rows = (len(SUFFIX_NAMES) + 4) // 5
+    prefix_top = 30
+    suffix_title = prefix_top + prefix_rows * 18 + 4
+    suffix_top = suffix_title + 12
+    background_title = suffix_top + suffix_rows * 18 + 6
+    backgrounds_top = background_title + 14
+    logical_height = backgrounds_top + len(THEMES) * 13 + 20
+    img = Image.new("RGBA", (logical_width, logical_height), color("#09101c"))
+    d = ImageDraw.Draw(img)
+
+    for y in range(logical_height):
+        stripe = 1 if (y // 8) % 2 else 0
+        shade = (9 + stripe * 2, 16 + stripe * 2, 28 + stripe * 3, 255)
+        d.line((0, y, logical_width - 1, y), fill=shade)
+
+    draw_panel(img, (4, 4, logical_width - 5, 19))
+    draw_pixel_text(img, (10, 8), "QCHAT COSMETIC LIBRARY / MC 1.21.11", color("#f4f8ff"))
+
+    draw_pixel_text(img, (6, 22), "PREFIX MODELS", color("#58ddff"))
+    card_w = 138
+    for index, name in enumerate(PREFIX_NAMES):
+        col, row = index % 4, index // 4
+        x, y = 4 + col * card_w, prefix_top + row * 18
+        draw_panel(img, (x, y, x + card_w - 3, y + 14))
+        sprite = prefixes[name]
+        img.alpha_composite(sprite, (x + 4, y + 2))
+        draw_pixel_text(img, (x + 38, y + 4), name.upper(), color("#e8eef7"), card_w - 44)
+
+    draw_pixel_text(img, (6, suffix_title), "SUFFIX MODELS", color("#ff78dc"))
+    suffix_card_w = 110
+    for index, name in enumerate(SUFFIX_NAMES):
+        col, row = index % 5, index // 5
+        x, y = 4 + col * suffix_card_w, suffix_top + row * 18
+        draw_panel(img, (x, y, x + suffix_card_w - 3, y + 14))
+        sprite = suffixes[name]
+        img.alpha_composite(sprite, (x + 3, y + 2))
+        draw_pixel_text(img, (x + 23, y + 4), name.upper(), color("#e8eef7"), suffix_card_w - 28)
+
+    draw_pixel_text(img, (6, background_title), "DYNAMIC BACKGROUNDS / FOUR WIDTH CASES", color("#ffd45a"))
+    names = ("Kaufmoo", "The_Trap", "WWWWWW", "iiiiiiii")
+    columns = (122, 232, 350, 458)
+    for x, name in zip(columns, names):
+        draw_pixel_text(img, (x, background_title + 7), name, color("#96a7bb"))
+
+    for row, theme in enumerate(THEMES):
+        y = backgrounds_top + row * 13
+        if row % 2 == 0:
+            d.rectangle((3, y - 1, logical_width - 4, y + 10), fill=color("#0d1725"))
+        draw_pixel_text(img, (7, y + 1), theme.display_name.upper(), color(theme.accent), 106)
+        for x, name in zip(columns, names):
+            badge = compose_badge(theme, name, background_images)
+            img.alpha_composite(badge, (x, y))
+
+    footer_y = logical_height - 12
+    draw_pixel_text(img, (7, footer_y), "8X NEAREST / TEXTURE HEIGHT 10 / ADVANCE INK WIDTH + 1", color("#7f93aa"))
+    scaled = img.resize((logical_width * 8, logical_height * 8), Image.Resampling.NEAREST)
+    save_png(scaled, DOCS / "cosmetics-preview.png")
+
+
+def write_glyph_map(
+    bg_codes: dict[str, dict[str, int]],
+    prefixes: dict[str, Image.Image],
+    suffixes: dict[str, Image.Image],
+) -> None:
+    lines = [
+        "# QChat glyph map",
+        "",
+        "> Generated by `tools/generate_assets.py`. Do not allocate glyphs ad hoc; update the generator and regenerate this file.",
+        "",
+        "All allocations are in Unicode's BMP Private Use Area and are collision-free across the three `qchat` fonts.",
+        "",
+        "## Rendering contract",
+        "",
+        f"- Every bitmap texture is exactly {TEXTURE_HEIGHT}px high; every bitmap provider uses `height: {FONT_HEIGHT}` and `ascent: {FONT_ASCENT}`.",
+        "- Minecraft's bitmap provider gives a glyph whose rightmost ink column is `W - 1` a raw advance of `W + 1` pixels.",
+        "- Every generated PNG is horizontally cropped to ink, so its texture width and ink width are identical.",
+        "- The background renderer emits a `-1` space glyph after **every** cap or segment. Its logical contribution is therefore exactly the PNG ink width.",
+        "- Prefix/suffix configuration uses the unmodified raw advance: `configured width = texture width + 1`.",
+        "- Background pieces are opaque through their joining edges; only the outward cap silhouettes contain transparent pixels.",
+        "",
+        "## Allocation ranges",
+        "",
+        "| Range | Purpose | Font |",
+        "|---|---|---|",
+        f"| `U+{BACKGROUND_BASE:04X}`–`U+{BACKGROUND_BASE + len(THEMES) * len(PIECE_NAMES) - 1:04X}` | 22 background families × 9 pieces | `qchat:backgrounds` |",
+        "| `U+E200`–`U+E207` | Positive spaces (+1 through +128) | `qchat:spaces` |",
+        "| `U+E210`–`U+E217` | Negative spaces (-1 through -128) | `qchat:spaces` |",
+        f"| `U+{PREFIX_BASE:04X}`–`U+{PREFIX_BASE + len(PREFIX_NAMES) - 1:04X}` | Prefix models | `qchat:models` |",
+        f"| `U+{SUFFIX_BASE:04X}`–`U+{SUFFIX_BASE + len(SUFFIX_NAMES) - 1:04X}` | Suffix models | `qchat:models` |",
+        "",
+        "## Backgrounds",
+        "",
+        "All background pieces live at `assets/qchat/textures/font/backgrounds/<id>/`. Segment numbers are their logical widths after the renderer's `-1` compensation.",
+        "",
+        "| ID | Shape | Left | 1 | 2 | 4 | 8 | 16 | 32 | 64 | Right | Text |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+    ]
+    for theme in THEMES:
+        codes = bg_codes[theme.id]
+        glyphs = [f"`{codepoint(codes[piece])}`" for piece in PIECE_NAMES]
+        lines.append(f"| `{theme.id}` | {theme.shape} | " + " | ".join(glyphs) + f" | `{theme.text_color}` |")
+
+    lines.extend((
+        "",
+        "## Prefix models",
+        "",
+        "| ID | Glyph | PNG size | Raw/configured advance | Texture |",
+        "|---|---:|---:|---:|---|",
+    ))
+    for index, name in enumerate(PREFIX_NAMES):
+        image = prefixes[name]
+        lines.append(f"| `{name}` | `{codepoint(PREFIX_BASE + index)}` | {image.width}×{image.height} | {image.width + 1} | `font/prefixes/{name}.png` |")
+
+    lines.extend((
+        "",
+        "## Suffix models",
+        "",
+        "| ID | Glyph | PNG size | Raw/configured advance | Texture |",
+        "|---|---:|---:|---:|---|",
+    ))
+    for index, name in enumerate(SUFFIX_NAMES):
+        image = suffixes[name]
+        lines.append(f"| `{name}` | `{codepoint(SUFFIX_BASE + index)}` | {image.width}×{image.height} | {image.width + 1} | `font/suffixes/{name}.png` |")
+
+    lines.extend((
+        "",
+        "## Spaces",
+        "",
+        "| Magnitude | Positive glyph | Advance | Negative glyph | Advance |",
+        "|---:|---:|---:|---:|---:|",
+    ))
+    for index, width in enumerate((*SEGMENT_WIDTHS, 128)):
+        lines.append(f"| {width} | `{codepoint(POSITIVE_SPACE_BASE + index)}` | +{width} | `{codepoint(NEGATIVE_SPACE_BASE + index)}` | -{width} |")
+
+    lines.extend((
+        "",
+        "## Adding an allocation",
+        "",
+        "Keep background glyphs below `U+E200`, spaces in the reserved `U+E2xx` blocks, prefixes in `U+E3xx`, and suffixes in `U+E4xx`. The generator fails on duplicate codepoints, missing files, wrong heights, soft alpha, or an un-inked final texture column.",
+        "",
+    ))
+    DOCS.mkdir(parents=True, exist_ok=True)
+    (DOCS / "glyph-map.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+
+
+def validate(
+    bg_codes: dict[str, dict[str, int]],
+    backgrounds: dict[tuple[str, str], Image.Image],
+    prefixes: dict[str, Image.Image],
+    suffixes: dict[str, Image.Image],
+) -> None:
+    if len(THEMES) < 20 or len(PREFIX_NAMES) < 12 or len(SUFFIX_NAMES) < 15:
+        raise AssertionError("Minimum cosmetic counts were not met")
+
+    allocations: list[int] = []
+    for codes in bg_codes.values():
+        allocations.extend(codes.values())
+    allocations.extend(POSITIVE_SPACE_BASE + i for i in range(8))
+    allocations.extend(NEGATIVE_SPACE_BASE + i for i in range(8))
+    allocations.extend(PREFIX_BASE + i for i in range(len(PREFIX_NAMES)))
+    allocations.extend(SUFFIX_BASE + i for i in range(len(SUFFIX_NAMES)))
+    if len(allocations) != len(set(allocations)):
+        raise AssertionError("PUA glyph collision")
+
+    all_images: Iterable[tuple[str, Image.Image]] = (
+        *((f"background:{theme}/{piece}", image) for (theme, piece), image in backgrounds.items()),
+        *((f"prefix:{name}", image) for name, image in prefixes.items()),
+        *((f"suffix:{name}", image) for name, image in suffixes.items()),
+    )
+    for label, image in all_images:
+        if image.mode != "RGBA" or image.height != TEXTURE_HEIGHT:
+            raise AssertionError(f"{label}: expected RGBA and height {TEXTURE_HEIGHT}, got {image.mode} {image.size}")
+        alpha_values = set(image.getchannel("A").tobytes())
+        if not alpha_values <= {0, 255}:
+            raise AssertionError(f"{label}: contains soft alpha")
+        bbox = image.getchannel("A").getbbox()
+        if bbox is None or bbox[0] != 0 or bbox[2] != image.width:
+            raise AssertionError(f"{label}: texture width does not equal ink width")
+
+    for theme in THEMES:
+        for width in SEGMENT_WIDTHS:
+            image = backgrounds[(theme.id, str(width))]
+            if image.width != width or 0 in image.getchannel("A").tobytes():
+                raise AssertionError(f"{theme.id}/{width}: body segment must be fully opaque and exact-width")
+
+    expected_paths = [
+        FONT_DIR / "backgrounds.json",
+        FONT_DIR / "models.json",
+        FONT_DIR / "spaces.json",
+        PACK / "pack.mcmeta",
+        DOCS / "glyph-map.md",
+        DOCS / "cosmetics-preview.png",
+    ]
+    missing = [str(path.relative_to(ROOT)) for path in expected_paths if not path.is_file()]
+    if missing:
+        raise AssertionError(f"Missing generated outputs: {missing}")
+
+
+def main() -> None:
+    background_images: dict[tuple[str, str], Image.Image] = {}
+    for theme in THEMES:
+        for piece in PIECE_NAMES:
+            image = make_background_piece(theme, piece)
+            background_images[(theme.id, piece)] = image
+            save_png(image, BACKGROUND_DIR / theme.id / f"{piece}.png")
+
+    prefixes = {name: make_prefix(name) for name in PREFIX_NAMES}
+    suffixes = {name: make_suffix(name) for name in SUFFIX_NAMES}
+    for name, image in prefixes.items():
+        save_png(image, PREFIX_DIR / f"{name}.png")
+    for name, image in suffixes.items():
+        save_png(image, SUFFIX_DIR / f"{name}.png")
+
+    bg_codes = background_codepoints()
+    make_font_jsons(bg_codes)
+    write_json(PACK / "pack.mcmeta", {
+        "pack": {
+            "description": "Пиксельная косметика QChat для Minecraft 1.21.11",
+            "pack_format": 75,
+            "min_format": [75, 0],
+            "max_format": [75, 0],
+        }
+    })
+    write_glyph_map(bg_codes, prefixes, suffixes)
+    make_preview(background_images, prefixes, suffixes)
+    validate(bg_codes, background_images, prefixes, suffixes)
+    print(
+        f"Generated {len(THEMES)} backgrounds ({len(THEMES) * len(PIECE_NAMES)} PNGs), "
+        f"{len(prefixes)} prefixes, {len(suffixes)} suffixes, three fonts, and an 8x preview."
+    )
+
+
+if __name__ == "__main__":
+    main()
