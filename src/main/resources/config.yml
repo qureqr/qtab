@@ -11,6 +11,11 @@ rendering:
 gui:
   show-locked-cosmetics: true
 
+# Добавляет выбранные фон, префикс и суффикс к имени отправителя в Paper-чате.
+# EssentialsXChat поддерживается автоматически при chat.paper-chat-events: true.
+chat:
+  enabled: true
+
 resource-pack:
   enabled: false
   # Если пак отправляет server.properties, укажите там такой же UUID в resource-pack-id.

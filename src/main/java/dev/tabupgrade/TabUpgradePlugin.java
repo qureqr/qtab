@@ -2,6 +2,7 @@ package dev.tabupgrade;
 
 import dev.tabupgrade.animation.GlitchFrameRegistry;
 import dev.tabupgrade.badge.BackgroundBuilder;
+import dev.tabupgrade.chat.ChatManager;
 import dev.tabupgrade.command.QChatCommand;
 import dev.tabupgrade.compat.PlayerListNamePublisher;
 import dev.tabupgrade.config.ConfigManager;
@@ -30,6 +31,7 @@ public final class TabUpgradePlugin extends JavaPlugin {
     private LuckPermsHook luckPerms;
     private CosmeticService cosmetics;
     private TabManager tabs;
+    private ChatManager chat;
     private QChatGuiController gui;
 
     @Override
@@ -63,8 +65,9 @@ public final class TabUpgradePlugin extends JavaPlugin {
                 new MinecraftFontMetrics(), new BackgroundBuilder(configuration.spaces()), configuration.spaces(),
                 new GlitchFrameRegistry(getLogger())
         );
+        chat = new ChatManager(this, configuration.chat(), renderer, packs);
         tabs = new TabManager(
-                this, cosmetics, packs, playerListNames, renderer, configuration.updatePeriod()
+                this, cosmetics, packs, playerListNames, renderer, chat, configuration.updatePeriod()
         );
         gui = new QChatGuiController(
                 this,
@@ -79,6 +82,7 @@ public final class TabUpgradePlugin extends JavaPlugin {
         );
         getServer().getPluginManager().registerEvents(packs, this);
         getServer().getPluginManager().registerEvents(tabs, this);
+        getServer().getPluginManager().registerEvents(chat, this);
         gui.registerListeners();
         tabs.start();
     }
@@ -110,7 +114,9 @@ public final class TabUpgradePlugin extends JavaPlugin {
     private void stopServices(boolean closePlayerListNames) {
         if (gui != null) gui.close();
         if (tabs != null) tabs.close();
+        if (chat != null) chat.close();
         if (tabs != null) HandlerList.unregisterAll(tabs);
+        if (chat != null) HandlerList.unregisterAll(chat);
         if (packs != null) HandlerList.unregisterAll(packs);
         if (closePlayerListNames && playerListNames != null) playerListNames.close();
         if (cosmetics != null) cosmetics.close();

@@ -14,12 +14,17 @@ import dev.tabupgrade.font.FontMetrics;
 import dev.tabupgrade.font.SpaceGlyphs;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 
 import java.util.List;
 import java.util.Objects;
 
 public final class TabRenderer {
+    private static final PlainTextComponentSerializer PLAIN_TEXT = PlainTextComponentSerializer.plainText();
+    private static final Key DEFAULT_FONT = Key.key("minecraft:default");
     private final FontMetrics metrics;
     private final BackgroundBuilder backgrounds;
     private final SpaceGlyphs spaces;
@@ -38,13 +43,29 @@ public final class TabRenderer {
     }
 
     public Component render(String playerName, ResolvedTabStyle style) {
-        return render(playerName, style, GlitchAnimationFrames.staticFrames());
+        return render(Component.text(playerName), playerName, style, GlitchAnimationFrames.staticFrames());
     }
 
     public Component render(String playerName, ResolvedTabStyle style, GlitchAnimationFrames frames) {
+        return render(Component.text(playerName), playerName, style, frames);
+    }
+
+    /** Builds a static chat nameplate around the current Paper/Essentials display name. */
+    public Component renderDisplayName(Component displayName, ResolvedTabStyle style) {
+        Objects.requireNonNull(displayName, "displayName");
+        return render(displayName, PLAIN_TEXT.serialize(displayName), style,
+                GlitchAnimationFrames.staticFrames());
+    }
+
+    private Component render(
+            Component displayName,
+            String measuredName,
+            ResolvedTabStyle style,
+            GlitchAnimationFrames frames
+    ) {
         Objects.requireNonNull(frames, "frames");
         GlitchFrame backgroundFrame = frames.frame(GlitchElement.BACKGROUND).orElse(null);
-        RenderedBackground rendered = background(playerName, style.background(), backgroundFrame);
+        RenderedBackground rendered = background(measuredName, style.background(), backgroundFrame);
         Component result = Component.empty();
         ModelGlyph prefix = style.prefix();
         if (!prefix.id().equals("none")) {
@@ -53,7 +74,7 @@ public final class TabRenderer {
         }
 
         if (style.background().id().equals("none")) {
-            result = result.append(Component.text(playerName));
+            result = result.append(displayName);
         } else {
             BackgroundCosmetic background = style.background();
             // Each bitmap piece was corrected to its logical width by BackgroundBuilder.
@@ -61,7 +82,9 @@ public final class TabRenderer {
             result = result.append(rendered.result().component())
                     .append(spaces.negativeSpace(rendered.result().width()))
                     .append(spaces.positiveSpace(background.paddingLeft()))
-                    .append(Component.text(playerName).color(requireColor(background.textColor())))
+                    // A background requires deterministic default-font geometry. Essentials
+                    // nickname colours/decorations cannot be allowed to alter its measured width.
+                    .append(backgroundText(measuredName, requireColor(background.textColor())))
                     .append(spaces.positiveSpace(
                             rendered.result().width() - background.paddingLeft() - rendered.textWidth()));
         }
@@ -75,11 +98,17 @@ public final class TabRenderer {
     }
 
     public Component fallback(String playerName, ResolvedTabStyle style) {
+        return fallbackDisplayName(Component.text(playerName), style);
+    }
+
+    /** Text-only chat fallback that preserves an Essentials nickname component. */
+    public Component fallbackDisplayName(Component displayName, ResolvedTabStyle style) {
+        Objects.requireNonNull(displayName, "displayName");
         Component result = Component.empty();
         if (!style.prefix().fallbackText().isBlank()) {
             result = result.append(Component.text(style.prefix().fallbackText())).append(Component.space());
         }
-        result = result.append(Component.text(playerName));
+        result = result.append(displayName);
         if (!style.suffix().fallbackText().isBlank()) {
             result = result.append(Component.space()).append(Component.text(style.suffix().fallbackText()));
         }
@@ -115,13 +144,33 @@ public final class TabRenderer {
 
     private Component model(ModelGlyph model, GlitchFrame frame) {
         GlyphAsset asset = frame == null ? model.asset() : animations.modelAsset(model, frame);
-        return Component.text(asset.glyph()).font(Key.key(asset.font()));
+        return neutralGeometry(Component.text(asset.glyph()).font(Key.key(asset.font())));
     }
 
     private static TextColor requireColor(String value) {
         TextColor color = TextColor.fromHexString(value);
         if (color == null) throw new IllegalArgumentException("Invalid text color: " + value);
         return color;
+    }
+
+    private static Component backgroundText(String text, TextColor color) {
+        return Component.text(text)
+                .font(DEFAULT_FONT)
+                .color(color)
+                .decoration(TextDecoration.BOLD, false)
+                .decoration(TextDecoration.ITALIC, false)
+                .decoration(TextDecoration.UNDERLINED, false)
+                .decoration(TextDecoration.STRIKETHROUGH, false)
+                .decoration(TextDecoration.OBFUSCATED, false);
+    }
+
+    private static Component neutralGeometry(Component component) {
+        return component.color(NamedTextColor.WHITE)
+                .decoration(TextDecoration.BOLD, false)
+                .decoration(TextDecoration.ITALIC, false)
+                .decoration(TextDecoration.UNDERLINED, false)
+                .decoration(TextDecoration.STRIKETHROUGH, false)
+                .decoration(TextDecoration.OBFUSCATED, false);
     }
 
     private record RenderedBackground(int textWidth, BackgroundResult result) { }

@@ -1,10 +1,10 @@
 name: TABUpgrade
 version: '${version}'
 main: dev.tabupgrade.TabUpgradePlugin
-description: Пиксельная косметика TAB с поддержкой LuckPerms и NEZNAMY/TAB
+description: Пиксельная косметика имён в TAB и чате с поддержкой LuckPerms, NEZNAMY/TAB и EssentialsXChat
 api-version: '1.21.11'
 author: TABUpgrade
-softdepend: [LuckPerms, TAB]
+softdepend: [LuckPerms, TAB, Essentials, EssentialsChat]
 
 commands:
   qchat:

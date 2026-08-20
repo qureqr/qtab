@@ -35,6 +35,7 @@ public final class ConfigManager {
     private final SpaceGlyphs spaces;
     private final RenderingConfig rendering;
     private final GuiConfig gui;
+    private final ChatConfig chat;
     private final ResourcePackConfig resourcePack;
     private final long updatePeriod;
 
@@ -54,6 +55,7 @@ public final class ConfigManager {
                 root.getInt("rendering.nickname-padding.right", 5)
         );
         this.gui = new GuiConfig(root.getBoolean("gui.show-locked-cosmetics", true));
+        this.chat = new ChatConfig(root.getBoolean("chat.enabled", true));
         this.updatePeriod = Math.max(10L, root.getLong("update-period-ticks", 20));
         ConfigurationSection pack = required(root, "resource-pack");
         this.resourcePack = new ResourcePackConfig(
@@ -225,6 +227,7 @@ public final class ConfigManager {
     public SpaceGlyphs spaces() { return spaces; }
     public RenderingConfig rendering() { return rendering; }
     public GuiConfig gui() { return gui; }
+    public ChatConfig chat() { return chat; }
     public ResourcePackConfig resourcePack() { return resourcePack; }
     public long updatePeriod() { return updatePeriod; }
 }

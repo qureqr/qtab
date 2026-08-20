@@ -12,6 +12,7 @@ public record RenderDebug(
         String privilege,
         String resourcePackState,
         String playerListOutput,
+        String chatOutput,
         ResolvedTabStyle style,
         RenderLayout layout,
         boolean animationsEnabled,
@@ -25,6 +26,7 @@ public record RenderDebug(
                 + "Определённая привилегия: " + privilege + "\n\n"
                 + "Ресурспак:\n  " + resourcePackState + "\n\n"
                 + "Способ вывода имени:\n  " + playerListOutput + "\n\n"
+                + "Вывод имени в чате:\n  " + chatOutput + "\n\n"
                 + model("Префикс", prefix)
                 + "\nНик:\n  текст: " + player + "\n  ширина: " + layout.textWidth() + "px\n\n"
                 + "Фон:\n  ID: " + style.background().id()

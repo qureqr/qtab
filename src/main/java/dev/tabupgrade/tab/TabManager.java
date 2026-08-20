@@ -2,6 +2,7 @@ package dev.tabupgrade.tab;
 
 import dev.tabupgrade.animation.GlitchAnimationManager;
 import dev.tabupgrade.animation.GlitchAnimationSnapshot;
+import dev.tabupgrade.chat.ChatManager;
 import dev.tabupgrade.compat.PlayerListNamePublisher;
 import dev.tabupgrade.cosmetic.CosmeticService;
 import dev.tabupgrade.cosmetic.CosmeticType;
@@ -31,6 +32,7 @@ public final class TabManager implements Listener, AutoCloseable {
     private final ResourcePackManager packs;
     private final PlayerListNamePublisher playerListNames;
     private final TabRenderer renderer;
+    private final ChatManager chat;
     private final GlitchAnimationManager animations;
     private final long updatePeriod;
     private final Map<UUID, String> fingerprints = new HashMap<>();
@@ -42,19 +44,21 @@ public final class TabManager implements Listener, AutoCloseable {
     private boolean closed;
 
     public TabManager(Plugin plugin, CosmeticService cosmetics, ResourcePackManager packs,
-                      PlayerListNamePublisher playerListNames, TabRenderer renderer, long updatePeriod) {
+                      PlayerListNamePublisher playerListNames, TabRenderer renderer,
+                      ChatManager chat, long updatePeriod) {
         this(plugin, cosmetics, packs, playerListNames, renderer, updatePeriod,
-                new GlitchAnimationManager());
+                new GlitchAnimationManager(), chat);
     }
 
     TabManager(Plugin plugin, CosmeticService cosmetics, ResourcePackManager packs,
                PlayerListNamePublisher playerListNames, TabRenderer renderer, long updatePeriod,
-               GlitchAnimationManager animations) {
+               GlitchAnimationManager animations, ChatManager chat) {
         this.plugin = plugin;
         this.cosmetics = cosmetics;
         this.packs = packs;
         this.playerListNames = playerListNames;
         this.renderer = renderer;
+        this.chat = chat;
         this.updatePeriod = updatePeriod;
         this.animations = animations;
     }
@@ -94,6 +98,7 @@ public final class TabManager implements Listener, AutoCloseable {
         cachedRenders.remove(uuid);
         animationFailures.remove(uuid);
         animations.forget(uuid);
+        chat.forget(uuid);
         playerListNames.forget(event.getPlayer());
         cosmetics.unload(event.getPlayer());
         packs.forget(event.getPlayer());
@@ -111,6 +116,7 @@ public final class TabManager implements Listener, AutoCloseable {
     public void render(Player player, boolean force) {
         if (closed || !player.isOnline()) return;
         ResolvedTabStyle style = cosmetics.style(player);
+        chat.update(player, style);
         boolean graphical = packs.canRender(player);
         boolean animationsEnabled = graphical && cosmetics.selection(player).animationsEnabled()
                 && !animationFailures.contains(player.getUniqueId());
@@ -208,7 +214,7 @@ public final class TabManager implements Listener, AutoCloseable {
                 .map(value -> value.id()).orElse("none");
         return new RenderDebug(
                 player.getName(), privilege, packs.debugState(player),
-                playerListNames.debugState(player), style,
+                playerListNames.debugState(player), chat.debugState(player), style,
                 renderer.layout(player.getName(), style),
                 cosmetics.selection(player).animationsEnabled(),
                 animations.snapshot(player.getUniqueId()), animationTick

@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "dev.tabupgrade"
-version = "1.3.0"
+version = "1.4.0"
 
 repositories {
     mavenCentral()
@@ -20,11 +20,10 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     compileOnly("net.luckperms:api:5.5")
     compileOnly("com.github.NEZNAMY:TAB-API:6.1.2")
+    testImplementation("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     testImplementation(platform("org.junit:junit-bom:5.13.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    testImplementation("net.kyori:adventure-api:4.25.0")
-    testImplementation("net.kyori:adventure-text-minimessage:4.25.0")
 }
 
 java {

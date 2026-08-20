@@ -10,10 +10,10 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerResourcePackStatusEvent;
 import org.bukkit.plugin.Plugin;
 
-import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class ResourcePackManager implements Listener {
     private final ResourcePackConfig config;
@@ -28,7 +28,8 @@ public final class ResourcePackManager implements Listener {
     public ResourcePackManager(Plugin plugin, ResourcePackConfig config, Set<UUID> initiallyLoaded) {
         this.plugin = plugin;
         this.config = Objects.requireNonNull(config, "config");
-        this.loaded = new HashSet<>(Objects.requireNonNull(initiallyLoaded, "initiallyLoaded"));
+        this.loaded = ConcurrentHashMap.newKeySet();
+        this.loaded.addAll(Objects.requireNonNull(initiallyLoaded, "initiallyLoaded"));
         this.request = createRequest(config);
     }
 
@@ -80,9 +81,14 @@ public final class ResourcePackManager implements Listener {
     }
 
     public boolean canRender(Player player) {
+        return canRender(player.getUniqueId());
+    }
+
+    /** Thread-safe lookup used by Paper's asynchronous per-viewer chat renderer. */
+    public boolean canRender(UUID playerId) {
         // `enabled=false` may mean the pack is delivered by server.properties. In either delivery
         // mode PUA glyphs are safe only after the client has confirmed a successful load.
-        return loaded.contains(player.getUniqueId());
+        return loaded.contains(playerId);
     }
 
     public String debugState(Player player) {

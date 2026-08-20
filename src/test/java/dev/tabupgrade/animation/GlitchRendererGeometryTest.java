@@ -110,7 +110,7 @@ class GlitchRendererGeometryTest {
         Key font = component.style().font() == null ? inheritedFont : component.style().font();
         int result = 0;
         if (component instanceof TextComponent text && !text.content().isEmpty()) {
-            if (font == null) {
+            if (font == null || font.equals(Key.key("minecraft:default"))) {
                 result += metrics.getWidth(text.content());
             } else {
                 for (int offset = 0; offset < text.content().length();) {

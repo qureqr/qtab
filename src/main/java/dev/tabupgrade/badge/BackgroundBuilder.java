@@ -7,6 +7,8 @@ import dev.tabupgrade.cosmetic.GlyphAsset;
 import dev.tabupgrade.font.SpaceGlyphs;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -72,9 +74,9 @@ public final class BackgroundBuilder {
 
     private Component corrected(GlyphAsset asset, int logicalWidth) {
         if (asset.isEmpty()) return Component.empty();
-        Component component = Component.text(asset.glyph()).font(Key.key(asset.font()));
+        Component component = neutralGeometry(Component.text(asset.glyph()).font(Key.key(asset.font())));
         int correction = logicalWidth - asset.advanceWidth();
-        return correction == 0 ? component : component.append(spaces.space(correction));
+        return correction == 0 ? component : component.append(neutralGeometry(spaces.space(correction)));
     }
 
     private static List<Integer> decompose(int width, Map<Integer, GlyphAsset> segments) {
@@ -114,5 +116,14 @@ public final class BackgroundBuilder {
 
     public void clear() {
         cache.clear();
+    }
+
+    private static Component neutralGeometry(Component component) {
+        return component.color(NamedTextColor.WHITE)
+                .decoration(TextDecoration.BOLD, false)
+                .decoration(TextDecoration.ITALIC, false)
+                .decoration(TextDecoration.UNDERLINED, false)
+                .decoration(TextDecoration.STRIKETHROUGH, false)
+                .decoration(TextDecoration.OBFUSCATED, false);
     }
 }

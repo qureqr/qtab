@@ -11,7 +11,10 @@ import dev.tabupgrade.font.SpaceGlyphs;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -22,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TabRendererTest {
     private static final Key BACKGROUND_FONT = Key.key("qchat:backgrounds");
@@ -87,6 +91,88 @@ class TabRendererTest {
     void whiteUsesDarkNicknameAndAdminStaysWhite() {
         assertEquals(TextColor.color(0x202020), renderedNicknameColor(background("white", "#202020", 0xE100)));
         assertEquals(TextColor.color(0xFFFFFF), renderedNicknameColor(background("admin_red", "#FFFFFF", 0xE200)));
+    }
+
+    @Test
+    void chatDisplayNameKeepsNicknameTextAndUsesItsPlainWidth() {
+        BackgroundCosmetic background = background("orange", "#FFFFFF", 0xE100);
+        ModelGlyph prefix = model("crown", CosmeticType.PREFIX, 0xE300, 13, 14, 0, 2);
+        ModelGlyph suffix = model("heart", CosmeticType.SUFFIX, 0xE400, 10, 11, 2, 0);
+        register(background);
+        register(prefix);
+        register(suffix);
+        ResolvedTabStyle style = new ResolvedTabStyle(background, prefix, suffix);
+        Component essentialsNickname = Component.text("~Kauf", NamedTextColor.AQUA)
+                .append(Component.text("moo", NamedTextColor.RED));
+
+        Component rendered = renderer.renderDisplayName(essentialsNickname, style);
+
+        assertEquals(renderer.layout("~Kaufmoo", style).totalAdvance(), componentAdvance(rendered, null));
+        assertEquals(TextColor.color(0xFFFFFF), textNodes(rendered).stream()
+                .filter(node -> node.content().equals("~Kaufmoo"))
+                .findFirst().orElseThrow().style().color());
+    }
+
+    @Test
+    void chatFallbackPreservesEssentialsNicknameAndContainsNoCustomFontGlyphs() {
+        ModelGlyph prefix = model("crown", CosmeticType.PREFIX, 0xE300, 13, 14, 0, 2);
+        ModelGlyph suffix = model("heart", CosmeticType.SUFFIX, 0xE400, 10, 11, 2, 0);
+        ResolvedTabStyle style = new ResolvedTabStyle(
+                BackgroundCosmetic.none(), prefix, suffix
+        );
+        Component nickname = Component.text("~Kaufmoo", NamedTextColor.AQUA);
+
+        Component fallback = renderer.fallbackDisplayName(nickname, style);
+
+        assertEquals("[crown] ~Kaufmoo [heart]",
+                PlainTextComponentSerializer.plainText().serialize(fallback));
+        assertEquals(NamedTextColor.AQUA, textNodes(fallback).stream()
+                .filter(node -> node.content().equals("~Kaufmoo"))
+                .findFirst().orElseThrow().style().color());
+    }
+
+    @Test
+    void chatWithoutBackgroundPreservesEssentialsNicknameFormatting() {
+        ResolvedTabStyle style = new ResolvedTabStyle(
+                BackgroundCosmetic.none(), ModelGlyph.none(CosmeticType.PREFIX),
+                ModelGlyph.none(CosmeticType.SUFFIX)
+        );
+        Component nickname = Component.text("~Kaufmoo", NamedTextColor.AQUA)
+                .decorate(TextDecoration.BOLD);
+
+        Component rendered = renderer.renderDisplayName(nickname, style);
+        TextComponent name = textNodes(rendered).stream()
+                .filter(node -> node.content().equals("~Kaufmoo"))
+                .findFirst().orElseThrow();
+
+        assertEquals(NamedTextColor.AQUA, name.style().color());
+        assertEquals(TextDecoration.State.TRUE, name.style().decoration(TextDecoration.BOLD));
+    }
+
+    @Test
+    void customGeometryExplicitlyRejectsInheritedChatFormatting() {
+        BackgroundCosmetic background = background("orange", "#FFFFFF", 0xE100);
+        ModelGlyph prefix = model("crown", CosmeticType.PREFIX, 0xE300, 13, 14, 0, 2);
+        ModelGlyph suffix = model("heart", CosmeticType.SUFFIX, 0xE400, 10, 11, 2, 0);
+        register(background);
+        register(prefix);
+        register(suffix);
+        Component rendered = renderer.renderDisplayName(
+                Component.text("Kaufmoo", NamedTextColor.RED).decorate(TextDecoration.BOLD),
+                new ResolvedTabStyle(background, prefix, suffix)
+        );
+
+        List<TextComponent> geometry = textNodes(rendered).stream()
+                .filter(node -> node.style().font() != null
+                        && !node.style().font().equals(Key.key("minecraft:default")))
+                .toList();
+        assertTrue(!geometry.isEmpty());
+        for (TextComponent node : geometry) {
+            assertEquals(NamedTextColor.WHITE, node.style().color());
+            assertEquals(TextDecoration.State.FALSE, node.style().decoration(TextDecoration.BOLD));
+            assertEquals(TextDecoration.State.FALSE, node.style().decoration(TextDecoration.ITALIC));
+            assertEquals(TextDecoration.State.FALSE, node.style().decoration(TextDecoration.OBFUSCATED));
+        }
     }
 
     private void assertLayout(
@@ -173,7 +259,7 @@ class TabRendererTest {
         Key font = component.style().font() == null ? inheritedFont : component.style().font();
         int result = 0;
         if (component instanceof TextComponent text && !text.content().isEmpty()) {
-            if (font == null) {
+            if (font == null || font.equals(Key.key("minecraft:default"))) {
                 result += metrics.getWidth(text.content());
             } else {
                 for (int offset = 0; offset < text.content().length();) {
