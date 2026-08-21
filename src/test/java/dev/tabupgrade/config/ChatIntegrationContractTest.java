@@ -15,7 +15,12 @@ class ChatIntegrationContractTest {
         String plugin = resource("plugin.yml");
 
         assertTrue(config.matches("(?s).*\\nchat:\\R  enabled: true(?:\\R|$).*"));
+        assertTrue(config.contains("    radius: 100"));
+        assertTrue(config.contains("    trigger: \"!\""));
+        assertTrue(config.contains("  separator: \"<gray> » </gray>\""));
         assertTrue(plugin.contains("softdepend: [LuckPerms, TAB, Essentials, EssentialsChat]"));
+        assertTrue(plugin.contains("  qchat.chat.local:"));
+        assertTrue(plugin.contains("  qchat.chat.global:"));
     }
 
     private String resource(String name) throws IOException {

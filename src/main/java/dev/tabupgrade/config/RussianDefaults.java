@@ -1,5 +1,6 @@
 package dev.tabupgrade.config;
 
+import dev.tabupgrade.cosmetic.CosmeticSelectionMigration;
 import dev.tabupgrade.cosmetic.CosmeticType;
 
 import java.util.Map;
@@ -33,7 +34,15 @@ final class RussianDefaults {
             entry("silver", "Silver", "Серебряный"),
             entry("gold", "Gold", "Золотой"),
             entry("ice", "Ice", "Ледяной"),
-            entry("toxic", "Toxic", "Токсичный")
+            entry("toxic", "Toxic", "Токсичный"),
+            entry("aqua_float", "Aqua Float", "Аква-флоат"),
+            entry("rainbow_flow", "Rainbow Flow", "Радужный поток"),
+            entry("slime_flow", "Slime Flow", "Поток слизи"),
+            entry("lava_flow", "Lava Flow", "Поток лавы"),
+            entry("void_drift", "Void Drift", "Дрейф пустоты"),
+            entry("ice_shimmer", "Ice Shimmer", "Ледяное мерцание"),
+            entry("toxic_bubbles", "Toxic Bubbles", "Токсичные пузыри"),
+            entry("neon_scan", "Neon Scan", "Неоновый сканер")
     );
 
     /** Названия из ранней версии генератора превью, встречавшиеся в готовых конфигурациях. */
@@ -83,7 +92,11 @@ final class RussianDefaults {
             entry("moon", "Moon", "Луна"),
             entry("void", "Void", "Пустота"),
             entry("lightning", "Lightning", "Молния"),
-            entry("pixel_wing", "Pixel Wing", "Пиксельное крыло")
+            entry("pixel_wing", "Pixel Wing", "Пиксельное крыло"),
+            entry("crown", "Crown", "Корона"),
+            entry("pentagram", "Pentagram", "Пентаграмма"),
+            entry("wing", "Wing", "Крыло"),
+            entry("skull", "Skull", "Череп")
     );
 
     private static final Map<String, Translation> PRIVILEGES = Map.of(
@@ -129,10 +142,11 @@ final class RussianDefaults {
     }
 
     static String fallbackText(CosmeticType type, String id, String configured) {
-        if (type != CosmeticType.PREFIX) {
-            return configured;
+        if (type == CosmeticType.PREFIX
+                || type == CosmeticType.SUFFIX && CosmeticSelectionMigration.isMovedPrefix(id)) {
+            return translate(PREFIX_FALLBACKS.get(id), configured);
         }
-        return translate(PREFIX_FALLBACKS.get(id), configured);
+        return configured;
     }
 
     static String resourcePackPrompt(String configured) {

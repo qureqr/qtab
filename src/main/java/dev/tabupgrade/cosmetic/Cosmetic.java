@@ -16,6 +16,9 @@ public interface Cosmetic {
     /** Bukkit Material name kept as a string so the domain layer stays platform independent. */
     String guiMaterial();
 
+    /** Explicit shader/animation contract loaded from the cosmetic YAML. */
+    CosmeticAnimationEffect animationEffect();
+
     default boolean isNone() {
         return NONE_ID.equals(id());
     }

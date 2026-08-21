@@ -12,7 +12,8 @@ public record ModelGlyph(
         int gapBefore,
         int gapAfter,
         String guiMaterial,
-        String fallbackText
+        String fallbackText,
+        CosmeticAnimationEffect animationEffect
 ) implements Cosmetic {
     public ModelGlyph {
         id = normalizeId(id);
@@ -21,6 +22,15 @@ public record ModelGlyph(
         asset = asset == null ? GlyphAsset.none() : asset;
         guiMaterial = clean(guiMaterial);
         fallbackText = fallbackText == null ? "" : fallbackText;
+        animationEffect = animationEffect == null ? legacyAnimation(type, id) : animationEffect;
+    }
+
+    public ModelGlyph(
+            String id, CosmeticType type, String displayName, String permission, GlyphAsset asset,
+            int gapBefore, int gapAfter, String guiMaterial, String fallbackText
+    ) {
+        this(id, type, displayName, permission, asset, gapBefore, gapAfter, guiMaterial, fallbackText,
+                legacyAnimation(type, id));
     }
 
     public ModelGlyph(
@@ -43,6 +53,17 @@ public record ModelGlyph(
         this(id, type, displayName, permission,
                 new GlyphAsset(font, glyph, texturePath, textureWidth, advanceWidth, ascent, height),
                 gapBefore, gapAfter, guiMaterial, fallbackText);
+    }
+
+    public ModelGlyph(
+            String id, CosmeticType type, String displayName, String permission, String font, String glyph,
+            String texturePath, int textureWidth, int advanceWidth, int ascent, int height,
+            int gapBefore, int gapAfter, String guiMaterial, String fallbackText,
+            CosmeticAnimationEffect animationEffect
+    ) {
+        this(id, type, displayName, permission,
+                new GlyphAsset(font, glyph, texturePath, textureWidth, advanceWidth, ascent, height),
+                gapBefore, gapAfter, guiMaterial, fallbackText, animationEffect);
     }
 
     public static ModelGlyph none(CosmeticType type) {
@@ -92,5 +113,9 @@ public record ModelGlyph(
 
     private static String clean(String value) {
         return value == null ? "" : value.trim();
+    }
+
+    private static CosmeticAnimationEffect legacyAnimation(CosmeticType type, String id) {
+        return CosmeticAnimationEffect.legacyDefault(type, id);
     }
 }

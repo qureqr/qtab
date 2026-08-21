@@ -1,11 +1,9 @@
 package dev.tabupgrade.tab;
 
 import dev.tabupgrade.animation.GlitchAnimationSnapshot;
-import dev.tabupgrade.animation.GlitchElement;
+import dev.tabupgrade.cosmetic.Cosmetic;
 import dev.tabupgrade.cosmetic.ModelGlyph;
 import dev.tabupgrade.cosmetic.ResolvedTabStyle;
-
-import java.util.StringJoiner;
 
 public record RenderDebug(
         String player,
@@ -43,17 +41,19 @@ public record RenderDebug(
     }
 
     private String animationDescription() {
-        StringJoiner states = new StringJoiner("\n");
-        for (GlitchElement element : GlitchElement.values()) {
-            GlitchAnimationSnapshot.ElementState state = animation.elements().get(element);
-            if (state == null) continue;
-            long remaining = Math.max(0L, state.nextTransitionTick() - animationTick);
-            states.add("  " + element.name().toLowerCase() + ": " + state.cosmeticId()
-                    + " / " + state.frame().id() + " / следующий переход через " + remaining + " тиков");
-        }
-        String renderedStates = states.length() == 0 ? "  активных glitch-элементов нет" : states.toString();
-        return "\n\nGlitch-анимации:\n  настройка игрока: "
-                + (animationsEnabled ? "включены" : "выключены") + '\n' + renderedStates;
+        return "\n\nАнимации (клиентский GPU / всегда активны):"
+                + effect("фон", style.background())
+                + effect("префикс", style.prefix())
+                + effect("суффикс", style.suffix())
+                + "\n  серверное переключение кадров: отключено"
+                + "\n  сохранённая legacy-настройка: " + (animationsEnabled ? "on" : "off");
+    }
+
+    private static String effect(String label, Cosmetic cosmetic) {
+        var effect = cosmetic.animationEffect();
+        return "\n  " + label + ": " + effect.name()
+                + " / shader-id=" + effect.shaderId()
+                + " / mode=" + effect.mode();
     }
 
     private static String model(String label, ModelGlyph model) {

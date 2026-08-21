@@ -29,11 +29,11 @@ class CosmeticPermissionContractTest {
     private static final Pattern CHILD_PERMISSION = Pattern.compile("^      ([^\\s:]+):\\s*true\\s*$");
 
     @Test
-    void bundledCosmeticsAndPluginYmlExposeTheSameFortyNineLeafPermissions() throws IOException {
+    void bundledCosmeticsAndPluginYmlExposeTheSameLeafPermissions() throws IOException {
         Map<String, Integer> expectedCounts = Map.of(
-                "background", 22,
-                "prefix", 12,
-                "suffix", 15
+                "background", 30,
+                "prefix", 1,
+                "suffix", 19
         );
         Map<String, String> resources = Map.of(
                 "background", "backgrounds.yml",
@@ -67,16 +67,17 @@ class CosmeticPermissionContractTest {
 
         Set<String> allExpectedPermissions = new LinkedHashSet<>();
         expectedByType.values().forEach(allExpectedPermissions::addAll);
-        assertEquals(49, allConfiguredPermissions.size());
-        assertEquals(49, new HashSet<>(allConfiguredPermissions).size(),
+        int total = expectedCounts.values().stream().mapToInt(Integer::intValue).sum();
+        assertEquals(total, allConfiguredPermissions.size());
+        assertEquals(total, new HashSet<>(allConfiguredPermissions).size(),
                 "Every bundled cosmetic permission must be globally unique");
-        assertEquals(49, allExpectedPermissions.size());
+        assertEquals(total, allExpectedPermissions.size());
         assertTrue(allExpectedPermissions.stream().noneMatch(permission -> permission.endsWith(".*")));
 
         PluginPermissions pluginPermissions = pluginPermissions(resource("plugin.yml"));
         assertEquals(allExpectedPermissions, pluginPermissions.cosmeticLeaves(),
                 "plugin.yml top-level cosmetic leaf nodes must exactly match bundled cosmetics");
-        assertEquals(49, pluginPermissions.cosmeticLeafOccurrences(),
+        assertEquals(total, pluginPermissions.cosmeticLeafOccurrences(),
                 "plugin.yml must declare every cosmetic leaf exactly once");
 
         for (Map.Entry<String, Set<String>> entry : expectedByType.entrySet()) {

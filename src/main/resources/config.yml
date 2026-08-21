@@ -11,17 +11,28 @@ rendering:
 gui:
   show-locked-cosmetics: true
 
-# Добавляет выбранные фон, префикс и суффикс к имени отправителя в Paper-чате.
-# EssentialsXChat поддерживается автоматически при chat.paper-chat-events: true.
+# Собственный Paper-чат QChat: обычные сообщения локальные, префикс ! включает GLOBAL.
+# Ники EssentialsX поддерживаются автоматически при chat.paper-chat-events: true.
 chat:
   enabled: true
+  local:
+    enabled: true
+    radius: 100
+    show-marker: false
+    marker: "<gray>[L]</gray>"
+  global:
+    enabled: true
+    trigger: "!"
+    marker: "<gold>[G]</gold>"
+  separator: "<gray> » </gray>"
+  message-color: "#AAAAAA"
 
 resource-pack:
   enabled: false
   # Если пак отправляет server.properties, укажите там такой же UUID в resource-pack-id.
   id: "6b3f10f2-4348-40c1-9f72-946668f7e7e1"
   url: "http://195.58.152.222:8123/qtab.zip"
-  sha1: "574cfdf4b09800a63333fd39dc440f05c2016b14"
+  sha1: "2524ef3fd19140319ef831917ef8cc4acda3266f"
   required: true
   prompt: "<yellow>Для правильного отображения TAB требуется ресурспак.</yellow>"
 

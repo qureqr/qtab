@@ -39,7 +39,7 @@ backgrounds:
       64: "\\uE110"
     right: "\\uE111"
     right-width: 3
-    text-color: "#202020"
+    text-color: "#FFFFFF"
     gui-material: "WHITE_DYE"
   black:
     display-name: "Чёрный"
@@ -123,7 +123,7 @@ backgrounds:
       64: "\\uE134"
     right: "\\uE135"
     right-width: 3
-    text-color: "#202020"
+    text-color: "#FFFFFF"
     gui-material: "YELLOW_DYE"
   green:
     display-name: "Зелёный"
@@ -165,7 +165,7 @@ backgrounds:
       64: "\\uE146"
     right: "\\uE147"
     right-width: 3
-    text-color: "#202020"
+    text-color: "#FFFFFF"
     gui-material: "LIME_DYE"
   cyan:
     display-name: "Бирюзовый"
@@ -334,6 +334,7 @@ backgrounds:
     right: "\\uE18F"
     right-width: 3
     text-color: "#FFFFFF"
+    animation: { type: "GLITCH_RED" }
     gui-material: "REDSTONE"
   glitch_blue:
     display-name: "Синий глитч"
@@ -355,6 +356,7 @@ backgrounds:
     right: "\\uE198"
     right-width: 3
     text-color: "#FFFFFF"
+    animation: { type: "GLITCH_BLUE" }
     gui-material: "PRISMARINE_CRYSTALS"
   glitch_purple:
     display-name: "Фиолетовый глитч"
@@ -376,6 +378,7 @@ backgrounds:
     right: "\\uE1A1"
     right-width: 3
     text-color: "#FFFFFF"
+    animation: { type: "GLITCH_PURPLE" }
     gui-material: "AMETHYST_SHARD"
   silver:
     display-name: "Серебряный"
@@ -396,7 +399,7 @@ backgrounds:
       64: "\\uE1A9"
     right: "\\uE1AA"
     right-width: 3
-    text-color: "#202020"
+    text-color: "#FFFFFF"
     gui-material: "IRON_INGOT"
   gold:
     display-name: "Золотой"
@@ -417,7 +420,7 @@ backgrounds:
       64: "\\uE1B2"
     right: "\\uE1B3"
     right-width: 3
-    text-color: "#202020"
+    text-color: "#FFFFFF"
     gui-material: "GOLD_INGOT"
   ice:
     display-name: "Ледяной"
@@ -459,5 +462,181 @@ backgrounds:
       64: "\\uE1C4"
     right: "\\uE1C5"
     right-width: 3
-    text-color: "#202020"
+    text-color: "#FFFFFF"
     gui-material: "SLIME_BALL"
+  aqua_float:
+    display-name: "Аква-флоат"
+    permission: "qchat.background.aqua_float"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/aqua_float"
+    ascent: 8
+    height: 10
+    left: "\\uE940"
+    left-width: 3
+    segments:
+      1: "\\uE941"
+      2: "\\uE942"
+      4: "\\uE943"
+      8: "\\uE944"
+      16: "\\uE945"
+      32: "\\uE946"
+      64: "\\uE947"
+    right: "\\uE948"
+    right-width: 3
+    text-color: "#FFFFFF"
+    animation: { type: "AQUA_FLOAT" }
+    gui-material: "PRISMARINE_CRYSTALS"
+  rainbow_flow:
+    display-name: "Радужный поток"
+    permission: "qchat.background.rainbow_flow"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/rainbow_flow"
+    ascent: 8
+    height: 10
+    left: "\\uE949"
+    left-width: 3
+    segments:
+      1: "\\uE94A"
+      2: "\\uE94B"
+      4: "\\uE94C"
+      8: "\\uE94D"
+      16: "\\uE94E"
+      32: "\\uE94F"
+      64: "\\uE950"
+    right: "\\uE951"
+    right-width: 3
+    text-color: "#FFFFFF"
+    animation: { type: "RAINBOW_FLOW" }
+    gui-material: "MAGENTA_DYE"
+  slime_flow:
+    display-name: "Поток слизи"
+    permission: "qchat.background.slime_flow"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/slime_flow"
+    ascent: 8
+    height: 10
+    left: "\\uE952"
+    left-width: 3
+    segments:
+      1: "\\uE953"
+      2: "\\uE954"
+      4: "\\uE955"
+      8: "\\uE956"
+      16: "\\uE957"
+      32: "\\uE958"
+      64: "\\uE959"
+    right: "\\uE95A"
+    right-width: 3
+    text-color: "#FFFFFF"
+    animation: { type: "SLIME_FLOW" }
+    gui-material: "SLIME_BALL"
+  lava_flow:
+    display-name: "Поток лавы"
+    permission: "qchat.background.lava_flow"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/lava_flow"
+    ascent: 8
+    height: 10
+    left: "\\uE95B"
+    left-width: 3
+    segments:
+      1: "\\uE95C"
+      2: "\\uE95D"
+      4: "\\uE95E"
+      8: "\\uE95F"
+      16: "\\uE960"
+      32: "\\uE961"
+      64: "\\uE962"
+    right: "\\uE963"
+    right-width: 3
+    text-color: "#FFFFFF"
+    animation: { type: "LAVA_FLOW" }
+    gui-material: "MAGMA_CREAM"
+  void_drift:
+    display-name: "Дрейф пустоты"
+    permission: "qchat.background.void_drift"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/void_drift"
+    ascent: 8
+    height: 10
+    left: "\\uE964"
+    left-width: 3
+    segments:
+      1: "\\uE965"
+      2: "\\uE966"
+      4: "\\uE967"
+      8: "\\uE968"
+      16: "\\uE969"
+      32: "\\uE96A"
+      64: "\\uE96B"
+    right: "\\uE96C"
+    right-width: 3
+    text-color: "#FFFFFF"
+    animation: { type: "VOID_DRIFT" }
+    gui-material: "ENDER_PEARL"
+  ice_shimmer:
+    display-name: "Ледяное мерцание"
+    permission: "qchat.background.ice_shimmer"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/ice_shimmer"
+    ascent: 8
+    height: 10
+    left: "\\uE96D"
+    left-width: 3
+    segments:
+      1: "\\uE96E"
+      2: "\\uE96F"
+      4: "\\uE970"
+      8: "\\uE971"
+      16: "\\uE972"
+      32: "\\uE973"
+      64: "\\uE974"
+    right: "\\uE975"
+    right-width: 3
+    text-color: "#FFFFFF"
+    animation: { type: "ICE_SHIMMER" }
+    gui-material: "BLUE_ICE"
+  toxic_bubbles:
+    display-name: "Токсичные пузыри"
+    permission: "qchat.background.toxic_bubbles"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/toxic_bubbles"
+    ascent: 8
+    height: 10
+    left: "\\uE976"
+    left-width: 3
+    segments:
+      1: "\\uE977"
+      2: "\\uE978"
+      4: "\\uE979"
+      8: "\\uE97A"
+      16: "\\uE97B"
+      32: "\\uE97C"
+      64: "\\uE97D"
+    right: "\\uE97E"
+    right-width: 3
+    text-color: "#FFFFFF"
+    animation: { type: "TOXIC_BUBBLES" }
+    gui-material: "FERMENTED_SPIDER_EYE"
+  neon_scan:
+    display-name: "Неоновый сканер"
+    permission: "qchat.background.neon_scan"
+    font: "qchat:backgrounds"
+    texture-root: "qchat:font/backgrounds/neon_scan"
+    ascent: 8
+    height: 10
+    left: "\\uE97F"
+    left-width: 3
+    segments:
+      1: "\\uE980"
+      2: "\\uE981"
+      4: "\\uE982"
+      8: "\\uE983"
+      16: "\\uE984"
+      32: "\\uE985"
+      64: "\\uE986"
+    right: "\\uE987"
+    right-width: 3
+    text-color: "#FFFFFF"
+    animation: { type: "NEON_SCAN" }
+    gui-material: "GLOW_INK_SAC"

@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "dev.tabupgrade"
-version = "1.4.0"
+version = "2.2.0"
 
 repositories {
     mavenCentral()

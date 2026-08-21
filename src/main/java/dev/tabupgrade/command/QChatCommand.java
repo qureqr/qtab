@@ -190,7 +190,8 @@ public final class QChatCommand implements CommandExecutor, TabCompleter {
 
         this.plugin.tabManager().setAnimationsEnabled(player, enabled);
         this.plugin.gui().refresh(player);
-        success(sender, "Glitch-анимации " + (enabled ? "включены." : "выключены."));
+        success(sender, "Настройка animations сохранена: " + (enabled ? "on." : "off.")
+                + " GPU-анимации и редкие client-side glitch-всплески работают всегда.");
         return true;
     }
 
@@ -212,7 +213,7 @@ public final class QChatCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(Component.text(
                 "/qchat — открыть своё меню\n"
                         + "/qchat <игрок> — изменить оформление онлайн-игрока\n"
-                        + "/qchat animations [on|off] — переключить glitch-анимации\n"
+                        + "/qchat animations [on|off] — legacy-настройка (GPU-анимации всегда активны)\n"
                         + "/qchat reload — перезагрузить плагин\n"
                         + "/qchat refresh [игрок] — обновить права и TAB\n"
                         + "/qchat debug <игрок> — показать диагностику\n"

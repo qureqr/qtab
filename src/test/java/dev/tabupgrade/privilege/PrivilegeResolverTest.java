@@ -38,7 +38,8 @@ class PrivilegeResolverTest {
                 model("vip", CosmeticType.PREFIX, 0xE200),
                 model("admin", CosmeticType.PREFIX, 0xE201),
                 model("crown", CosmeticType.PREFIX, 0xE202),
-                model("flame", CosmeticType.SUFFIX, 0xE300)
+                model("flame", CosmeticType.SUFFIX, 0xE300),
+                model("pentagram", CosmeticType.SUFFIX, 0xE301)
         );
         cosmetics = new CosmeticRegistry(backgrounds, models);
 
@@ -108,13 +109,23 @@ class PrivilegeResolverTest {
     }
 
     @Test
-    void categoryWildcardUnlocksOnlyItsOwnCosmetics() {
+    void legacyPrefixWildcardAlsoUnlocksMovedSuffixes() {
         PlayerEntitlements result = resolver.resolve(subject(Set.of(), Set.of("qchat.prefix.*")));
 
         assertTrue(result.prefixes().containsAll(
                 cosmetics.prefixes().stream().map(ModelGlyph::id).toList()));
         assertEquals(Set.of("none"), result.backgrounds());
-        assertEquals(Set.of("none"), result.suffixes());
+        assertEquals(Set.of("none", "flame", "pentagram"), result.suffixes());
+    }
+
+    @Test
+    void legacyIndividualPrefixPermissionUnlocksMatchingMovedSuffix() {
+        PlayerEntitlements result = resolver.resolve(subject(
+                Set.of(), Set.of("qchat.prefix.pentagram")
+        ));
+
+        assertTrue(result.isUnlocked(CosmeticType.SUFFIX, "pentagram"));
+        assertFalse(result.isUnlocked(CosmeticType.SUFFIX, "flame"));
     }
 
     @Test

@@ -22,23 +22,13 @@ class GlitchAnimationManagerTest {
             new GlitchAnimationManager.Timing(10, 10, 10, 10, 10, 10, 1);
 
     @Test
-    void followsStableIdleBurstRecoveryIdleSequence() {
+    void glitchBurstsAreNotScheduledByTheServer() {
         GlitchAnimationManager animations = new GlitchAnimationManager(7L, FAST);
         animations.sync(PLAYER, glitchStyle(), true, 0);
 
-        assertEquals(GlitchFrame.IDLE, frame(animations, GlitchElement.PREFIX));
-        assertTrue(animations.advance(9).isEmpty());
-        assertEquals(Set.of(PLAYER), animations.advance(10));
-        assertEquals(GlitchFrame.TEAR, frame(animations, GlitchElement.PREFIX));
-        assertEquals(Set.of(PLAYER), animations.advance(11));
-        assertEquals(GlitchFrame.ECHO, frame(animations, GlitchElement.PREFIX));
-        assertEquals(Set.of(PLAYER), animations.advance(12));
-        assertEquals(GlitchFrame.FRAGMENT, frame(animations, GlitchElement.PREFIX));
-        assertEquals(Set.of(PLAYER), animations.advance(13));
-        assertEquals(GlitchFrame.RECOVERY, frame(animations, GlitchElement.PREFIX));
-        assertEquals(Set.of(PLAYER), animations.advance(14));
-        assertEquals(GlitchFrame.IDLE, frame(animations, GlitchElement.PREFIX));
-        assertTrue(animations.advance(15).isEmpty());
+        assertFalse(animations.snapshot(PLAYER).animated());
+        assertTrue(animations.frames(PLAYER).active().isEmpty());
+        assertTrue(animations.advance(10_000).isEmpty());
     }
 
     @Test
@@ -46,13 +36,13 @@ class GlitchAnimationManagerTest {
         ResolvedTabStyle selected = glitchStyle();
         GlitchAnimationManager animations = new GlitchAnimationManager(11L, FAST);
         animations.sync(PLAYER, selected, true, 0);
-        assertTrue(animations.snapshot(PLAYER).animated());
+        assertFalse(animations.snapshot(PLAYER).animated());
 
         animations.sync(PLAYER, selected, false, 1);
 
         assertFalse(animations.snapshot(PLAYER).animated());
         assertTrue(animations.frames(PLAYER).active().isEmpty());
-        assertEquals("glitch", selected.prefix().id());
+        assertEquals("none", selected.prefix().id());
         assertEquals("glitch_red", selected.suffix().id());
         assertEquals("glitch_blue", selected.background().id());
     }
@@ -71,13 +61,24 @@ class GlitchAnimationManagerTest {
         assertTrue(animations.advance(100).isEmpty());
     }
 
-    private static GlitchFrame frame(GlitchAnimationManager manager, GlitchElement element) {
-        return manager.frames(PLAYER).frame(element).orElseThrow();
+    @Test
+    void clientBackgroundNeverEntersServerFrameScheduler() {
+        GlitchAnimationManager animations = new GlitchAnimationManager(17L, FAST);
+        ResolvedTabStyle style = new ResolvedTabStyle(
+                background("aqua_float"), ModelGlyph.none(CosmeticType.PREFIX),
+                ModelGlyph.none(CosmeticType.SUFFIX)
+        );
+        animations.sync(PLAYER, style, true, 0);
+        assertEquals(AnimationType.CLIENT, CosmeticAnimationCatalog
+                .spec(CosmeticType.BACKGROUND, "aqua_float").orElseThrow().type());
+        assertFalse(animations.snapshot(PLAYER).animated());
+        assertTrue(animations.frames(PLAYER).active().isEmpty());
+        assertTrue(animations.advance(10_000).isEmpty());
     }
 
     private static ResolvedTabStyle glitchStyle() {
         return new ResolvedTabStyle(
-                background("glitch_blue"), model("glitch", CosmeticType.PREFIX),
+                background("glitch_blue"), ModelGlyph.none(CosmeticType.PREFIX),
                 model("glitch_red", CosmeticType.SUFFIX)
         );
     }

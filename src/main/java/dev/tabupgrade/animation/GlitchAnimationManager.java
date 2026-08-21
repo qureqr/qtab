@@ -1,5 +1,7 @@
 package dev.tabupgrade.animation;
 
+import dev.tabupgrade.animation.CosmeticAnimationCatalog.AnimationSpec;
+import dev.tabupgrade.cosmetic.Cosmetic;
 import dev.tabupgrade.cosmetic.ResolvedTabStyle;
 
 import java.util.EnumMap;
@@ -10,21 +12,8 @@ import java.util.Set;
 import java.util.SplittableRandom;
 import java.util.UUID;
 
-/**
- * Main-thread-only state machine for sparse server-side glitch animation.
- *
- * <p>Idle tracks do not request renders. A player is returned by {@link #advance(long)}
- * only when at least one of their visible frames actually changed.</p>
- */
+/** Main-thread sparse scheduler for rare server-selected GLITCH bursts. */
 public final class GlitchAnimationManager {
-    private static final Set<String> PREFIXES = Set.of("glitch");
-    private static final Set<String> SUFFIXES = Set.of(
-            "glitch", "glitch_red", "glitch_blue", "glitch_purple"
-    );
-    private static final Set<String> BACKGROUNDS = Set.of(
-            "glitch_red", "glitch_blue", "glitch_purple"
-    );
-
     private final Map<UUID, PlayerState> players = new HashMap<>();
     private final long seed;
     private final Timing timing;
@@ -45,16 +34,10 @@ public final class GlitchAnimationManager {
             return;
         }
 
-        EnumMap<GlitchElement, String> selected = new EnumMap<>(GlitchElement.class);
-        if (PREFIXES.contains(style.prefix().id())) {
-            selected.put(GlitchElement.PREFIX, style.prefix().id());
-        }
-        if (SUFFIXES.contains(style.suffix().id())) {
-            selected.put(GlitchElement.SUFFIX, style.suffix().id());
-        }
-        if (BACKGROUNDS.contains(style.background().id())) {
-            selected.put(GlitchElement.BACKGROUND, style.background().id());
-        }
+        EnumMap<GlitchElement, Selection> selected = new EnumMap<>(GlitchElement.class);
+        addServerTrack(selected, GlitchElement.PREFIX, style.prefix());
+        addServerTrack(selected, GlitchElement.SUFFIX, style.suffix());
+        addServerTrack(selected, GlitchElement.BACKGROUND, style.background());
         if (selected.isEmpty()) {
             players.remove(playerId);
             return;
@@ -62,17 +45,30 @@ public final class GlitchAnimationManager {
 
         PlayerState state = players.computeIfAbsent(playerId, ignored -> new PlayerState());
         state.tracks.keySet().removeIf(element -> !selected.containsKey(element));
-        for (Map.Entry<GlitchElement, String> entry : selected.entrySet()) {
+        for (Map.Entry<GlitchElement, Selection> entry : selected.entrySet()) {
             Track existing = state.tracks.get(entry.getKey());
-            if (existing == null || !existing.cosmeticId.equals(entry.getValue())) {
+            Selection selection = entry.getValue();
+            if (existing == null
+                    || !existing.cosmeticId.equals(selection.cosmeticId())
+                    || !existing.spec.equals(selection.spec())) {
                 state.tracks.put(entry.getKey(), newTrack(
-                        playerId, entry.getKey(), entry.getValue(), currentTick
+                        playerId, entry.getKey(), selection.cosmeticId(), selection.spec(), currentTick
                 ));
             }
         }
     }
 
-    /** Advances due state machines and returns only players whose visible frame changed. */
+    private static void addServerTrack(
+            EnumMap<GlitchElement, Selection> selected,
+            GlitchElement element,
+            Cosmetic cosmetic
+    ) {
+        CosmeticAnimationCatalog.spec(cosmetic)
+                .filter(AnimationSpec::requiresServerFrames)
+                .ifPresent(spec -> selected.put(element, new Selection(cosmetic.id(), spec)));
+    }
+
+    /** Returns only players whose visible frame changed on this tick. */
     public Set<UUID> advance(long currentTick) {
         Set<UUID> changedPlayers = new HashSet<>();
         for (Map.Entry<UUID, PlayerState> player : players.entrySet()) {
@@ -113,12 +109,19 @@ public final class GlitchAnimationManager {
         players.clear();
     }
 
-    private Track newTrack(UUID playerId, GlitchElement element, String cosmeticId, long currentTick) {
+    private Track newTrack(
+            UUID playerId,
+            GlitchElement element,
+            String cosmeticId,
+            AnimationSpec spec,
+            long currentTick
+    ) {
         long elementSeed = mix(seed ^ playerId.getMostSignificantBits()
                 ^ Long.rotateLeft(playerId.getLeastSignificantBits(), 21)
+                ^ cosmeticId.hashCode()
                 ^ (0x9E3779B97F4A7C15L * (element.ordinal() + 1L)));
         SplittableRandom random = new SplittableRandom(elementSeed);
-        return new Track(cosmeticId, element, random, GlitchFrame.IDLE,
+        return new Track(cosmeticId, element, spec, random, GlitchFrame.IDLE,
                 currentTick + timing.idleTicks(element, random));
     }
 
@@ -128,6 +131,9 @@ public final class GlitchAnimationManager {
         return value ^ (value >>> 31);
     }
 
+    private record Selection(String cosmeticId, AnimationSpec spec) {
+    }
+
     private static final class PlayerState {
         private final EnumMap<GlitchElement, Track> tracks = new EnumMap<>(GlitchElement.class);
     }
@@ -135,14 +141,22 @@ public final class GlitchAnimationManager {
     private static final class Track {
         private final String cosmeticId;
         private final GlitchElement element;
+        private final AnimationSpec spec;
         private final SplittableRandom random;
         private GlitchFrame frame;
         private long nextTransitionTick;
 
-        private Track(String cosmeticId, GlitchElement element, SplittableRandom random,
-                      GlitchFrame frame, long nextTransitionTick) {
+        private Track(
+                String cosmeticId,
+                GlitchElement element,
+                AnimationSpec spec,
+                SplittableRandom random,
+                GlitchFrame frame,
+                long nextTransitionTick
+        ) {
             this.cosmeticId = cosmeticId;
             this.element = element;
+            this.spec = spec;
             this.random = random;
             this.frame = frame;
             this.nextTransitionTick = nextTransitionTick;
@@ -151,22 +165,27 @@ public final class GlitchAnimationManager {
         private boolean advance(long currentTick, Timing timing) {
             GlitchFrame before = frame;
             while (currentTick >= nextTransitionTick) {
-                frame = switch (frame) {
-                    case IDLE -> GlitchFrame.TEAR;
-                    case TEAR -> GlitchFrame.ECHO;
-                    case ECHO -> GlitchFrame.FRAGMENT;
-                    case FRAGMENT -> GlitchFrame.RECOVERY;
-                    case RECOVERY -> GlitchFrame.IDLE;
-                };
+                frame = nextBurstFrame(frame);
                 nextTransitionTick += frame == GlitchFrame.IDLE
                         ? timing.idleTicks(element, random)
                         : timing.frameTicks();
             }
             return before != frame;
         }
+
+        private static GlitchFrame nextBurstFrame(GlitchFrame current) {
+            return switch (current) {
+                case IDLE -> GlitchFrame.TEAR;
+                case TEAR -> GlitchFrame.ECHO;
+                case ECHO -> GlitchFrame.FRAGMENT;
+                case FRAGMENT -> GlitchFrame.RECOVERY;
+                case RECOVERY -> GlitchFrame.IDLE;
+                default -> throw new IllegalStateException("Unexpected non-burst frame " + current);
+            };
+        }
     }
 
-    /** Tick ranges are inclusive; defaults produce a four-tick (200 ms) burst. */
+    /** Tick ranges are inclusive and used only by BURST animations. */
     public record Timing(
             int prefixMinIdleTicks, int prefixMaxIdleTicks,
             int suffixMinIdleTicks, int suffixMaxIdleTicks,

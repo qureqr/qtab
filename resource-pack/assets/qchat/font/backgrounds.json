@@ -1781,6 +1781,654 @@
       "chars": [
         "\ue1c5"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/aqua_float/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue940"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/aqua_float/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue941"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/aqua_float/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue942"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/aqua_float/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue943"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/aqua_float/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue944"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/aqua_float/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue945"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/aqua_float/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue946"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/aqua_float/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue947"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/aqua_float/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue948"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/rainbow_flow/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue949"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/rainbow_flow/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue94a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/rainbow_flow/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue94b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/rainbow_flow/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue94c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/rainbow_flow/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue94d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/rainbow_flow/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue94e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/rainbow_flow/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue94f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/rainbow_flow/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue950"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/rainbow_flow/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue951"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/slime_flow/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue952"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/slime_flow/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue953"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/slime_flow/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue954"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/slime_flow/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue955"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/slime_flow/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue956"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/slime_flow/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue957"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/slime_flow/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue958"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/slime_flow/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue959"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/slime_flow/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue95a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lava_flow/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue95b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lava_flow/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue95c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lava_flow/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue95d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lava_flow/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue95e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lava_flow/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue95f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lava_flow/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue960"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lava_flow/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue961"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lava_flow/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue962"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/lava_flow/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue963"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void_drift/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue964"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void_drift/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue965"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void_drift/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue966"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void_drift/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue967"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void_drift/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue968"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void_drift/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue969"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void_drift/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue96a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void_drift/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue96b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/void_drift/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue96c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice_shimmer/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue96d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice_shimmer/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue96e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice_shimmer/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue96f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice_shimmer/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue970"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice_shimmer/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue971"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice_shimmer/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue972"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice_shimmer/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue973"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice_shimmer/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue974"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/ice_shimmer/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue975"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic_bubbles/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue976"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic_bubbles/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue977"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic_bubbles/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue978"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic_bubbles/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue979"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic_bubbles/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue97a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic_bubbles/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue97b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic_bubbles/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue97c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic_bubbles/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue97d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/toxic_bubbles/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue97e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/neon_scan/left.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue97f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/neon_scan/1.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue980"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/neon_scan/2.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue981"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/neon_scan/4.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue982"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/neon_scan/8.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue983"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/neon_scan/16.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue984"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/neon_scan/32.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue985"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/neon_scan/64.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue986"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/backgrounds/neon_scan/right.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue987"
+      ]
     }
   ]
 }

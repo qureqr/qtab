@@ -23,7 +23,11 @@ class BackgroundConfigurationContractTest {
             yaml = new String(input.readAllBytes(), StandardCharsets.UTF_8);
         }
 
-        for (String id : Set.of("white", "yellow", "lime", "toxic", "silver", "gold")) {
+        for (String id : Set.of(
+                "white", "yellow", "lime", "toxic", "silver", "gold",
+                "aqua_float", "rainbow_flow", "slime_flow", "lava_flow",
+                "void_drift", "ice_shimmer", "toxic_bubbles", "neon_scan"
+        )) {
             assertEquals("#FFFFFF", property(yaml, id, "text-color"), id);
         }
 

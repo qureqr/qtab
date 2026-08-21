@@ -2,6 +2,7 @@ package dev.tabupgrade.privilege;
 
 import dev.tabupgrade.cosmetic.Cosmetic;
 import dev.tabupgrade.cosmetic.CosmeticRegistry;
+import dev.tabupgrade.cosmetic.CosmeticSelectionMigration;
 import dev.tabupgrade.cosmetic.CosmeticType;
 import dev.tabupgrade.cosmetic.PlayerCosmeticSelection;
 import dev.tabupgrade.cosmetic.ResolvedTabStyle;
@@ -51,7 +52,8 @@ public final class PrivilegeResolver {
             for (Cosmetic cosmetic : cosmetics.all(type)) {
                 String permission = cosmetic.permission();
                 if (unlockCategory
-                        || (!permission.isBlank() && subject.hasPermission(permission))) {
+                        || (!permission.isBlank() && subject.hasPermission(permission))
+                        || hasLegacyMovedPrefixPermission(subject, type, cosmetic.id())) {
                     unlocked.get(type).add(cosmetic.id());
                 }
             }
@@ -185,6 +187,17 @@ public final class PrivilegeResolver {
             case PREFIX -> "qchat.prefix.*";
             case SUFFIX -> "qchat.suffix.*";
         };
+    }
+
+    private static boolean hasLegacyMovedPrefixPermission(
+            EntitlementSubject subject,
+            CosmeticType type,
+            String cosmeticId
+    ) {
+        return type == CosmeticType.SUFFIX
+                && CosmeticSelectionMigration.isMovedPrefix(cosmeticId)
+                && (subject.hasPermission("qchat.prefix.*")
+                || subject.hasPermission("qchat.prefix." + cosmeticId));
     }
 
     private static String normalizeId(String value) {

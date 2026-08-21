@@ -28,6 +28,7 @@ public final class BackgroundCosmetic implements Cosmetic {
     private final int gapBefore;
     private final int gapAfter;
     private final String guiMaterial;
+    private final CosmeticAnimationEffect animationEffect;
 
     public BackgroundCosmetic(
             String id,
@@ -44,6 +45,28 @@ public final class BackgroundCosmetic implements Cosmetic {
             int gapBefore,
             int gapAfter,
             String guiMaterial
+    ) {
+        this(id, displayName, permission, leftCap, leftWidth, bodySegments, rightCap, rightWidth,
+                paddingLeft, paddingRight, textColor, gapBefore, gapAfter, guiMaterial,
+                CosmeticAnimationEffect.legacyDefault(CosmeticType.BACKGROUND, id));
+    }
+
+    public BackgroundCosmetic(
+            String id,
+            String displayName,
+            String permission,
+            GlyphAsset leftCap,
+            int leftWidth,
+            Map<Integer, GlyphAsset> bodySegments,
+            GlyphAsset rightCap,
+            int rightWidth,
+            int paddingLeft,
+            int paddingRight,
+            String textColor,
+            int gapBefore,
+            int gapAfter,
+            String guiMaterial,
+            CosmeticAnimationEffect animationEffect
     ) {
         this.id = clean(id).toLowerCase(Locale.ROOT);
         this.displayName = clean(displayName);
@@ -62,6 +85,9 @@ public final class BackgroundCosmetic implements Cosmetic {
         this.gapBefore = gapBefore;
         this.gapAfter = gapAfter;
         this.guiMaterial = clean(guiMaterial);
+        this.animationEffect = animationEffect == null
+                ? CosmeticAnimationEffect.legacyDefault(CosmeticType.BACKGROUND, this.id)
+                : animationEffect;
     }
 
     public static BackgroundCosmetic none() {
@@ -152,6 +178,11 @@ public final class BackgroundCosmetic implements Cosmetic {
         return guiMaterial;
     }
 
+    @Override
+    public CosmeticAnimationEffect animationEffect() {
+        return animationEffect;
+    }
+
     /** All glyphs in one background are validated to use this font. */
     public String font() {
         if (!leftCap.font().isEmpty()) {
@@ -210,13 +241,15 @@ public final class BackgroundCosmetic implements Cosmetic {
                 && bodySegments.equals(that.bodySegments)
                 && rightCap.equals(that.rightCap)
                 && textColor.equals(that.textColor)
-                && guiMaterial.equals(that.guiMaterial);
+                && guiMaterial.equals(that.guiMaterial)
+                && animationEffect == that.animationEffect;
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(id, displayName, permission, leftCap, leftWidth, bodySegments, rightCap,
-                rightWidth, paddingLeft, paddingRight, textColor, gapBefore, gapAfter, guiMaterial);
+                rightWidth, paddingLeft, paddingRight, textColor, gapBefore, gapAfter, guiMaterial,
+                animationEffect);
     }
 
     @Override

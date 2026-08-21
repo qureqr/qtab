@@ -11,6 +11,54 @@ suffixes:
     height: 10
     gui-material: "RED_DYE"
     fallback-text: "<3"
+  crown:
+    display-name: "Корона"
+    permission: "qchat.suffix.crown"
+    font: "qchat:models"
+    glyph: "\\uE301"
+    texture: "qchat:font/suffixes/crown.png"
+    texture-width: 13
+    advance-width: 14
+    ascent: 8
+    height: 10
+    gui-material: "GOLDEN_HELMET"
+    fallback-text: "[Корона]"
+  pentagram:
+    display-name: "Пентаграмма"
+    permission: "qchat.suffix.pentagram"
+    font: "qchat:models"
+    glyph: "\\uE302"
+    texture: "qchat:font/suffixes/pentagram.png"
+    texture-width: 13
+    advance-width: 14
+    ascent: 8
+    height: 10
+    gui-material: "NETHER_STAR"
+    fallback-text: "[Пентаграмма]"
+  wing:
+    display-name: "Крыло"
+    permission: "qchat.suffix.wing"
+    font: "qchat:models"
+    glyph: "\\uE305"
+    texture: "qchat:font/suffixes/wing.png"
+    texture-width: 15
+    advance-width: 16
+    ascent: 8
+    height: 10
+    gui-material: "ELYTRA"
+    fallback-text: "[Крыло]"
+  skull:
+    display-name: "Череп"
+    permission: "qchat.suffix.skull"
+    font: "qchat:models"
+    glyph: "\\uE306"
+    texture: "qchat:font/suffixes/skull.png"
+    texture-width: 11
+    advance-width: 12
+    ascent: 8
+    height: 10
+    gui-material: "SKELETON_SKULL"
+    fallback-text: "[Череп]"
   flame:
     display-name: "Пламя"
     permission: "qchat.suffix.flame"
@@ -81,6 +129,7 @@ suffixes:
     advance-width: 16
     ascent: 8
     height: 10
+    animation: { type: "GLITCH" }
     gui-material: "AMETHYST_SHARD"
     fallback-text: "~"
   glitch_red:
@@ -93,6 +142,7 @@ suffixes:
     advance-width: 16
     ascent: 8
     height: 10
+    animation: { type: "GLITCH_RED" }
     gui-material: "REDSTONE"
     fallback-text: "~"
   glitch_blue:
@@ -105,6 +155,7 @@ suffixes:
     advance-width: 16
     ascent: 8
     height: 10
+    animation: { type: "GLITCH_BLUE" }
     gui-material: "PRISMARINE_CRYSTALS"
     fallback-text: "~"
   glitch_purple:
@@ -117,6 +168,7 @@ suffixes:
     advance-width: 16
     ascent: 8
     height: 10
+    animation: { type: "GLITCH_PURPLE" }
     gui-material: "AMETHYST_SHARD"
     fallback-text: "~"
   eye:

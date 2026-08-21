@@ -40,8 +40,11 @@ public final class CosmeticService implements AutoCloseable {
     public void load(Player player) {
         try {
             Optional<PlayerCosmeticSelection> stored = storage.load(player.getUniqueId());
+            Optional<PlayerCosmeticSelection> migrated = stored.map(
+                    selection -> CosmeticSelectionMigration.migrate(selection, registry)
+            );
             PlayerEntitlements available = resolver.resolve(subject(player));
-            PlayerCosmeticSelection validated = resolver.resolveSelection(stored, available);
+            PlayerCosmeticSelection validated = resolver.resolveSelection(migrated, available);
             entitlements.put(player.getUniqueId(), available);
             operatorStates.put(player.getUniqueId(), player.isOp());
             selections.put(player.getUniqueId(), validated);

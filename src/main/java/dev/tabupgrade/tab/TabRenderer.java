@@ -7,9 +7,11 @@ import dev.tabupgrade.animation.GlitchFrameRegistry;
 import dev.tabupgrade.badge.BackgroundBuilder;
 import dev.tabupgrade.badge.BackgroundResult;
 import dev.tabupgrade.cosmetic.BackgroundCosmetic;
+import dev.tabupgrade.cosmetic.CosmeticAnimationEffect;
 import dev.tabupgrade.cosmetic.GlyphAsset;
 import dev.tabupgrade.cosmetic.ModelGlyph;
 import dev.tabupgrade.cosmetic.ResolvedTabStyle;
+import dev.tabupgrade.font.AquaFloatText;
 import dev.tabupgrade.font.FontMetrics;
 import dev.tabupgrade.font.SpaceGlyphs;
 import net.kyori.adventure.key.Key;
@@ -52,9 +54,16 @@ public final class TabRenderer {
 
     /** Builds a static chat nameplate around the current Paper/Essentials display name. */
     public Component renderDisplayName(Component displayName, ResolvedTabStyle style) {
+        return renderDisplayName(displayName, style, GlitchAnimationFrames.staticFrames());
+    }
+
+    public Component renderDisplayName(
+            Component displayName,
+            ResolvedTabStyle style,
+            GlitchAnimationFrames frames
+    ) {
         Objects.requireNonNull(displayName, "displayName");
-        return render(displayName, PLAIN_TEXT.serialize(displayName), style,
-                GlitchAnimationFrames.staticFrames());
+        return render(displayName, PLAIN_TEXT.serialize(displayName), style, frames);
     }
 
     private Component render(
@@ -84,7 +93,7 @@ public final class TabRenderer {
                     .append(spaces.positiveSpace(background.paddingLeft()))
                     // A background requires deterministic default-font geometry. Essentials
                     // nickname colours/decorations cannot be allowed to alter its measured width.
-                    .append(backgroundText(measuredName, requireColor(background.textColor())))
+                    .append(backgroundText(measuredName, background))
                     .append(spaces.positiveSpace(
                             rendered.result().width() - background.paddingLeft() - rendered.textWidth()));
         }
@@ -153,7 +162,11 @@ public final class TabRenderer {
         return color;
     }
 
-    private static Component backgroundText(String text, TextColor color) {
+    private static Component backgroundText(String text, BackgroundCosmetic background) {
+        if (background.animationEffect() == CosmeticAnimationEffect.AQUA_FLOAT) {
+            return AquaFloatText.render(text);
+        }
+        TextColor color = requireColor(background.textColor());
         return Component.text(text)
                 .font(DEFAULT_FONT)
                 .color(color)

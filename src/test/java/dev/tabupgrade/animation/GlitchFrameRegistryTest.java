@@ -18,8 +18,6 @@ class GlitchFrameRegistryTest {
     void mapsExactResourcePackCodePoints() {
         GlitchFrameRegistry registry = GlitchFrameRegistry.silent();
 
-        assertEquals(0xE500, registry.modelAsset(
-                model("glitch", CosmeticType.PREFIX, 16), GlitchFrame.IDLE).codePoint());
         assertEquals(0xE529, registry.modelAsset(
                 model("glitch_red", CosmeticType.SUFFIX, 16), GlitchFrame.RECOVERY).codePoint());
         assertEquals(0xE533, registry.modelAsset(
@@ -30,31 +28,33 @@ class GlitchFrameRegistryTest {
                 purple, "left", purple.leftCap(), GlitchFrame.IDLE).codePoint());
         assertEquals(0xE686, registry.backgroundAsset(
                 purple, "right", purple.rightCap(), GlitchFrame.RECOVERY).codePoint());
+
     }
 
     @Test
     void everyFramePreservesModelAndBackgroundAdvanceWidths() {
         GlitchFrameRegistry registry = GlitchFrameRegistry.silent();
-        ModelGlyph prefix = model("glitch", CosmeticType.PREFIX, 16);
+        ModelGlyph suffix = model("glitch", CosmeticType.SUFFIX, 16);
         BackgroundCosmetic background = background("glitch_red");
 
-        for (GlitchFrame frame : GlitchFrame.values()) {
-            GlyphAsset animatedPrefix = registry.modelAsset(prefix, frame);
-            assertEquals(prefix.advanceWidth(), animatedPrefix.advanceWidth(), frame.name());
-            assertEquals(GlitchFrameRegistry.ANIMATION_FONT, animatedPrefix.font(), frame.name());
+        for (GlitchFrame frame : GlitchFrame.burstFrames()) {
+            GlyphAsset animatedSuffix = registry.modelAsset(suffix, frame);
+            assertEquals(suffix.advanceWidth(), animatedSuffix.advanceWidth(), frame.name());
+            assertEquals(GlitchFrameRegistry.ANIMATION_FONT, animatedSuffix.font(), frame.name());
 
             assertPiece(registry, background, "left", background.leftCap(), frame);
             background.bodySegments().forEach((width, asset) ->
                     assertPiece(registry, background, Integer.toString(width), asset, frame));
             assertPiece(registry, background, "right", background.rightCap(), frame);
         }
+
     }
 
     @Test
     void incompatibleAdvanceFallsBackToStaticGlyphAndWarnsOnce() {
         List<String> warnings = new ArrayList<>();
         GlitchFrameRegistry registry = new GlitchFrameRegistry(warnings::add);
-        ModelGlyph broken = model("glitch", CosmeticType.PREFIX, 15);
+        ModelGlyph broken = model("glitch", CosmeticType.SUFFIX, 15);
 
         GlyphAsset first = registry.modelAsset(broken, GlitchFrame.TEAR);
         GlyphAsset second = registry.modelAsset(broken, GlitchFrame.ECHO);
@@ -74,7 +74,7 @@ class GlitchFrameRegistryTest {
     private static ModelGlyph model(String id, CosmeticType type, int advance) {
         return new ModelGlyph(
                 id, type, id, "qchat." + type.name().toLowerCase() + '.' + id,
-                new GlyphAsset("qchat:models", "\uE300", "qchat:font/test.png",
+                new GlyphAsset("qchat:models", "\uE300", "qchat:font/suffixes/" + id + ".png",
                         15, advance, 8, 10),
                 0, 2, "PAPER", "~"
         );
@@ -83,18 +83,19 @@ class GlitchFrameRegistryTest {
     private static BackgroundCosmetic background(String id) {
         LinkedHashMap<Integer, GlyphAsset> segments = new LinkedHashMap<>();
         for (int width : new int[]{1, 2, 4, 8, 16, 32, 64}) {
-            segments.put(width, backgroundAsset(width));
+            segments.put(width, backgroundAsset(id, Integer.toString(width), width));
         }
         return new BackgroundCosmetic(
                 id, id, "qchat.background." + id,
-                backgroundAsset(3), 3, segments, backgroundAsset(3), 3,
+                backgroundAsset(id, "left", 3), 3, segments,
+                backgroundAsset(id, "right", 3), 3,
                 5, 5, "#FFFFFF", 0, 0, "PAPER"
         );
     }
 
-    private static GlyphAsset backgroundAsset(int width) {
+    private static GlyphAsset backgroundAsset(String id, String piece, int width) {
         return new GlyphAsset(
-                "qchat:backgrounds", "\uE100", "qchat:font/test.png",
+                "qchat:backgrounds", "\uE100", "qchat:font/backgrounds/" + id + '/' + piece + ".png",
                 width, width + 1, 8, 10
         );
     }

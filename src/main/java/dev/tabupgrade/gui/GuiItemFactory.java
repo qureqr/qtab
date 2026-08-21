@@ -1,6 +1,8 @@
 package dev.tabupgrade.gui;
 
+import dev.tabupgrade.animation.CosmeticAnimationCatalog;
 import dev.tabupgrade.cosmetic.Cosmetic;
+import dev.tabupgrade.cosmetic.CosmeticAnimationEffect;
 import dev.tabupgrade.cosmetic.CosmeticType;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -42,11 +44,10 @@ final class GuiItemFactory {
             lore.add(muted("Игрок: " + targetName));
             lore.add(Component.empty());
         }
-        lore.add(muted("Префикс: " + selectedDisplayName(view, CosmeticType.PREFIX)));
+        lore.add(muted("Админ-префикс: " + selectedDisplayName(view, CosmeticType.PREFIX)));
         lore.add(muted("Фон: " + selectedDisplayName(view, CosmeticType.BACKGROUND)));
         lore.add(muted("Суффикс: " + selectedDisplayName(view, CosmeticType.SUFFIX)));
-        lore.add(muted("Glitch-анимации: "
-                + (view.selection().animationsEnabled() ? "включены" : "выключены")));
+        lore.add(muted("GPU-анимации: всегда включены"));
         view.entitlements().highestPrivilege().ifPresent(privilege ->
                 lore.add(muted("Привилегия: " + privilege.displayName())));
         return item(Material.BOOK, info("Текущее оформление"), lore);
@@ -61,9 +62,12 @@ final class GuiItemFactory {
         };
         List<Component> lore = new ArrayList<>();
         lore.add(muted("ID: " + cosmetic.id()));
-        if (isAnimatedGlitch(cosmetic)) {
-            lore.add(info("Анимировано"));
-        }
+        CosmeticAnimationCatalog.spec(cosmetic).ifPresent(spec -> lore.add(info(
+                spec.effect().mode() == CosmeticAnimationEffect.Mode.GLITCH_BURST
+                        ? "Анимация: редкие клиентские glitch-всплески (>90% idle)"
+                        : "Анимация: плавная и постоянная / " + String.format(
+                                Locale.ROOT, "%.1f", spec.frameTicks() / 20.0) + " сек."
+        )));
         lore.add(statusLine(status));
         switch (status) {
             case AVAILABLE -> {
@@ -110,22 +114,9 @@ final class GuiItemFactory {
 
     static String categoryName(CosmeticType type) {
         return switch (type) {
-            case PREFIX -> "Префиксы";
+            case PREFIX -> "Админ-префикс";
             case BACKGROUND -> "Фоны";
             case SUFFIX -> "Суффиксы";
-        };
-    }
-
-    private static boolean isAnimatedGlitch(Cosmetic cosmetic) {
-        return switch (cosmetic.type()) {
-            case PREFIX -> cosmetic.id().equals("glitch");
-            case SUFFIX -> cosmetic.id().equals("glitch")
-                    || cosmetic.id().equals("glitch_red")
-                    || cosmetic.id().equals("glitch_blue")
-                    || cosmetic.id().equals("glitch_purple");
-            case BACKGROUND -> cosmetic.id().equals("glitch_red")
-                    || cosmetic.id().equals("glitch_blue")
-                    || cosmetic.id().equals("glitch_purple");
         };
     }
 

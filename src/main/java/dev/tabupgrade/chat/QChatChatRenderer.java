@@ -11,23 +11,29 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-/** Replaces only sourceDisplayName and delegates the complete chat format to Paper/EssentialsXChat. */
+/** Per-viewer QChat layout; Essentials still supplies the current display-name component. */
 final class QChatChatRenderer implements ChatRenderer {
-    private final ChatRenderer delegate;
     private final Function<Component, ChatNameDecoration> decorator;
     private final Predicate<UUID> resourcePackLoaded;
+    private final Component playerMarker;
+    private final Component consoleMarker;
+    private final Component separator;
     private final Consumer<RuntimeException> failureHandler;
     private volatile DecoratedNames cachedNames;
 
     QChatChatRenderer(
-            ChatRenderer delegate,
             Function<Component, ChatNameDecoration> decorator,
             Predicate<UUID> resourcePackLoaded,
+            Component playerMarker,
+            Component consoleMarker,
+            Component separator,
             Consumer<RuntimeException> failureHandler
     ) {
-        this.delegate = Objects.requireNonNull(delegate, "delegate");
         this.decorator = Objects.requireNonNull(decorator, "decorator");
         this.resourcePackLoaded = Objects.requireNonNull(resourcePackLoaded, "resourcePackLoaded");
+        this.playerMarker = Objects.requireNonNull(playerMarker, "playerMarker");
+        this.consoleMarker = Objects.requireNonNull(consoleMarker, "consoleMarker");
+        this.separator = Objects.requireNonNull(separator, "separator");
         this.failureHandler = Objects.requireNonNull(failureHandler, "failureHandler");
     }
 
@@ -48,11 +54,15 @@ final class QChatChatRenderer implements ChatRenderer {
             try {
                 failureHandler.accept(exception);
             } catch (RuntimeException ignored) {
-                // Diagnostics must never suppress the downstream chat renderer.
+                // Diagnostics must not suppress the chat line.
             }
         }
-        // The downstream renderer is intentionally called exactly once and outside QChat's fail-safe.
-        return delegate.render(source, decoratedName, message, viewer);
+        Component marker = viewer instanceof Player ? playerMarker : consoleMarker;
+        return Component.empty()
+                .append(marker)
+                .append(decoratedName)
+                .append(separator)
+                .append(message);
     }
 
     private DecoratedNames decoratedNames(Component sourceDisplayName) {
@@ -63,8 +73,6 @@ final class QChatChatRenderer implements ChatRenderer {
         return replacement;
     }
 
-    private record DecoratedNames(
-            Component sourceDisplayName,
-            ChatNameDecoration decoration
-    ) { }
+    private record DecoratedNames(Component sourceDisplayName, ChatNameDecoration decoration) {
+    }
 }

@@ -9,6 +9,7 @@ used, so repeated runs produce the same pixels on every Pillow-supported OS.
 from __future__ import annotations
 
 import json
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
@@ -42,9 +43,12 @@ SUFFIX_BASE = 0xE400
 ANIMATED_PREFIX_BASE = 0xE500
 ANIMATED_SUFFIX_BASE = 0xE520
 ANIMATED_BACKGROUND_BASE = 0xE600
+CONCEPT_STATIC_BACKGROUND_BASE = 0xE940
 
 FRAME_STATES = ("idle", "tear", "echo", "fragment", "recovery")
-GLITCH_PREFIX_NAMES = ("glitch",)
+LOOP_STATES = tuple(f"loop_{index}" for index in range(8))
+CLIENT_MARKER_RGB_NIBBLES = (0x5, 0xA, 0x3)
+GLITCH_PREFIX_NAMES: tuple[str, ...] = ()
 GLITCH_SUFFIX_NAMES = ("glitch", "glitch_red", "glitch_blue", "glitch_purple")
 
 
@@ -70,6 +74,17 @@ class Theme:
     text_color: str
 
 
+@dataclass(frozen=True)
+class ShaderEffect:
+    """Explicit semantic contract shared by YAML, marker generation and shader docs."""
+
+    animation_type: str
+    shader_id: int
+    marker_alpha: int
+    period_ticks: int
+    animation_class: str
+
+
 THEMES = (
     Theme("admin_red", "Admin Red", "clean", "angled", "#310407", "#c4141f", "#ff4a3f", "#770711", "#ffd05a", "admin", "#ffffff"),
     Theme("white", "Pure White", "clean", "round", "#343943", "#e8edf2", "#ffffff", "#aab2bd", "#cbd4df", "clean", "#ffffff"),
@@ -93,21 +108,71 @@ THEMES = (
     Theme("gold", "Royal Gold", "premium", "gem", "#4f2c00", "#c88700", "#ffd83d", "#805000", "#fff1a0", "jewel", "#ffffff"),
     Theme("ice", "Glacial Ice", "premium", "crystal", "#044463", "#25a6ca", "#a7f6ff", "#087493", "#e5ffff", "crystal", "#062c3d"),
     Theme("toxic", "Toxic", "premium", "hazard", "#182900", "#4e8e00", "#b7f116", "#2d5800", "#e9ff57", "hazard", "#ffffff"),
+    Theme("aqua_float", "Aqua Float", "concept", "notched", "#022a33", "#087f8d", "#66e7df", "#034752", "#b9fff6", "aqua_float", "#ffffff"),
+    Theme("rainbow_flow", "Rainbow Flow", "concept", "round", "#24152d", "#8e315e", "#ffd15c", "#341a45", "#ffffff", "rainbow_flow", "#ffffff"),
+    Theme("slime_flow", "Slime Flow", "concept", "soft", "#102b08", "#237a19", "#8edb35", "#174b0d", "#caff58", "slime_flow", "#ffffff"),
+    Theme("lava_flow", "Lava Flow", "concept", "spike", "#2b0702", "#8e2208", "#ff7b13", "#4b0d03", "#ffd34b", "lava_flow", "#ffffff"),
+    Theme("void_drift", "Void Drift", "concept", "void", "#050209", "#140920", "#6c2b91", "#090411", "#c36cff", "void_drift", "#ffffff"),
+    Theme("ice_shimmer", "Ice Shimmer", "concept", "crystal", "#073443", "#2c91aa", "#b9f6ff", "#0c5b70", "#ffffff", "ice_shimmer", "#ffffff"),
+    Theme("toxic_bubbles", "Toxic Bubbles", "concept", "hazard", "#152505", "#456d0b", "#b9ef38", "#263d08", "#e7ff75", "toxic_bubbles", "#ffffff"),
+    Theme("neon_scan", "Neon Scan", "concept", "square", "#050b17", "#112c45", "#18d8e8", "#071426", "#b8ffff", "neon_scan", "#ffffff"),
 )
 
 GLITCH_BACKGROUND_NAMES = tuple(theme.id for theme in THEMES if theme.group == "glitch")
+CONCEPT_BACKGROUND_NAMES = tuple(theme.id for theme in THEMES if theme.group == "concept")
+
+BACKGROUND_SHADER_EFFECTS = {
+    "aqua_float": ShaderEffect("AQUA_FLOAT", 1, 240, 80, "CONTINUOUS_PROCEDURAL"),
+    "rainbow_flow": ShaderEffect("RAINBOW_FLOW", 2, 241, 150, "CONTINUOUS_PROCEDURAL"),
+    "slime_flow": ShaderEffect("SLIME_FLOW", 3, 242, 160, "CONTINUOUS_PROCEDURAL"),
+    "lava_flow": ShaderEffect("LAVA_FLOW", 4, 243, 120, "CONTINUOUS_PROCEDURAL"),
+    "void_drift": ShaderEffect("VOID_DRIFT", 5, 244, 300, "CONTINUOUS_PROCEDURAL"),
+    "ice_shimmer": ShaderEffect("ICE_SHIMMER", 6, 245, 100, "CONTINUOUS_PROCEDURAL"),
+    "toxic_bubbles": ShaderEffect("TOXIC_BUBBLES", 7, 246, 400, "CONTINUOUS_PROCEDURAL"),
+    "neon_scan": ShaderEffect("NEON_SCAN", 8, 247, 120, "CONTINUOUS_PROCEDURAL"),
+    "glitch_red": ShaderEffect("GLITCH_RED", 21, 232, 80, "GLITCH_BURST"),
+    "glitch_blue": ShaderEffect("GLITCH_BLUE", 22, 233, 80, "GLITCH_BURST"),
+    "glitch_purple": ShaderEffect("GLITCH_PURPLE", 23, 234, 80, "GLITCH_BURST"),
+}
+
+SUFFIX_SHADER_EFFECTS = {
+    "glitch": ShaderEffect("GLITCH", 20, 235, 80, "GLITCH_BURST"),
+    "glitch_red": ShaderEffect("GLITCH_RED", 21, 236, 80, "GLITCH_BURST"),
+    "glitch_blue": ShaderEffect("GLITCH_BLUE", 22, 237, 80, "GLITCH_BURST"),
+    "glitch_purple": ShaderEffect("GLITCH_PURPLE", 23, 238, 80, "GLITCH_BURST"),
+}
+
+if set(CONCEPT_BACKGROUND_NAMES) != {
+        name for name, effect in BACKGROUND_SHADER_EFFECTS.items()
+        if effect.animation_class == "CONTINUOUS_PROCEDURAL"
+}:
+    raise AssertionError("Every concept background needs one explicit shader effect")
+if set(GLITCH_BACKGROUND_NAMES) != {
+        name for name, effect in BACKGROUND_SHADER_EFFECTS.items()
+        if effect.animation_class == "GLITCH_BURST"
+}:
+    raise AssertionError("Every glitch background needs one explicit shader effect")
+if set(GLITCH_SUFFIX_NAMES) != set(SUFFIX_SHADER_EFFECTS):
+    raise AssertionError("Every glitch suffix needs one explicit shader effect")
 
 
-PREFIX_NAMES = (
-    "admin", "crown", "pentagram", "star", "diamond", "wing",
-    "skull", "eye", "lightning", "flame", "glitch", "void",
-)
+PREFIX_NAMES = ("admin",)
 
 SUFFIX_NAMES = (
     "heart", "flame", "spark", "star", "diamond", "cross", "glitch",
     "glitch_red", "glitch_blue", "glitch_purple", "eye", "moon", "void",
-    "lightning", "pixel_wing",
+    "lightning", "pixel_wing", "crown", "pentagram", "wing", "skull",
 )
+
+PREFIX_GLYPHS = {"admin": PREFIX_BASE}
+SUFFIX_GLYPHS = {
+    **{name: SUFFIX_BASE + index for index, name in enumerate(SUFFIX_NAMES[:15])},
+    # Preserve the original prefix glyphs for migrated cosmetics.
+    "crown": PREFIX_BASE + 1,
+    "pentagram": PREFIX_BASE + 2,
+    "wing": PREFIX_BASE + 5,
+    "skull": PREFIX_BASE + 6,
+}
 
 
 PIECE_NAMES = ("left", *(str(width) for width in SEGMENT_WIDTHS), "right")
@@ -611,6 +676,10 @@ def make_suffix(name: str) -> Image.Image:
         "void": lambda: make_void(12),
         "lightning": lambda: make_lightning(9),
         "pixel_wing": make_pixel_wing,
+        "crown": make_crown,
+        "pentagram": make_pentagram,
+        "wing": make_wing,
+        "skull": make_skull,
     }
     return makers[name]()
 
@@ -702,6 +771,147 @@ def make_glitch_frame(base: Image.Image, cosmetic_id: str, state: str, salt: str
     return frame
 
 
+RAINBOW_ANCHORS = tuple(map(color, (
+    "#ba3d52", "#d26a36", "#d0a936", "#55a85d",
+    "#2e9e9e", "#4274bd", "#7450ae", "#a64789",
+)))
+
+
+def rainbow_flow_color(position: int) -> tuple[int, int, int, int]:
+    period = len(RAINBOW_ANCHORS) * 8
+    position %= period
+    anchor = position // 8
+    progress = (position % 8) / 8.0
+    start = RAINBOW_ANCHORS[anchor]
+    end = RAINBOW_ANCHORS[(anchor + 1) % len(RAINBOW_ANCHORS)]
+    return tuple(round(start[channel] + (end[channel] - start[channel]) * progress)
+                 for channel in range(3)) + (255,)
+
+
+def tone(pixel: tuple[int, int, int, int], factor: float) -> tuple[int, int, int, int]:
+    return tuple(min(255, max(0, round(channel * factor))) for channel in pixel[:3]) + (255,)
+
+
+def mark_shader_animation(image: Image.Image, marker_alpha: int) -> Image.Image:
+    """Tag opaque pixels for the time-based text shader with a subtle fallback-safe marker."""
+    result = image.copy()
+    pixels = result.load()
+    for y in range(result.height):
+        for x in range(result.width):
+            red, green, blue, alpha = pixels[x, y]
+            if alpha == 0:
+                continue
+            pixels[x, y] = (
+                (red & 0xF0) | CLIENT_MARKER_RGB_NIBBLES[0],
+                (green & 0xF0) | CLIENT_MARKER_RGB_NIBBLES[1],
+                (blue & 0xF0) | CLIENT_MARKER_RGB_NIBBLES[2],
+                marker_alpha,
+            )
+    return result
+
+
+def concept_marker_alpha(theme_id: str) -> int:
+    effect = BACKGROUND_SHADER_EFFECTS[theme_id]
+    if effect.animation_class != "CONTINUOUS_PROCEDURAL":
+        raise ValueError(f"{theme_id} is not a continuous procedural background")
+    return effect.marker_alpha
+
+
+def glitch_background_marker_alpha(theme_id: str) -> int:
+    effect = BACKGROUND_SHADER_EFFECTS[theme_id]
+    if effect.animation_class != "GLITCH_BURST":
+        raise ValueError(f"{theme_id} is not a glitch background")
+    return effect.marker_alpha
+
+
+def glitch_suffix_marker_alpha(suffix_id: str) -> int:
+    return SUFFIX_SHADER_EFFECTS[suffix_id].marker_alpha
+
+
+def make_concept_loop_frame(
+    base: Image.Image,
+    theme: Theme,
+    state: str,
+    salt: str = "",
+) -> Image.Image:
+    """Draw a quiet, theme-specific loop while preserving the exact alpha geometry."""
+    if state not in LOOP_STATES:
+        raise ValueError(f"Unknown loop frame: {state}")
+    phase = LOOP_STATES.index(state)
+    result = base.copy()
+    source = base.load()
+    pixels = result.load()
+    primary = color(theme.base)
+    highlight = color(theme.highlight)
+    shadow = color(theme.shadow)
+    accent = color(theme.accent)
+    ink = []
+
+    for y in range(base.height):
+        for x in range(base.width):
+            if source[x, y][3] == 0:
+                continue
+            ink.append((x, y))
+            edge = y in (0, base.height - 1)
+            if theme.id == "rainbow_flow":
+                value = rainbow_flow_color(x + phase * 8)
+                pixels[x, y] = tone(value, 0.48 if edge else 1.12 if y == 1 else 0.78)
+            elif theme.id == "aqua_float":
+                wave = (x + phase) % 8
+                value = primary
+                if y == 2 + (wave // 4) and wave in (0, 1, 4, 5):
+                    value = highlight
+                elif y == 6 - (wave // 4) and wave in (2, 3, 6, 7):
+                    value = accent
+                elif (x * 3 + y + phase) % 13 == 0:
+                    value = shadow
+                pixels[x, y] = tone(value, 0.55 if edge else 0.92)
+            elif theme.id == "slime_flow":
+                local_x = (x - phase) % 8
+                blob = (local_x - 1) ** 2 + (y - 3) ** 2 <= 2 \
+                    or (local_x - 6) ** 2 + (y - 6) ** 2 <= 2
+                value = accent if blob else highlight if y == 2 and local_x in (3, 4) else primary
+                pixels[x, y] = tone(value, 0.50 if edge else 0.82)
+            elif theme.id == "lava_flow":
+                crack = (x + phase + y * 2) % 9
+                value = accent if crack == 0 else highlight if crack == 1 else primary
+                if y in (3, 7) and (x - phase) % 7 == 0:
+                    value = accent
+                pixels[x, y] = tone(value, 0.46 if edge else 0.88)
+            elif theme.id == "void_drift":
+                drift = (x - phase + y * 3) % 17
+                value = accent if drift == 0 else highlight if drift == 1 else primary
+                pixels[x, y] = tone(value, 0.58 if edge else 0.72)
+            elif theme.id == "ice_shimmer":
+                sweep = (x + y + phase) % 8
+                value = accent if sweep == 0 else highlight if sweep == 1 else primary
+                if (x * 2 - y + phase) % 19 == 0:
+                    value = color("#ffffff")
+                pixels[x, y] = tone(value, 0.62 if edge else 0.92)
+            elif theme.id == "toxic_bubbles":
+                local_x = (x + phase) % 8
+                ring = (local_x, y) in {
+                    (1, 2), (0, 3), (2, 3), (1, 4),
+                    (6, 5), (5, 6), (7, 6), (6, 7),
+                }
+                value = accent if ring else highlight if (local_x + y) % 17 == 0 else primary
+                pixels[x, y] = tone(value, 0.50 if edge else 0.78)
+            elif theme.id == "neon_scan":
+                scan_y = 1 + phase
+                value = accent if y == scan_y else highlight if y == scan_y - 1 else primary
+                pixels[x, y] = tone(value, 0.48 if edge else 0.74)
+            else:
+                raise ValueError(f"No concept animation painter for {theme.id}")
+
+    if not ink:
+        raise ValueError(f"Cannot animate empty concept glyph {theme.id}/{salt}")
+    # A subtle deterministic phase pixel also guarantees distinct tiny 1px segment frames.
+    anchor = ink[(phase * 3 + sum(map(ord, salt))) % len(ink)]
+    phase_tones = (shadow, primary, highlight, accent, shadow, primary, accent, highlight)
+    pixels[anchor[0], anchor[1]] = phase_tones[phase]
+    return result
+
+
 def animated_codepoints() -> tuple[
     dict[tuple[str, str], int],
     dict[tuple[str, str], int],
@@ -739,12 +949,17 @@ def codepoint(value: int) -> str:
 
 def background_codepoints() -> dict[str, dict[str, int]]:
     result: dict[str, dict[str, int]] = {}
-    cursor = BACKGROUND_BASE
+    legacy_cursor = BACKGROUND_BASE
+    concept_cursor = CONCEPT_STATIC_BACKGROUND_BASE
     for theme in THEMES:
         result[theme.id] = {}
         for piece in PIECE_NAMES:
-            result[theme.id][piece] = cursor
-            cursor += 1
+            if theme.group == "concept":
+                result[theme.id][piece] = concept_cursor
+                concept_cursor += 1
+            else:
+                result[theme.id][piece] = legacy_cursor
+                legacy_cursor += 1
     return result
 
 
@@ -768,21 +983,21 @@ def make_font_jsons(
             })
 
     model_providers = []
-    for index, name in enumerate(PREFIX_NAMES):
+    for name in PREFIX_NAMES:
         model_providers.append({
             "type": "bitmap",
             "file": f"qchat:font/prefixes/{name}.png",
             "ascent": FONT_ASCENT,
             "height": FONT_HEIGHT,
-            "chars": [chr(PREFIX_BASE + index)],
+            "chars": [chr(PREFIX_GLYPHS[name])],
         })
-    for index, name in enumerate(SUFFIX_NAMES):
+    for name in SUFFIX_NAMES:
         model_providers.append({
             "type": "bitmap",
             "file": f"qchat:font/suffixes/{name}.png",
             "ascent": FONT_ASCENT,
             "height": FONT_HEIGHT,
-            "chars": [chr(SUFFIX_BASE + index)],
+            "chars": [chr(SUFFIX_GLYPHS[name])],
         })
 
     animated_prefix_codes, animated_suffix_codes, animated_background_codes = animated_codepoints()
@@ -815,7 +1030,6 @@ def make_font_jsons(
                     "height": FONT_HEIGHT,
                     "chars": [chr(animated_background_codes[(name, state, piece)])],
                 })
-
     positive = {chr(POSITIVE_SPACE_BASE + index): width for index, width in enumerate((*SEGMENT_WIDTHS, 128))}
     negative = {chr(NEGATIVE_SPACE_BASE + index): -width for index, width in enumerate((*SEGMENT_WIDTHS, 128))}
 
@@ -880,7 +1094,6 @@ PIXEL_FONT = {
     "r": ("0000", "0000", "1011", "1100", "1000", "1000", "1000"),
     "u": ("0000", "0000", "1001", "1001", "1001", "1011", "0111"),
 }
-
 
 def pixel_text_width(text: str) -> int:
     if not text:
@@ -958,7 +1171,7 @@ def make_preview(
     animated_suffixes: dict[tuple[str, str], Image.Image],
     animated_backgrounds: dict[tuple[str, str, str], Image.Image],
 ) -> None:
-    logical_width = 560
+    logical_width = 840
     prefix_rows = (len(PREFIX_NAMES) + 3) // 4
     suffix_rows = (len(SUFFIX_NAMES) + 4) // 5
     prefix_top = 30
@@ -966,7 +1179,10 @@ def make_preview(
     suffix_top = suffix_title + 12
     animation_title = suffix_top + suffix_rows * 18 + 6
     animation_top = animation_title + 18
-    animation_rows = len(GLITCH_PREFIX_NAMES) + len(GLITCH_SUFFIX_NAMES) + len(GLITCH_BACKGROUND_NAMES)
+    animation_rows = (
+        len(GLITCH_PREFIX_NAMES) + len(GLITCH_SUFFIX_NAMES)
+        + len(GLITCH_BACKGROUND_NAMES) + 1 + len(CONCEPT_BACKGROUND_NAMES)
+    )
     background_title = animation_top + animation_rows * 15 + 6
     backgrounds_top = background_title + 14
     logical_height = backgrounds_top + len(THEMES) * 13 + 20
@@ -1001,7 +1217,7 @@ def make_preview(
         img.alpha_composite(sprite, (x + 3, y + 2))
         draw_pixel_text(img, (x + 23, y + 4), name.upper(), color("#e8eef7"), suffix_card_w - 28)
 
-    draw_pixel_text(img, (6, animation_title), "GLITCH SERVER FRAMES / STABLE GEOMETRY", color("#a969ff"))
+    draw_pixel_text(img, (6, animation_title), "LEGACY FRAMES / STABLE GEOMETRY", color("#a969ff"))
     frame_x = (118, 203, 288, 373, 458)
     for x, state in zip(frame_x, FRAME_STATES):
         draw_pixel_text(img, (x, animation_title + 9), state.upper(), color("#8fa6c2"), 78)
@@ -1035,10 +1251,28 @@ def make_preview(
             badge = compose_badge(theme, "GLITCH", frame_pieces)
             img.alpha_composite(badge, (x + 8, y + 1))
         animation_row += 1
+    y = animation_top + animation_row * 15
+    draw_panel(img, (4, y, logical_width - 5, y + 12))
+    draw_pixel_text(img, (8, y + 3), "CONTINUOUS SHADER SAMPLES: 0 / 2 / 3 / 6 / 7", color("#58ddff"), 400)
+    animation_row += 1
+    loop_preview_states = ("loop_0", "loop_2", "loop_3", "loop_6", "loop_7")
+    for name in CONCEPT_BACKGROUND_NAMES:
+        y = animation_top + animation_row * 15
+        theme = themes_by_id[name]
+        draw_panel(img, (4, y, logical_width - 5, y + 12))
+        draw_pixel_text(img, (8, y + 3), f"GPU {name}".upper(), color(theme.accent), 102)
+        for x, state in zip(frame_x, loop_preview_states):
+            frame_pieces = {
+                (name, piece): animated_backgrounds[(name, state, piece)]
+                for piece in PIECE_NAMES
+            }
+            badge = compose_badge(theme, "FLOW", frame_pieces)
+            img.alpha_composite(badge, (x + 8, y + 1))
+        animation_row += 1
 
     draw_pixel_text(img, (6, background_title), "DYNAMIC BACKGROUNDS / FOUR WIDTH CASES", color("#ffd45a"))
-    names = ("Kaufmoo", "The_Trap", "WWWWWW", "iiiiiiii")
-    columns = (122, 232, 350, 458)
+    names = ("Kaufmoo", "The_Trap", "Tovarish_Teto", "iiiiiiii", "WWWWWWWW", "Player_123")
+    columns = (122, 230, 342, 472, 578, 700)
     for x, name in zip(columns, names):
         draw_pixel_text(img, (x, background_title + 7), name, color("#96a7bb"))
 
@@ -1063,12 +1297,16 @@ def write_glyph_map(
     suffixes: dict[str, Image.Image],
 ) -> None:
     animated_prefix_codes, animated_suffix_codes, animated_background_codes = animated_codepoints()
+    glitch_background_codes = {
+        key: value for key, value in animated_background_codes.items()
+        if key[0] in GLITCH_BACKGROUND_NAMES
+    }
     lines = [
         "# QChat glyph map",
         "",
         "> Generated by `tools/generate_assets.py`. Do not allocate glyphs ad hoc; update the generator and regenerate this file.",
         "",
-        "All allocations are in Unicode's BMP Private Use Area and are collision-free across the four `qchat` fonts.",
+        "All PUA allocations are collision-free. Continuous backgrounds use their static glyphs and a client shader, so they need no frame codepoints.",
         "",
         "## Rendering contract",
         "",
@@ -1083,14 +1321,14 @@ def write_glyph_map(
         "",
         "| Range | Purpose | Font |",
         "|---|---|---|",
-        f"| `U+{BACKGROUND_BASE:04X}`–`U+{BACKGROUND_BASE + len(THEMES) * len(PIECE_NAMES) - 1:04X}` | 22 background families × 9 pieces | `qchat:backgrounds` |",
+        f"| `U+{BACKGROUND_BASE:04X}`–`U+{BACKGROUND_BASE + (len(THEMES) - len(CONCEPT_BACKGROUND_NAMES)) * len(PIECE_NAMES) - 1:04X}` | Legacy-compatible static background families | `qchat:backgrounds` |",
+        f"| `U+{CONCEPT_STATIC_BACKGROUND_BASE:04X}`–`U+{CONCEPT_STATIC_BACKGROUND_BASE + len(CONCEPT_BACKGROUND_NAMES) * len(PIECE_NAMES) - 1:04X}` | Static fallbacks for concept backgrounds | `qchat:backgrounds` |",
         "| `U+E200`–`U+E207` | Positive spaces (+1 through +128) | `qchat:spaces` |",
         "| `U+E210`–`U+E217` | Negative spaces (-1 through -128) | `qchat:spaces` |",
-        f"| `U+{PREFIX_BASE:04X}`–`U+{PREFIX_BASE + len(PREFIX_NAMES) - 1:04X}` | Prefix models | `qchat:models` |",
-        f"| `U+{SUFFIX_BASE:04X}`–`U+{SUFFIX_BASE + len(SUFFIX_NAMES) - 1:04X}` | Suffix models | `qchat:models` |",
-        f"| `U+{ANIMATED_PREFIX_BASE:04X}`–`U+{max(animated_prefix_codes.values()):04X}` | Animated glitch prefix frames | `qchat:animations` |",
+        f"| `U+{min(PREFIX_GLYPHS.values()):04X}`–`U+{max(PREFIX_GLYPHS.values()):04X}` | Prefix models | `qchat:models` |",
+        f"| `U+{min(SUFFIX_GLYPHS.values()):04X}`–`U+{max(SUFFIX_GLYPHS.values()):04X}` | Suffix model allocations (with reserved gaps) | `qchat:models` |",
         f"| `U+{ANIMATED_SUFFIX_BASE:04X}`–`U+{max(animated_suffix_codes.values()):04X}` | Animated glitch suffix frames | `qchat:animations` |",
-        f"| `U+{ANIMATED_BACKGROUND_BASE:04X}`–`U+{max(animated_background_codes.values()):04X}` | Animated glitch background frames | `qchat:animations` |",
+        f"| `U+{ANIMATED_BACKGROUND_BASE:04X}`–`U+{max(glitch_background_codes.values()):04X}` | Animated glitch background frames | `qchat:animations` |",
         "",
         "## Backgrounds",
         "",
@@ -1111,9 +1349,9 @@ def write_glyph_map(
         "| ID | Glyph | PNG size | Raw/configured advance | Texture |",
         "|---|---:|---:|---:|---|",
     ))
-    for index, name in enumerate(PREFIX_NAMES):
+    for name in PREFIX_NAMES:
         image = prefixes[name]
-        lines.append(f"| `{name}` | `{codepoint(PREFIX_BASE + index)}` | {image.width}×{image.height} | {image.width + 1} | `font/prefixes/{name}.png` |")
+        lines.append(f"| `{name}` | `{codepoint(PREFIX_GLYPHS[name])}` | {image.width}×{image.height} | {image.width + 1} | `font/prefixes/{name}.png` |")
 
     lines.extend((
         "",
@@ -1122,15 +1360,15 @@ def write_glyph_map(
         "| ID | Glyph | PNG size | Raw/configured advance | Texture |",
         "|---|---:|---:|---:|---|",
     ))
-    for index, name in enumerate(SUFFIX_NAMES):
+    for name in SUFFIX_NAMES:
         image = suffixes[name]
-        lines.append(f"| `{name}` | `{codepoint(SUFFIX_BASE + index)}` | {image.width}×{image.height} | {image.width + 1} | `font/suffixes/{name}.png` |")
+        lines.append(f"| `{name}` | `{codepoint(SUFFIX_GLYPHS[name])}` | {image.width}×{image.height} | {image.width + 1} | `font/suffixes/{name}.png` |")
 
     lines.extend((
         "",
-        "## Server-side glitch animation frames",
+        "## Legacy-compatible glitch frame assets (runtime scheduler disabled)",
         "",
-        "The server switches these static glyphs in the `qchat:animations` font. No `.png.mcmeta` animation or obfuscated text is used. State order is `idle`, `tear`, `echo`, `fragment`, `recovery`; the static model/background glyph remains the safe fallback.",
+        "These static glyphs in the `qchat:animations` font are retained only for compatibility with older QChat builds. QChat 2.2 never switches them at runtime: current glitch bursts are evaluated by the client text shader. State order is `idle`, `tear`, `echo`, `fragment`, `recovery`; the static model/background glyph remains the safe fallback.",
         "",
         "| Category | ID | State | Glyph(s) | Raw advance | Texture |",
         "|---|---|---|---:|---:|---|",
@@ -1160,6 +1398,44 @@ def write_glyph_map(
 
     lines.extend((
         "",
+        "## Continuous client-side backgrounds",
+        "",
+        "The eight concept backgrounds use their normal `qchat:backgrounds` glyphs. A reserved, almost opaque pixel marker selects one of eight time-based shader effects. The shader reads `GameTime`, so TAB and every already-sent chat line animate continuously at the client's render FPS without server frame packets.",
+        "",
+        "| ID | Type | Shader ID | Class | Marker alpha | Period | Texture |",
+        "|---|---|---:|---|---:|---:|---|",
+    ))
+    for name in CONCEPT_BACKGROUND_NAMES:
+        effect = BACKGROUND_SHADER_EFFECTS[name]
+        lines.append(
+            f"| `{name}` | `{effect.animation_type}` | `{effect.shader_id}` | `{effect.animation_class}` "
+            f"| `{effect.marker_alpha}` | `{effect.period_ticks}` ticks "
+            f"| `font/backgrounds/{name}/<piece>.png` |"
+        )
+
+    lines.extend((
+        "",
+        "## Client-side glitch bursts",
+        "",
+        "Glitch cosmetics remain visually stable for more than 90% of the time. The text shader derives short deterministic idle/tear/echo/fragment/recovery bursts from `GameTime`; no server frame resend is required, including for old chat history.",
+        "",
+        "| Target | ID | Type | Shader ID | Marker alpha |",
+        "|---|---|---|---:|---:|",
+    ))
+    for name in GLITCH_BACKGROUND_NAMES:
+        effect = BACKGROUND_SHADER_EFFECTS[name]
+        lines.append(f"| Background | `{name}` | `{effect.animation_type}` | `{effect.shader_id}` | `{effect.marker_alpha}` |")
+    for name in GLITCH_SUFFIX_NAMES:
+        effect = SUFFIX_SHADER_EFFECTS[name]
+        lines.append(f"| Suffix | `{name}` | `{effect.animation_type}` | `{effect.shader_id}` | `{effect.marker_alpha}` |")
+
+    lines.extend((
+        "",
+        "The shader overrides `rendertype_text` and `rendertype_text_intensity` for Minecraft 1.21.11. Aqua Float keeps the vanilla `minecraft:default` nickname font and applies only a small vertex displacement to explicitly marked nickname characters.",
+    ))
+
+    lines.extend((
+        "",
         "## Spaces",
         "",
         "| Magnitude | Positive glyph | Advance | Negative glyph | Advance |",
@@ -1172,7 +1448,7 @@ def write_glyph_map(
         "",
         "## Adding an allocation",
         "",
-        "Keep static background glyphs below `U+E200`, spaces in the reserved `U+E2xx` blocks, prefixes in `U+E3xx`, suffixes in `U+E4xx`, and animation frames in the documented `U+E5xx`/`U+E6xx` blocks. The generator fails on duplicate codepoints, missing files, wrong heights, soft alpha, unstable frame geometry/advance, identical frame art, or an un-inked final texture column.",
+        "Keep legacy static backgrounds below `U+E200`, spaces in `U+E2xx`, models in `U+E3xx`/`U+E4xx`, burst frames in `U+E5xx`/`U+E6xx`, and continuous concept glyphs from `U+E940`. `U+E700`–`U+E93F` is now free. The generator fails on collisions, missing files, wrong heights, unsupported alpha markers, unstable frame geometry/advance, identical preview phases, or an un-inked final texture column.",
         "",
     ))
     DOCS.mkdir(parents=True, exist_ok=True)
@@ -1188,7 +1464,7 @@ def validate(
     animated_suffixes: dict[tuple[str, str], Image.Image],
     animated_backgrounds: dict[tuple[str, str, str], Image.Image],
 ) -> None:
-    if len(THEMES) < 20 or len(PREFIX_NAMES) < 12 or len(SUFFIX_NAMES) < 15:
+    if len(THEMES) != 30 or PREFIX_NAMES != ("admin",) or len(SUFFIX_NAMES) != 19:
         raise AssertionError("Minimum cosmetic counts were not met")
 
     allocations: list[int] = []
@@ -1196,8 +1472,8 @@ def validate(
         allocations.extend(codes.values())
     allocations.extend(POSITIVE_SPACE_BASE + i for i in range(8))
     allocations.extend(NEGATIVE_SPACE_BASE + i for i in range(8))
-    allocations.extend(PREFIX_BASE + i for i in range(len(PREFIX_NAMES)))
-    allocations.extend(SUFFIX_BASE + i for i in range(len(SUFFIX_NAMES)))
+    allocations.extend(PREFIX_GLYPHS.values())
+    allocations.extend(SUFFIX_GLYPHS.values())
     animated_prefix_codes, animated_suffix_codes, animated_background_codes = animated_codepoints()
     allocations.extend(animated_prefix_codes.values())
     allocations.extend(animated_suffix_codes.values())
@@ -1217,19 +1493,47 @@ def validate(
         if image.mode != "RGBA" or image.height != TEXTURE_HEIGHT:
             raise AssertionError(f"{label}: expected RGBA and height {TEXTURE_HEIGHT}, got {image.mode} {image.size}")
         alpha_values = set(image.getchannel("A").tobytes())
-        if not alpha_values <= {0, 255}:
-            raise AssertionError(f"{label}: contains soft alpha")
+        opaque_values = alpha_values - {0}
+        marker_values = {
+            *(effect.marker_alpha for effect in BACKGROUND_SHADER_EFFECTS.values()),
+            *(effect.marker_alpha for effect in SUFFIX_SHADER_EFFECTS.values()),
+        }
+        if len(opaque_values) != 1 or not opaque_values <= ({255} | marker_values):
+            raise AssertionError(f"{label}: contains unsupported alpha values {sorted(alpha_values)}")
         bbox = image.getchannel("A").getbbox()
         if bbox is None or bbox[0] != 0 or bbox[2] != image.width:
             raise AssertionError(f"{label}: texture width does not equal ink width")
+
+    def validate_shader_marker(label: str, image: Image.Image, marker_alpha: int) -> None:
+        pixels = image.load()
+        for y in range(image.height):
+            for x in range(image.width):
+                red, green, blue, alpha = pixels[x, y]
+                if alpha == 0:
+                    continue
+                if alpha != marker_alpha or (
+                        red & 0x0F, green & 0x0F, blue & 0x0F
+                ) != CLIENT_MARKER_RGB_NIBBLES:
+                    raise AssertionError(f"{label}: invalid client shader marker")
 
     for theme in THEMES:
         for width in SEGMENT_WIDTHS:
             image = backgrounds[(theme.id, str(width))]
             if image.width != width or 0 in image.getchannel("A").tobytes():
                 raise AssertionError(f"{theme.id}/{width}: body segment must be fully opaque and exact-width")
+        if theme.group in {"concept", "glitch"}:
+            marker_alpha = concept_marker_alpha(theme.id) if theme.group == "concept" \
+                else glitch_background_marker_alpha(theme.id)
+            for piece in PIECE_NAMES:
+                validate_shader_marker(
+                    f"{theme.id}/{piece}", backgrounds[(theme.id, piece)], marker_alpha
+                )
+    for name in GLITCH_SUFFIX_NAMES:
+        validate_shader_marker(name, suffixes[name], glitch_suffix_marker_alpha(name))
 
-    def validate_frame_family(label: str, idle: Image.Image, frames: list[Image.Image]) -> None:
+    def validate_frame_family(
+        label: str, idle: Image.Image, frames: list[Image.Image], expected_count: int
+    ) -> None:
         sizes = {frame.size for frame in frames}
         advances = {frame.width + 1 for frame in frames}
         alpha_masks = {frame.getchannel("A").tobytes() for frame in frames}
@@ -1240,24 +1544,30 @@ def validate(
             raise AssertionError(f"{label}: frame alpha geometry differs")
         if frames[0].tobytes() != idle.tobytes():
             raise AssertionError(f"{label}: animated idle must equal the static fallback")
-        if len(pixel_frames) != len(FRAME_STATES):
+        if len(pixel_frames) != expected_count:
             raise AssertionError(f"{label}: animation states are not visually distinct")
 
     for name in GLITCH_PREFIX_NAMES:
         validate_frame_family(
             f"prefix:{name}", prefixes[name],
-            [animated_prefixes[(name, state)] for state in FRAME_STATES],
+            [animated_prefixes[(name, state)] for state in FRAME_STATES], len(FRAME_STATES),
         )
     for name in GLITCH_SUFFIX_NAMES:
         validate_frame_family(
             f"suffix:{name}", suffixes[name],
-            [animated_suffixes[(name, state)] for state in FRAME_STATES],
+            [animated_suffixes[(name, state)] for state in FRAME_STATES], len(FRAME_STATES),
         )
     for name in GLITCH_BACKGROUND_NAMES:
         for piece in PIECE_NAMES:
             validate_frame_family(
                 f"background:{name}/{piece}", backgrounds[(name, piece)],
-                [animated_backgrounds[(name, state, piece)] for state in FRAME_STATES],
+                [animated_backgrounds[(name, state, piece)] for state in FRAME_STATES], len(FRAME_STATES),
+            )
+    for name in CONCEPT_BACKGROUND_NAMES:
+        for piece in PIECE_NAMES:
+            validate_frame_family(
+                f"concept-background:{name}/{piece}", backgrounds[(name, piece)],
+                [animated_backgrounds[(name, state, piece)] for state in LOOP_STATES], len(LOOP_STATES),
             )
 
     expected_paths = [
@@ -1265,9 +1575,20 @@ def validate(
         FONT_DIR / "models.json",
         FONT_DIR / "animations.json",
         FONT_DIR / "spaces.json",
+        QCHAT.parent / "minecraft" / "shaders" / "include" / "qchat_animation.glsl",
+        QCHAT.parent / "minecraft" / "shaders" / "include" / "qchat_aqua_vertex.glsl",
+        QCHAT.parent / "minecraft" / "shaders" / "core" / "rendertype_text.fsh",
+        QCHAT.parent / "minecraft" / "shaders" / "core" / "rendertype_text_see_through.fsh",
+        QCHAT.parent / "minecraft" / "shaders" / "core" / "rendertype_text_intensity.fsh",
+        QCHAT.parent / "minecraft" / "shaders" / "core" / "rendertype_text_intensity_see_through.fsh",
+        QCHAT.parent / "minecraft" / "shaders" / "core" / "rendertype_text.vsh",
+        QCHAT.parent / "minecraft" / "shaders" / "core" / "rendertype_text_see_through.vsh",
+        QCHAT.parent / "minecraft" / "shaders" / "core" / "rendertype_text_intensity.vsh",
+        QCHAT.parent / "minecraft" / "shaders" / "core" / "rendertype_text_intensity_see_through.vsh",
         PACK / "pack.mcmeta",
         DOCS / "glyph-map.md",
         DOCS / "cosmetics-preview.png",
+        DOCS / "animation-preview.html",
     ]
     expected_paths.extend(
         FRAME_DIR / "prefixes" / name / f"{state}.png"
@@ -1290,16 +1611,48 @@ def validate(
         raise AssertionError(f"Missing generated outputs: {missing}")
 
 
+def clean_obsolete_generated_assets() -> None:
+    """Remove generated frame/font assets replaced by the continuous client shader."""
+    for name in CONCEPT_BACKGROUND_NAMES:
+        path = FRAME_DIR / "backgrounds" / name
+        if path.is_dir():
+            shutil.rmtree(path)
+    nickname_dir = TEXTURE_DIR / "nickname"
+    if nickname_dir.is_dir():
+        shutil.rmtree(nickname_dir)
+    for name in ("nickname_normal.json", "nickname_up.json", "nickname_down.json"):
+        path = FONT_DIR / name
+        if path.is_file():
+            path.unlink()
+
+
 def main() -> None:
+    clean_obsolete_generated_assets()
     background_images: dict[tuple[str, str], Image.Image] = {}
+    background_bases: dict[tuple[str, str], Image.Image] = {}
     for theme in THEMES:
         for piece in PIECE_NAMES:
-            image = make_background_piece(theme, piece)
+            base = make_background_piece(theme, piece)
+            background_bases[(theme.id, piece)] = base
+            if theme.group == "concept":
+                image = mark_shader_animation(
+                    make_concept_loop_frame(base, theme, LOOP_STATES[0], piece),
+                    concept_marker_alpha(theme.id),
+                )
+            elif theme.group == "glitch":
+                image = mark_shader_animation(base, glitch_background_marker_alpha(theme.id))
+            else:
+                image = base
             background_images[(theme.id, piece)] = image
             save_png(image, BACKGROUND_DIR / theme.id / f"{piece}.png")
 
     prefixes = {name: make_prefix(name) for name in PREFIX_NAMES}
-    suffixes = {name: make_suffix(name) for name in SUFFIX_NAMES}
+    suffix_bases = {name: make_suffix(name) for name in SUFFIX_NAMES}
+    suffixes = {
+        name: mark_shader_animation(image, glitch_suffix_marker_alpha(name))
+        if name in GLITCH_SUFFIX_NAMES else image
+        for name, image in suffix_bases.items()
+    }
     for name, image in prefixes.items():
         save_png(image, PREFIX_DIR / f"{name}.png")
     for name, image in suffixes.items():
@@ -1311,24 +1664,45 @@ def main() -> None:
         for state in FRAME_STATES
     }
     animated_suffixes = {
-        (name, state): make_glitch_frame(suffixes[name], name, state, "suffix")
+        (name, state): mark_shader_animation(
+            make_glitch_frame(suffix_bases[name], name, state, "suffix"),
+            glitch_suffix_marker_alpha(name),
+        )
         for name in GLITCH_SUFFIX_NAMES
         for state in FRAME_STATES
     }
     animated_backgrounds = {
-        (name, state, piece): make_glitch_frame(
-            background_images[(name, piece)], name, state, f"background:{piece}",
+        (name, state, piece): mark_shader_animation(
+            make_glitch_frame(
+                background_bases[(name, piece)], name, state, f"background:{piece}",
+            ),
+            glitch_background_marker_alpha(name),
         )
         for name in GLITCH_BACKGROUND_NAMES
         for state in FRAME_STATES
         for piece in PIECE_NAMES
     }
+    animated_backgrounds.update({
+        (name, state, piece): mark_shader_animation(
+            make_concept_loop_frame(
+                background_bases[(name, piece)],
+                next(theme for theme in THEMES if theme.id == name),
+                state,
+                piece,
+            ),
+            concept_marker_alpha(name),
+        )
+        for name in CONCEPT_BACKGROUND_NAMES
+        for state in LOOP_STATES
+        for piece in PIECE_NAMES
+    })
     for (name, state), image in animated_prefixes.items():
         save_png(image, FRAME_DIR / "prefixes" / name / f"{state}.png")
     for (name, state), image in animated_suffixes.items():
         save_png(image, FRAME_DIR / "suffixes" / name / f"{state}.png")
     for (name, state, piece), image in animated_backgrounds.items():
-        save_png(image, FRAME_DIR / "backgrounds" / name / state / f"{piece}.png")
+        if name in GLITCH_BACKGROUND_NAMES:
+            save_png(image, FRAME_DIR / "backgrounds" / name / state / f"{piece}.png")
 
     bg_codes = background_codepoints()
     make_font_jsons(bg_codes)
@@ -1352,8 +1726,8 @@ def main() -> None:
     print(
         f"Generated {len(THEMES)} backgrounds ({len(THEMES) * len(PIECE_NAMES)} PNGs), "
         f"{len(prefixes)} prefixes, {len(suffixes)} suffixes, "
-        f"{len(animated_prefixes) + len(animated_suffixes) + len(animated_backgrounds)} glitch frames, "
-        "four fonts, and an 8x preview."
+        f"{len(animated_prefixes) + len(animated_suffixes) + len(GLITCH_BACKGROUND_NAMES) * len(FRAME_STATES) * len(PIECE_NAMES)} legacy frame assets, "
+        f"{len(CONCEPT_BACKGROUND_NAMES)} continuous shader backgrounds, four fonts, and an 8x preview."
     )
 
 

@@ -34,15 +34,14 @@ class GlitchRendererGeometryTest {
                 metrics, new BackgroundBuilder(spaces), spaces, registry
         );
         BackgroundCosmetic background = background("glitch_blue");
-        ModelGlyph prefix = model("glitch", CosmeticType.PREFIX);
+        ModelGlyph prefix = ModelGlyph.none(CosmeticType.PREFIX);
         ModelGlyph suffix = model("glitch_red", CosmeticType.SUFFIX);
         ResolvedTabStyle style = new ResolvedTabStyle(background, prefix, suffix);
         registerAnimationAdvances();
         RenderLayout layout = renderer.layout("Kaufmoo", style);
 
-        for (GlitchFrame frame : GlitchFrame.values()) {
+        for (GlitchFrame frame : GlitchFrame.burstFrames()) {
             EnumMap<GlitchElement, GlitchFrame> current = new EnumMap<>(GlitchElement.class);
-            current.put(GlitchElement.PREFIX, frame);
             current.put(GlitchElement.SUFFIX, frame);
             current.put(GlitchElement.BACKGROUND, frame);
             Component rendered = renderer.render("Kaufmoo", style, new GlitchAnimationFrames(current));
@@ -51,12 +50,29 @@ class GlitchRendererGeometryTest {
         }
     }
 
+    @Test
+    void everyClientAnimatedConceptUsesItsStaticWidthStableGlyphs() {
+        SpaceGlyphs spaces = spaces();
+        GlitchFrameRegistry registry = GlitchFrameRegistry.silent();
+        TabRenderer renderer = new TabRenderer(metrics, new BackgroundBuilder(spaces), spaces, registry);
+        registerAnimationAdvances();
+        for (String id : CosmeticAnimationCatalog.CONTINUOUS_BACKGROUNDS.keySet()) {
+            ResolvedTabStyle style = new ResolvedTabStyle(
+                    background(id), ModelGlyph.none(CosmeticType.PREFIX), ModelGlyph.none(CosmeticType.SUFFIX)
+            );
+            RenderLayout layout = renderer.layout("Player_123", style);
+            Component rendered = renderer.render("Player_123", style, GlitchAnimationFrames.staticFrames());
+            registerStaticBackgroundAdvances(style.background());
+            assertEquals(layout.totalAdvance(), componentAdvance(rendered, null), id);
+        }
+    }
+
     private SpaceGlyphs spaces() {
         LinkedHashMap<Integer, String> positive = new LinkedHashMap<>();
         LinkedHashMap<Integer, String> negative = new LinkedHashMap<>();
         for (int bit = 1, index = 0; bit <= 128; bit <<= 1, index++) {
-            int positiveCodePoint = 0xE700 + index;
-            int negativeCodePoint = 0xE710 + index;
+            int positiveCodePoint = 0xE200 + index;
+            int negativeCodePoint = 0xE210 + index;
             positive.put(bit, glyph(positiveCodePoint));
             negative.put(bit, glyph(negativeCodePoint));
             advances.put(positiveCodePoint, bit);
@@ -66,21 +82,29 @@ class GlitchRendererGeometryTest {
     }
 
     private void registerAnimationAdvances() {
-        for (int codePoint = 0xE500; codePoint <= 0xE504; codePoint++) advances.put(codePoint, 16);
         for (int codePoint = 0xE525; codePoint <= 0xE529; codePoint++) advances.put(codePoint, 16);
         int[] pieceAdvances = {4, 2, 3, 5, 9, 17, 33, 65, 4};
         int blueBase = 0xE62D;
-        for (int state = 0; state < GlitchFrame.values().length; state++) {
+        for (int state = 0; state < GlitchFrame.burstFrames().size(); state++) {
             for (int piece = 0; piece < pieceAdvances.length; piece++) {
                 advances.put(blueBase + state * pieceAdvances.length + piece, pieceAdvances[piece]);
             }
         }
     }
 
+    private void registerStaticBackgroundAdvances(BackgroundCosmetic background) {
+        advances.put(background.leftCap().codePoint(), background.leftCap().advanceWidth());
+        background.bodySegments().values().forEach(asset ->
+                advances.put(asset.codePoint(), asset.advanceWidth()));
+        advances.put(background.rightCap().codePoint(), background.rightCap().advanceWidth());
+    }
+
     private static ModelGlyph model(String id, CosmeticType type) {
         return new ModelGlyph(
                 id, type, id, "qchat." + type.name().toLowerCase() + '.' + id,
-                new GlyphAsset("qchat:models", "\uE300", "qchat:font/test.png", 15, 16, 8, 10),
+                new GlyphAsset("qchat:models", "\uE300", "qchat:font/"
+                        + (type == CosmeticType.SUFFIX ? "suffixes/" : "prefixes/")
+                        + id + ".png", 15, 16, 8, 10),
                 type == CosmeticType.SUFFIX ? 2 : 0,
                 type == CosmeticType.PREFIX ? 2 : 0,
                 "PAPER", "~"
@@ -90,18 +114,31 @@ class GlitchRendererGeometryTest {
     private static BackgroundCosmetic background(String id) {
         LinkedHashMap<Integer, GlyphAsset> segments = new LinkedHashMap<>();
         for (int width : new int[]{1, 2, 4, 8, 16, 32, 64}) {
-            segments.put(width, backgroundAsset(width));
+            segments.put(width, backgroundAsset(id, Integer.toString(width), width));
         }
         return new BackgroundCosmetic(
                 id, id, "qchat.background." + id,
-                backgroundAsset(3), 3, segments, backgroundAsset(3), 3,
+                backgroundAsset(id, "left", 3), 3, segments,
+                backgroundAsset(id, "right", 3), 3,
                 5, 5, "#FFFFFF", 0, 0, "PAPER"
         );
     }
 
-    private static GlyphAsset backgroundAsset(int width) {
+    private static GlyphAsset backgroundAsset(String id, String piece, int width) {
+        int codePoint = switch (piece) {
+            case "left" -> 0xE100;
+            case "1" -> 0xE101;
+            case "2" -> 0xE102;
+            case "4" -> 0xE103;
+            case "8" -> 0xE104;
+            case "16" -> 0xE105;
+            case "32" -> 0xE106;
+            case "64" -> 0xE107;
+            case "right" -> 0xE108;
+            default -> throw new IllegalArgumentException(piece);
+        };
         return new GlyphAsset(
-                "qchat:backgrounds", "\uE100", "qchat:font/test.png",
+                "qchat:backgrounds", glyph(codePoint), "qchat:font/backgrounds/" + id + '/' + piece + ".png",
                 width, width + 1, 8, 10
         );
     }

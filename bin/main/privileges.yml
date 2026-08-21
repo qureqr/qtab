@@ -13,21 +13,21 @@ privileges:
     display-name: "VIP"
     priority: 10
     luckperms-groups: ["vip"]
-    defaults: { background: "green", prefix: "star", suffix: "heart" }
+    defaults: { background: "green", prefix: "none", suffix: "heart" }
     unlocks:
       backgrounds: ["green", "lime", "cyan", "blue", "orange", "gray"]
-      prefixes: ["star", "diamond"]
+      prefixes: []
       suffixes: ["heart", "spark", "star", "diamond"]
 
   premium:
     display-name: "Премиум"
     priority: 50
     luckperms-groups: ["premium"]
-    defaults: { background: "white", prefix: "pentagram", suffix: "glitch_purple" }
+    defaults: { background: "white", prefix: "none", suffix: "glitch_purple" }
     unlocks:
-      backgrounds: ["white", "black", "purple", "pink", "silver", "gold", "ice", "void", "glitch_blue", "glitch_purple"]
-      prefixes: ["pentagram", "crown", "wing", "eye", "glitch", "void"]
-      suffixes: ["heart", "flame", "star", "glitch", "glitch_blue", "glitch_purple", "eye", "moon", "void", "pixel_wing"]
+      backgrounds: ["white", "black", "purple", "pink", "silver", "gold", "ice", "void", "glitch_blue", "glitch_purple", "aqua_float", "rainbow_flow", "slime_flow", "lava_flow", "void_drift", "ice_shimmer", "toxic_bubbles", "neon_scan"]
+      prefixes: []
+      suffixes: ["heart", "flame", "star", "glitch", "glitch_blue", "glitch_purple", "eye", "moon", "void", "pixel_wing", "pentagram", "crown", "wing"]
 
   admin:
     display-name: "Администратор"
@@ -35,6 +35,6 @@ privileges:
     luckperms-groups: ["admin"]
     defaults: { background: "admin_red", prefix: "admin", suffix: "none" }
     unlocks:
-      backgrounds: ["admin_red", "white", "black", "gray", "orange", "yellow", "green", "lime", "cyan", "blue", "dark_blue", "purple", "pink", "crimson", "void", "glitch_red", "glitch_blue", "glitch_purple", "silver", "gold", "ice", "toxic"]
-      prefixes: ["admin", "crown", "pentagram", "star", "diamond", "wing", "skull", "eye", "lightning", "flame", "glitch", "void"]
-      suffixes: ["heart", "flame", "spark", "star", "diamond", "cross", "glitch", "glitch_red", "glitch_blue", "glitch_purple", "eye", "moon", "void", "lightning", "pixel_wing"]
+      backgrounds: ["admin_red", "white", "black", "gray", "orange", "yellow", "green", "lime", "cyan", "blue", "dark_blue", "purple", "pink", "crimson", "void", "glitch_red", "glitch_blue", "glitch_purple", "silver", "gold", "ice", "toxic", "aqua_float", "rainbow_flow", "slime_flow", "lava_flow", "void_drift", "ice_shimmer", "toxic_bubbles", "neon_scan"]
+      prefixes: ["admin"]
+      suffixes: ["heart", "flame", "spark", "star", "diamond", "cross", "glitch", "glitch_red", "glitch_blue", "glitch_purple", "eye", "moon", "void", "lightning", "pixel_wing", "crown", "pentagram", "wing", "skull"]

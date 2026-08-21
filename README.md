@@ -4,10 +4,10 @@ QChat — Paper-плагин для графического оформлени�
 
 Плагин предоставляет:
 
-- 22 динамических фона ника;
-- 12 графических префиксов;
-- 15 графических суффиксов;
-- редкие серверные glitch-анимации с независимым ритмом для каждого игрока;
+- 30 динамических фонов ника, включая 8 концептуальных тем;
+- единственный обычный префикс `admin` и 19 графических суффиксов;
+- постоянные плавные клиентские анимации и редкие GPU glitch-всплески без рассылки кадров сервером;
+- собственный локальный/глобальный Paper-чат: обычное сообщение локальное, `!сообщение` глобальное;
 - выбор оформления через меню `/qchat`;
 - доступ по группам и эффективным правам LuckPerms;
 - сохранение выбора по UUID в `players.yml`;
@@ -21,19 +21,35 @@ QChat — Paper-плагин для графического оформлени�
 
 ## Готовая библиотека
 
-Фоны: `admin_red`, `white`, `black`, `gray`, `orange`, `yellow`, `green`, `lime`, `cyan`, `blue`, `dark_blue`, `purple`, `pink`, `crimson`, `void`, `glitch_red`, `glitch_blue`, `glitch_purple`, `silver`, `gold`, `ice`, `toxic`.
+Фоны: `admin_red`, `white`, `black`, `gray`, `orange`, `yellow`, `green`, `lime`, `cyan`, `blue`, `dark_blue`, `purple`, `pink`, `crimson`, `void`, `glitch_red`, `glitch_blue`, `glitch_purple`, `silver`, `gold`, `ice`, `toxic`, `aqua_float`, `rainbow_flow`, `slime_flow`, `lava_flow`, `void_drift`, `ice_shimmer`, `toxic_bubbles`, `neon_scan`.
 
-Префиксы: `admin`, `crown`, `pentagram`, `star`, `diamond`, `wing`, `skull`, `eye`, `lightning`, `flame`, `glitch`, `void`.
+Префиксы: только `admin`.
 
-Суффиксы: `heart`, `flame`, `spark`, `star`, `diamond`, `cross`, `glitch`, `glitch_red`, `glitch_blue`, `glitch_purple`, `eye`, `moon`, `void`, `lightning`, `pixel_wing`.
+Суффиксы: `heart`, `flame`, `spark`, `star`, `diamond`, `cross`, `glitch`, `glitch_red`, `glitch_blue`, `glitch_purple`, `eye`, `moon`, `void`, `lightning`, `pixel_wing`, `crown`, `pentagram`, `wing`, `skull`.
 
-Полный предпросмотр в масштабе 8×: [`docs/cosmetics-preview.png`](docs/cosmetics-preview.png). Таблица кодпоинтов и размеров: [`docs/glyph-map.md`](docs/glyph-map.md).
+Полный статический предпросмотр в масштабе 8×: [`docs/cosmetics-preview.png`](docs/cosmetics-preview.png).
+Живой developer-предпросмотр эффектов: [`docs/animation-preview.html`](docs/animation-preview.html) — файл можно открыть напрямую в браузере.
+Таблица кодпоинтов, размеров и shader ID: [`docs/glyph-map.md`](docs/glyph-map.md).
 
-Анимируются только существующие glitch-варианты: префикс `glitch`, суффиксы `glitch`,
-`glitch_red`, `glitch_blue`, `glitch_purple` и фоны `glitch_red`, `glitch_blue`,
-`glitch_purple`. Большую часть времени используется спокойный кадр `idle`, затем на
-200 мс проходит короткая последовательность `tear → echo → fragment → recovery`.
-Таймеры префикса, суффикса и фона независимы; обычная косметика в цикл не попадает.
+Glitch-анимации сохранены у суффиксов `glitch`, `glitch_red`, `glitch_blue`,
+`glitch_purple` и фонов `glitch_red`, `glitch_blue`, `glitch_purple`. Более 90% времени
+они полностью спокойны; затем сам клиент кратко вычисляет
+`tear → echo → fragment → recovery` и возвращает исходный вид. Серверные кадры для этого не рассылаются.
+
+Новые концептуальные фоны анимируются непрерывно на клиенте по времени кадра экрана:
+
+- `aqua_float` — мягкая водная рефракция; буквы ника в обычном `minecraft:default` плавно качаются по вертикали в пределах 1 px, цикл 4 секунды;
+- `rainbow_flow` — непрерывное HSV-переливание с небольшой диагональной волной, цикл 7,5 секунды;
+- `slime_flow` — вязкие сливающиеся и разделяющиеся сгустки, цикл 8 секунд;
+- `lava_flow` — деформирующиеся расплавленные прожилки, цикл 6 секунд;
+- `void_drift` — почти неподвижная основа и медленный разнонаправленный параллакс частиц, цикл 15 секунд;
+- `ice_shimmer` — стабильный лёд с редким диагональным бликом, цикл 5 секунд;
+- `toxic_bubbles` — несколько плавно всплывающих пузырей, общий бесшовный цикл 20 секунд;
+- `neon_scan` — стабильная основа и одна узкая сканирующая линия, цикл 6 секунд.
+
+Ресурспак вычисляет переходы по `GameTime` при каждой отрисовке экрана. Поэтому TAB движется плавно с FPS клиента, а уже отправленные сообщения продолжают анимироваться даже после прокрутки истории чата. Сервер не переотправляет старые сообщения и не рассылает кадры потоковых фонов.
+
+Тот же клиентский `GameTime` управляет тремя glitch-фонами и четырьмя glitch-суффиксами. Во время idle их UV, геометрия и ширина не меняются; короткий burst создаётся только GPU-шейдером. Переопределение core text shaders доступно в Minecraft 1.21.11, но Mojang считает его неподдерживаемой возможностью ресурспака; клиентские shader-моды могут отключить или заменить этот эффект.
 
 ## Сборка
 
@@ -215,31 +231,46 @@ QChat ждёт асинхронный `PlayerLoadEvent` TAB и автомати�
 
 ## Чат и EssentialsXChat
 
-QChat автоматически добавляет выбранные фон, префикс и суффикс к имени отправителя в современном Paper-чате. Без EssentialsX сохраняется стандартный формат Paper. При установленном **EssentialsXChat 2.22.0** QChat оборачивает его готовый `ChatRenderer`, поэтому продолжают работать:
-
-- обычные и групповые форматы EssentialsXChat;
-- локальный чат, shout/question и фильтрация получателей;
-- ники EssentialsX, цвета и форматирование сообщения;
-- ограничения, mute, стоимость сообщений и другие обработчики EssentialsX.
-
-QChat меняет только компонент `{DISPLAYNAME}` и не формирует всё сообщение заново. Поэтому формат Essentials должен содержать `{DISPLAYNAME}`. Например:
-
-```yaml
-chat:
-  format: '<{DISPLAYNAME}> {MESSAGE}'
-  paper-chat-events: true
-```
-
-`paper-chat-events: true` включён в EssentialsX 2.22.0 по умолчанию. После его изменения требуется полный перезапуск сервера. Legacy-режим `false` использует строковый `AsyncPlayerChatEvent`, который не сохраняет custom-font компоненты ресурспака.
-
-В конфиге QChat вывод можно отключить независимо от TAB:
+QChat сам маршрутизирует современный `AsyncChatEvent` Paper и формирует строку через Adventure Components:
 
 ```yaml
 chat:
   enabled: true
+  local:
+    enabled: true
+    radius: 100
+    show-marker: false
+    marker: "<gray>[L]</gray>"
+  global:
+    enabled: true
+    trigger: "!"
+    marker: "<gold>[G]</gold>"
+  separator: "<gray> » </gray>"
+  message-color: "#AAAAAA"
 ```
 
-Оформление выбирается для каждого получателя отдельно: игрок с успешно загруженным ресурспаком видит графику, а консоль или клиент без пака — безопасный текстовый вариант. В чате используется статический `idle`-кадр glitch-косметики, поскольку уже отправленную строку Minecraft переанимировать не может.
+Обычное сообщение получают только игроки в том же мире не дальше `radius`. Символ `!` в начале переключает сообщение в глобальный канал и удаляется из текста. Пустое `!` отклоняется. Консоль получает оба канала с отметкой `[LOCAL]` или `[GLOBAL]`.
+
+Права каналов:
+
+```text
+qchat.chat.local
+qchat.chat.global
+qchat.chat.*
+```
+
+OP и обладатель `qchat.admin` могут писать в оба канала. Расстояния, миры, права и текущая косметика заранее сохраняются в потокобезопасном runtime-снимке; внутри асинхронного события нет запросов к LuckPerms, диску или небезопасных операций с миром.
+
+EssentialsX и EssentialsXChat остаются совместимыми: QChat использует актуальный `sourceDisplayName`, поэтому `/nick` Essentials отображается внутри косметики. Для этого в `plugins/Essentials/config.yml` должен быть включён современный режим:
+
+```yaml
+chat:
+  paper-chat-events: true
+```
+
+QChat владеет финальным форматом и маршрутизацией LOCAL/GLOBAL, поэтому `format`, `group-formats`, локальный радиус и маркеры EssentialsXChat не используются для обычной строки QChat. Остальные обработчики Essentials, работающие до финального рендера Paper-события, остаются доступны. Legacy-режим `paper-chat-events: false` не поддерживает custom-font компоненты.
+
+Оформление выбирается для каждого получателя отдельно: игрок с успешно загруженным ресурспаком видит графику, а консоль или клиент без пака — безопасный текстовый вариант. Анимация выполняется внутри ресурспака, поэтому каждое старое графическое сообщение продолжает двигаться без повторной отправки с сервера.
 
 Чтобы фон не менял ширину из-за внешнего `bold` или нестандартного шрифта Essentials, текст внутри выбранного фона всегда выводится обычным шрифтом Minecraft и цветом `text-color` этого фона. Без фона и в текстовом резервном варианте компонент ника Essentials сохраняется.
 
@@ -269,9 +300,9 @@ privileges:
       prefix: "admin"
       suffix: "none"
     unlocks:
-      backgrounds: ["admin_red", "white", "gold"]
-      prefixes: ["admin", "crown", "pentagram"]
-      suffixes: ["flame", "glitch_red"]
+      backgrounds: ["admin_red", "white", "gold", "aqua_float"]
+      prefixes: ["admin"]
+      suffixes: ["flame", "glitch_red", "crown", "pentagram"]
 ```
 
 Выдать группу:
@@ -284,17 +315,20 @@ privileges:
 
 ```text
 /lp user Test permission set qchat.background.white true
-/lp user Test permission set qchat.prefix.pentagram true
+/lp user Test permission set qchat.background.rainbow_flow true
+/lp user Test permission set qchat.suffix.pentagram true
 /lp user Test permission set qchat.suffix.glitch_purple true
 ```
 
-Каждая из 49 косметик содержит отдельное уникальное право в соответствующем YAML:
+Каждая из 50 косметик содержит отдельное уникальное право в соответствующем YAML:
 
 ```text
-qchat.background.<id>  # 22 фона
-qchat.prefix.<id>      # 12 префиксов
-qchat.suffix.<id>      # 15 суффиксов
+qchat.background.<id>  # 30 фонов
+qchat.prefix.admin     # единственный обычный префикс
+qchat.suffix.<id>      # 19 суффиксов
 ```
+
+При обновлении старый выбор `prefix=crown|pentagram|...` автоматически переносится в suffix, если suffix был `none`. Уже выбранный suffix имеет приоритет и не перезаписывается; `admin` остаётся префиксом. Старые индивидуальные права `qchat.prefix.<id>` и `qchat.prefix.*` временно учитываются как совместимые grants для перенесённых элементов, а новые выдачи следует делать через `qchat.suffix.<id>`.
 
 Также зарегистрированы групповые узлы `qchat.background.*`, `qchat.prefix.*`, `qchat.suffix.*` и `qchat.cosmetics.*`. Пустое или повторно использованное право теперь считается ошибкой конфигурации.
 
@@ -318,7 +352,7 @@ qchat.suffix.<id>      # 15 суффиксов
 
 - `/qchat` открывает собственное меню «Префиксы / Фоны / Суффиксы».
 - `/qchat <игрок>` открывает администратору меню указанного онлайн-игрока; выбранное оформление сохраняется и применяется именно цели.
-- `/qchat animations [on|off]` включает или отключает анимацию для себя; выбранная glitch-косметика при этом сохраняется и остаётся на кадре `idle`.
+- `/qchat animations [on|off]` сохраняет прежнюю пользовательскую настройку для совместимости с `players.yml`. В этой версии все GPU-эффекты, включая редкие glitch-всплески, работают всегда, чтобы уже отправленные строки чата не замирали.
 - Для изменения другого игрока требуется `qchat.admin` или статус OP. Доступность каждого элемента всё равно определяется правами целевого игрока.
 - Статусы `ДОСТУПНО`, `ВЫБРАНО` и `ЗАБЛОКИРОВАНО` имеют разное оформление.
 - `gui.show-locked-cosmetics: false` полностью скрывает заблокированные элементы.
@@ -330,7 +364,7 @@ qchat.suffix.<id>      # 15 суффиксов
 ```text
 qchat.use    # собственное меню; по умолчанию: true
 qchat.admin  # управление другими игроками и административные команды; по умолчанию: op
-qchat.cosmetics.*  # все 49 элементов
+qchat.cosmetics.*  # все 50 элементов
 qchat.background.* # все фоны
 qchat.prefix.*     # все префиксы
 qchat.suffix.*     # все суффиксы
@@ -341,11 +375,11 @@ qchat.suffix.*     # все суффиксы
 Примеры визуальной проверки:
 
 ```text
-/qchat debugstyle white pentagram glitch_purple
+/qchat debugstyle white none pentagram
 /qchat debugstyle admin_red admin none
-/qchat debugstyle glitch_purple glitch glitch_red
-/qchat debugstyle gold crown star
-/qchat debugstyle void eye void
+/qchat debugstyle glitch_purple none glitch_red
+/qchat debugstyle gold none crown
+/qchat debugstyle aqua_float none star
 ```
 
 ## Хранение выбора
@@ -385,11 +419,14 @@ B = T + L + R
 
 Таким образом перед suffix курсор всегда находится точно в конце фона. `Kaufmoo`, `The_Trap`, `iiiiiiii` и `WWWWWWWW` получают разные математически корректные ширины. Темы `white`, `yellow`, `lime`, `toxic`, `silver` и `gold` теперь используют белый цвет ника, как и `admin_red`.
 
-Каждый анимированный кадр имеет ту же ширину текстуры, высоту, alpha-геометрию и
-`advance-width`, что и `idle`. Планировщик меняет только glyph графического элемента и
-перерисовывает только игрока, у которого наступил переход кадра; ник, padding и позиция
-курсора не пересчитываются и не двигаются. При ошибке метаданных используется статический
-glyph и один раз записывается предупреждение в лог.
+Старые server-frame ассеты сохранены только как совместимые резервные ресурсы и больше не переключаются runtime-кодом.
+Все активные эффекты вычисляет text shader Minecraft 1.21.11 непрерывно по `GameTime` и экранной позиции.
+Геометрия, padding и позиция курсора остаются неизменными. Маркер эффекта находится только
+в пикселях заранее определённых анимированных текстур; обычный текст и остальная косметика
+проходят через shader без изменений.
+
+`aqua_float` всегда выводит ник через `minecraft:default`. Отдельных bitmap-шрифтов для
+букв ника больше нет, поэтому форма букв полностью совпадает с обычным шрифтом клиента.
 
 Параметры `ascent: 8` и `height: 10` едины для библиотеки и задают вертикальное выравнивание bitmap. Положительные/отрицательные перемещения реализованы современным font provider типа `space` в `qchat:spaces`.
 
@@ -410,14 +447,14 @@ glyph и один раз записывается предупреждение �
 
 - Текст вида `[Пустота] Kaufmoo C` означает безопасный резервный вид: QChat ещё не подтвердил состояние ресурспака. В актуальной сборке `/qchat debug <игрок>` показывает `статус-клиента` и `графика`. Для пака из `server.properties` нормальный результат после переподключения: `статус-клиента=успешно загружен, графика=включена`.
 - Если установлен NEZNAMY/TAB, `/qchat debug <игрок>` должен показывать `Способ вывода имени: NEZNAMY/TAB API (активен)`. Состояние `ожидание загрузки игрока` обычно исчезает после асинхронной загрузки; проверьте `tablist-name-formatting.enabled: true`.
-- Для EssentialsXChat строка `Вывод имени в чате` должна показывать `EssentialsXChat (Paper ChatRenderer), снимок=готов`. Если косметики нет, проверьте `{DISPLAYNAME}` и `chat.paper-chat-events: true` в `plugins/Essentials/config.yml`.
+- Для EssentialsXChat строка `Вывод имени в чате` должна показывать `QChat LOCAL/GLOBAL + EssentialsX nickname`. Если косметики нет, проверьте `chat.paper-chat-events: true` в `plugins/Essentials/config.yml`.
 - Квадраты вместо графики: клиент не загрузил пак, ZIP имеет неверный корень, либо namespace/font key не совпадает.
 - Пак не скачивается: проверьте URL извне, `curl -I`, порт хостинга и отсутствие `http://http//`.
 - `Failed to connect` на 8123: HTTP-процесс не запущен или завершился вместе с SSH-сессией.
 - `Hash mismatch`: загрузите именно новый `build/qchat-resource-pack.zip` и скопируйте новый SHA-1.
 - Клиент использует старую графику: перепроверьте SHA-1, удалите кэш server-resource-packs клиента и переподключитесь.
 - Сдвиг/шов: сравните `texture-width`, `advance-width` и кодпоинты с `docs/glyph-map.md`.
-- `/qchat debug <игрок>` выводит привилегию, данные текстуры и символа, ширину ника, отступы, сегменты, отрицательный сдвиг, состояния glitch-анимации и итоговую ширину.
+- `/qchat debug <игрок>` выводит привилегию, данные текстуры и символа, ширину ника, отступы, сегменты, отрицательный сдвиг, animation type/shader ID и итоговую ширину. Клиентская фаза зависит от FPS и `GameTime`, поэтому сервер её не хранит.
 
 Для проверки исходных PNG и font JSON можно повторно запустить генератор (нужен Python 3 и Pillow):
 

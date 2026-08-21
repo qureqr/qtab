@@ -1,15 +1,15 @@
 name: TABUpgrade
 version: '${version}'
 main: dev.tabupgrade.TabUpgradePlugin
-description: Пиксельная косметика TAB с поддержкой LuckPerms и NEZNAMY/TAB
+description: Пиксельная косметика имён в TAB и чате с поддержкой LuckPerms, NEZNAMY/TAB и EssentialsXChat
 api-version: '1.21.11'
 author: TABUpgrade
-softdepend: [LuckPerms, TAB]
+softdepend: [LuckPerms, TAB, Essentials, EssentialsChat]
 
 commands:
   qchat:
     description: Открывает меню QChat или выполняет административные действия
-    usage: /qchat [игрок|reload|refresh|debug|debugstyle]
+    usage: /qchat [игрок|animations|reload|refresh|debug|debugstyle]
   customtab:
     description: Устаревший административный псевдоним команды QChat
     usage: /customtab <reload|refresh|debug> [игрок]
@@ -21,6 +21,18 @@ permissions:
   qchat.admin:
     description: Разрешает административные команды и изменение оформления других игроков
     default: op
+  qchat.chat.*:
+    description: Разрешает локальный и глобальный чат QChat
+    default: true
+    children:
+      qchat.chat.local: true
+      qchat.chat.global: true
+  qchat.chat.local:
+    description: Разрешает писать в локальный чат QChat
+    default: true
+  qchat.chat.global:
+    description: Разрешает писать в глобальный чат QChat
+    default: true
   qchat.cosmetics.*:
     default: false
     children:
@@ -52,21 +64,18 @@ permissions:
       qchat.background.gold: true
       qchat.background.ice: true
       qchat.background.toxic: true
+      qchat.background.aqua_float: true
+      qchat.background.rainbow_flow: true
+      qchat.background.slime_flow: true
+      qchat.background.lava_flow: true
+      qchat.background.void_drift: true
+      qchat.background.ice_shimmer: true
+      qchat.background.toxic_bubbles: true
+      qchat.background.neon_scan: true
   qchat.prefix.*:
     default: false
     children:
       qchat.prefix.admin: true
-      qchat.prefix.crown: true
-      qchat.prefix.pentagram: true
-      qchat.prefix.star: true
-      qchat.prefix.diamond: true
-      qchat.prefix.wing: true
-      qchat.prefix.skull: true
-      qchat.prefix.eye: true
-      qchat.prefix.lightning: true
-      qchat.prefix.flame: true
-      qchat.prefix.glitch: true
-      qchat.prefix.void: true
   qchat.suffix.*:
     default: false
     children:
@@ -85,6 +94,10 @@ permissions:
       qchat.suffix.void: true
       qchat.suffix.lightning: true
       qchat.suffix.pixel_wing: true
+      qchat.suffix.crown: true
+      qchat.suffix.pentagram: true
+      qchat.suffix.wing: true
+      qchat.suffix.skull: true
   qchat.background.admin_red: { default: false }
   qchat.background.white: { default: false }
   qchat.background.black: { default: false }
@@ -107,18 +120,15 @@ permissions:
   qchat.background.gold: { default: false }
   qchat.background.ice: { default: false }
   qchat.background.toxic: { default: false }
+  qchat.background.aqua_float: { default: false }
+  qchat.background.rainbow_flow: { default: false }
+  qchat.background.slime_flow: { default: false }
+  qchat.background.lava_flow: { default: false }
+  qchat.background.void_drift: { default: false }
+  qchat.background.ice_shimmer: { default: false }
+  qchat.background.toxic_bubbles: { default: false }
+  qchat.background.neon_scan: { default: false }
   qchat.prefix.admin: { default: false }
-  qchat.prefix.crown: { default: false }
-  qchat.prefix.pentagram: { default: false }
-  qchat.prefix.star: { default: false }
-  qchat.prefix.diamond: { default: false }
-  qchat.prefix.wing: { default: false }
-  qchat.prefix.skull: { default: false }
-  qchat.prefix.eye: { default: false }
-  qchat.prefix.lightning: { default: false }
-  qchat.prefix.flame: { default: false }
-  qchat.prefix.glitch: { default: false }
-  qchat.prefix.void: { default: false }
   qchat.suffix.heart: { default: false }
   qchat.suffix.flame: { default: false }
   qchat.suffix.spark: { default: false }
@@ -134,3 +144,7 @@ permissions:
   qchat.suffix.void: { default: false }
   qchat.suffix.lightning: { default: false }
   qchat.suffix.pixel_wing: { default: false }
+  qchat.suffix.crown: { default: false }
+  qchat.suffix.pentagram: { default: false }
+  qchat.suffix.wing: { default: false }
+  qchat.suffix.skull: { default: false }

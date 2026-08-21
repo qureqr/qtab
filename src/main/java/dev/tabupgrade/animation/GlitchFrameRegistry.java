@@ -21,9 +21,9 @@ public final class GlitchFrameRegistry {
     private static final String BACKGROUND_FONT = "qchat:backgrounds";
     private static final int MODEL_ADVANCE = 16;
     private static final int MODEL_TEXTURE_WIDTH = 15;
-    private static final int PREFIX_BASE = 0xE500;
     private static final int SUFFIX_BASE = 0xE520;
     private static final int BACKGROUND_BASE = 0xE600;
+    private static final int BURST_FRAME_COUNT = 5;
     private static final List<String> SUFFIX_IDS = List.of(
             "glitch", "glitch_red", "glitch_blue", "glitch_purple"
     );
@@ -70,7 +70,7 @@ public final class GlitchFrameRegistry {
         int codePoint = backgroundCodePoint(background.id(), piece, frame);
         if (codePoint < 0) return idleAsset;
         int logicalWidth = logicalWidth(background, piece);
-        if (!validBackgroundAsset(idleAsset, logicalWidth)) {
+        if (!validBackgroundAsset(background.id(), piece, idleAsset, logicalWidth)) {
             warn("background:" + background.id() + ':' + piece,
                     "QChat: animated background '" + background.id() + "' piece '" + piece
                             + "' has incompatible advance width/font metadata; using its static idle glyph.");
@@ -91,22 +91,21 @@ public final class GlitchFrameRegistry {
     }
 
     private static int modelCodePoint(ModelGlyph model, GlitchFrame frame) {
-        int state = frame.ordinal();
-        if (model.type() == CosmeticType.PREFIX && model.id().equals("glitch")) {
-            return PREFIX_BASE + state;
-        }
-        if (model.type() != CosmeticType.SUFFIX) return -1;
+        if (model.type() != CosmeticType.SUFFIX || frame.type() != AnimationType.BURST) return -1;
         int id = SUFFIX_IDS.indexOf(model.id());
-        return id < 0 ? -1 : SUFFIX_BASE + id * GlitchFrame.values().length + state;
+        return id < 0 ? -1 : SUFFIX_BASE + id * BURST_FRAME_COUNT + frame.ordinal();
     }
 
     private static int backgroundCodePoint(String id, String piece, GlitchFrame frame) {
-        int style = BACKGROUND_IDS.indexOf(id);
         int pieceIndex = BACKGROUND_PIECES.indexOf(piece);
-        if (style < 0 || pieceIndex < 0) return -1;
-        return BACKGROUND_BASE
-                + ((style * GlitchFrame.values().length + frame.ordinal())
-                * BACKGROUND_PIECES.size() + pieceIndex);
+        if (pieceIndex < 0) return -1;
+        if (frame.type() == AnimationType.BURST) {
+            int style = BACKGROUND_IDS.indexOf(id);
+            return style < 0 ? -1 : BACKGROUND_BASE
+                    + ((style * BURST_FRAME_COUNT + frame.ordinal())
+                    * BACKGROUND_PIECES.size() + pieceIndex);
+        }
+        return -1;
     }
 
     private static int logicalWidth(BackgroundCosmetic background, String piece) {
@@ -119,12 +118,20 @@ public final class GlitchFrameRegistry {
 
     private static boolean validModel(ModelGlyph model) {
         return model.font().equals(MODEL_FONT)
+                && model.texturePath().equals("qchat:font/suffixes/" + model.id() + ".png")
                 && model.textureWidth() == MODEL_TEXTURE_WIDTH
                 && model.advanceWidth() == MODEL_ADVANCE;
     }
 
-    private static boolean validBackgroundAsset(GlyphAsset asset, int logicalWidth) {
+    private static boolean validBackgroundAsset(
+            String backgroundId,
+            String piece,
+            GlyphAsset asset,
+            int logicalWidth
+    ) {
         return asset.font().equals(BACKGROUND_FONT)
+                && asset.texturePath().equals(
+                        "qchat:font/backgrounds/" + backgroundId + '/' + piece + ".png")
                 && asset.textureWidth() == logicalWidth
                 && asset.advanceWidth() == logicalWidth + 1;
     }

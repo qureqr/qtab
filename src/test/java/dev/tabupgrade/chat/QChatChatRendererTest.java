@@ -1,8 +1,8 @@
 package dev.tabupgrade.chat;
 
-import io.papermc.paper.chat.ChatRenderer;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.entity.Player;
 import org.junit.jupiter.api.Test;
 
@@ -15,78 +15,70 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 class QChatChatRendererTest {
+    private static final PlainTextComponentSerializer PLAIN = PlainTextComponentSerializer.plainText();
+
     @Test
-    void delegatesExactMessageAndUsesGraphicalOrFallbackNamePerViewer() {
-        UUID sourceId = UUID.randomUUID();
+    void buildsOwnLayoutAndSelectsGraphicalOrFallbackNamePerViewer() {
         UUID loadedId = UUID.randomUUID();
-        UUID unloadedId = UUID.randomUUID();
         Component graphical = Component.text("graphical");
         Component fallback = Component.text("fallback");
-        Component original = Component.text("original");
+        Component original = Component.text("EssentialsNick");
         Component message = Component.text("message");
-        AtomicInteger calls = new AtomicInteger();
         AtomicReference<Component> decoratedSource = new AtomicReference<>();
-        AtomicReference<Component> receivedName = new AtomicReference<>();
-        AtomicReference<Component> receivedMessage = new AtomicReference<>();
-        ChatRenderer delegate = (source, name, body, viewer) -> {
-            calls.incrementAndGet();
-            receivedName.set(name);
-            receivedMessage.set(body);
-            return Component.text("formatted").append(name).append(body);
-        };
         QChatChatRenderer renderer = new QChatChatRenderer(
-                delegate,
                 currentName -> {
                     decoratedSource.set(currentName);
                     return new ChatNameDecoration(graphical, fallback);
                 },
-                uuid -> uuid.equals(loadedId),
+                loadedId::equals,
+                Component.text("[G] "), Component.text("[GLOBAL] "), Component.text(" » "),
                 exception -> { throw exception; }
         );
-        Player source = player(sourceId);
+        Player source = player(UUID.randomUUID());
 
-        renderer.render(source, original, message, player(loadedId));
+        Component playerLine = renderer.render(source, original, message, player(loadedId));
+        Component consoleLine = renderer.render(source, original, message, Audience.empty());
+
         assertSame(original, decoratedSource.get());
-        assertSame(graphical, receivedName.get());
-        assertSame(message, receivedMessage.get());
-
-        renderer.render(source, original, message, player(unloadedId));
-        assertSame(fallback, receivedName.get());
-
-        renderer.render(source, original, message, Audience.empty());
-        assertSame(fallback, receivedName.get());
-
-        Component changedByEssentials = Component.text("changed-by-essentials");
-        renderer.render(source, changedByEssentials, message, player(loadedId));
-        assertSame(changedByEssentials, decoratedSource.get());
-        assertSame(graphical, receivedName.get());
-        assertEquals(4, calls.get());
+        assertEquals("[G] graphical » message", PLAIN.serialize(playerLine));
+        assertEquals("[GLOBAL] fallback » message", PLAIN.serialize(consoleLine));
     }
 
     @Test
-    void decorationFailurePreservesOriginalDisplayNameAndDelegatesOnce() {
-        UUID sourceId = UUID.randomUUID();
-        Component original = Component.text("EssentialsNick");
-        Component message = Component.text("hello");
-        AtomicReference<Component> receivedName = new AtomicReference<>();
-        AtomicInteger calls = new AtomicInteger();
-        ChatRenderer delegate = (source, name, body, viewer) -> {
-            calls.incrementAndGet();
-            receivedName.set(name);
-            return body;
-        };
+    void changedEssentialsDisplayNameIsDecoratedForCurrentMessage() {
+        AtomicReference<Component> decoratedSource = new AtomicReference<>();
         QChatChatRenderer renderer = new QChatChatRenderer(
-                delegate,
+                name -> {
+                    decoratedSource.set(name);
+                    return new ChatNameDecoration(name, name);
+                },
+                ignored -> true,
+                Component.empty(), Component.empty(), Component.text(" » "), ignored -> { }
+        );
+        Component changed = Component.text("changed-by-essentials");
+
+        renderer.render(player(UUID.randomUUID()), changed, Component.text("hello"), Audience.empty());
+
+        assertSame(changed, decoratedSource.get());
+    }
+
+    @Test
+    void decorationFailureUsesOriginalNameAndStillRendersExactlyOneLine() {
+        Component original = Component.text("EssentialsNick");
+        AtomicInteger failures = new AtomicInteger();
+        QChatChatRenderer renderer = new QChatChatRenderer(
                 ignored -> { throw new IllegalStateException("broken decoration"); },
                 ignored -> true,
-                ignored -> { throw new IllegalStateException("broken diagnostics"); }
+                Component.empty(), Component.text("[LOCAL] "), Component.text(" » "),
+                ignored -> failures.incrementAndGet()
         );
 
-        Component result = renderer.render(player(sourceId), original, message, Audience.empty());
+        Component line = renderer.render(
+                player(UUID.randomUUID()), original, Component.text("hello"), Audience.empty()
+        );
 
-        assertSame(original, receivedName.get());
-        assertSame(message, result);
-        assertEquals(1, calls.get());
+        assertEquals("[LOCAL] EssentialsNick » hello", PLAIN.serialize(line));
+        assertEquals(1, failures.get());
     }
 
     private static Player player(UUID uuid) {
