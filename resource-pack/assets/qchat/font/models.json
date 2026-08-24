@@ -11,6 +11,42 @@
     },
     {
       "type": "bitmap",
+      "file": "qchat:font/prefixes/ltn.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue700"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/mtn.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue701"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/htn.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue702"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "qchat:font/prefixes/chad.png",
+      "ascent": 8,
+      "height": 10,
+      "chars": [
+        "\ue703"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "qchat:font/suffixes/heart.png",
       "ascent": 8,
       "height": 10,

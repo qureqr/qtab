@@ -3,10 +3,10 @@ privileges:
     display-name: "Обычный"
     priority: 0
     luckperms-groups: ["default"]
-    defaults: { background: "orange", prefix: "none", suffix: "none" }
+    defaults: { background: "none", prefix: "none", suffix: "none" }
     unlocks:
-      backgrounds: ["orange", "gray"]
-      prefixes: []
+      backgrounds: []
+      prefixes: ["ltn"]
       suffixes: ["heart"]
 
   vip:
@@ -15,8 +15,8 @@ privileges:
     luckperms-groups: ["vip"]
     defaults: { background: "green", prefix: "none", suffix: "heart" }
     unlocks:
-      backgrounds: ["green", "lime", "cyan", "blue", "orange", "gray"]
-      prefixes: []
+      backgrounds: ["green", "lime", "cyan", "blue", "orange"]
+      prefixes: ["mtn"]
       suffixes: ["heart", "spark", "star", "diamond"]
 
   premium:
@@ -26,7 +26,7 @@ privileges:
     defaults: { background: "white", prefix: "none", suffix: "glitch_purple" }
     unlocks:
       backgrounds: ["white", "black", "purple", "pink", "silver", "gold", "ice", "void", "glitch_blue", "glitch_purple", "aqua_float", "rainbow_flow", "slime_flow", "lava_flow", "void_drift", "ice_shimmer", "toxic_bubbles", "neon_scan"]
-      prefixes: []
+      prefixes: ["htn"]
       suffixes: ["heart", "flame", "star", "glitch", "glitch_blue", "glitch_purple", "eye", "moon", "void", "pixel_wing", "pentagram", "crown", "wing"]
 
   admin:
@@ -36,5 +36,5 @@ privileges:
     defaults: { background: "admin_red", prefix: "admin", suffix: "none" }
     unlocks:
       backgrounds: ["admin_red", "white", "black", "gray", "orange", "yellow", "green", "lime", "cyan", "blue", "dark_blue", "purple", "pink", "crimson", "void", "glitch_red", "glitch_blue", "glitch_purple", "silver", "gold", "ice", "toxic", "aqua_float", "rainbow_flow", "slime_flow", "lava_flow", "void_drift", "ice_shimmer", "toxic_bubbles", "neon_scan"]
-      prefixes: ["admin"]
+      prefixes: ["admin", "ltn", "mtn", "htn", "chad"]
       suffixes: ["heart", "flame", "spark", "star", "diamond", "cross", "glitch", "glitch_red", "glitch_blue", "glitch_purple", "eye", "moon", "void", "lightning", "pixel_wing", "crown", "pentagram", "wing", "skull"]

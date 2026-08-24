@@ -12,3 +12,59 @@ prefixes:
     gap-after: 3
     gui-material: "NAME_TAG"
     fallback-text: "[Админ]"
+
+  ltn:
+    display-name: "LTN"
+    permission: "qchat.prefix.ltn"
+    font: "qchat:models"
+    glyph: "\\uE700"
+    texture: "qchat:font/prefixes/ltn.png"
+    texture-width: 19
+    advance-width: 20
+    ascent: 8
+    height: 10
+    gap-after: 3
+    gui-material: "NAME_TAG"
+    fallback-text: "[LTN]"
+
+  mtn:
+    display-name: "MTN"
+    permission: "qchat.prefix.mtn"
+    font: "qchat:models"
+    glyph: "\\uE701"
+    texture: "qchat:font/prefixes/mtn.png"
+    texture-width: 21
+    advance-width: 22
+    ascent: 8
+    height: 10
+    gap-after: 3
+    gui-material: "NAME_TAG"
+    fallback-text: "[MTN]"
+
+  htn:
+    display-name: "HTN"
+    permission: "qchat.prefix.htn"
+    font: "qchat:models"
+    glyph: "\\uE702"
+    texture: "qchat:font/prefixes/htn.png"
+    texture-width: 19
+    advance-width: 20
+    ascent: 8
+    height: 10
+    gap-after: 3
+    gui-material: "NAME_TAG"
+    fallback-text: "[HTN]"
+
+  chad:
+    display-name: "CHAD"
+    permission: "qchat.prefix.chad"
+    font: "qchat:models"
+    glyph: "\\uE703"
+    texture: "qchat:font/prefixes/chad.png"
+    texture-width: 22
+    advance-width: 23
+    ascent: 8
+    height: 10
+    gap-after: 3
+    gui-material: "NAME_TAG"
+    fallback-text: "[CHAD]"

@@ -21,7 +21,7 @@ All PUA allocations are collision-free. Continuous backgrounds use their static 
 | `U+E940`–`U+E987` | Static fallbacks for concept backgrounds | `qchat:backgrounds` |
 | `U+E200`–`U+E207` | Positive spaces (+1 through +128) | `qchat:spaces` |
 | `U+E210`–`U+E217` | Negative spaces (-1 through -128) | `qchat:spaces` |
-| `U+E300`–`U+E300` | Prefix models | `qchat:models` |
+| `U+E300`–`U+E703` | Prefix models | `qchat:models` |
 | `U+E301`–`U+E40E` | Suffix model allocations (with reserved gaps) | `qchat:models` |
 | `U+E520`–`U+E533` | Animated glitch suffix frames | `qchat:animations` |
 | `U+E600`–`U+E686` | Animated glitch background frames | `qchat:animations` |
@@ -68,6 +68,10 @@ All background pieces live at `assets/qchat/textures/font/backgrounds/<id>/`. Se
 | ID | Glyph | PNG size | Raw/configured advance | Texture |
 |---|---:|---:|---:|---|
 | `admin` | `U+E300` | 29×10 | 30 | `font/prefixes/admin.png` |
+| `ltn` | `U+E700` | 19×10 | 20 | `font/prefixes/ltn.png` |
+| `mtn` | `U+E701` | 21×10 | 22 | `font/prefixes/mtn.png` |
+| `htn` | `U+E702` | 19×10 | 20 | `font/prefixes/htn.png` |
+| `chad` | `U+E703` | 22×10 | 23 | `font/prefixes/chad.png` |
 
 ## Suffix models
 
@@ -95,7 +99,7 @@ All background pieces live at `assets/qchat/textures/font/backgrounds/<id>/`. Se
 
 ## Legacy-compatible glitch frame assets (runtime scheduler disabled)
 
-The server switches these static glyphs in the `qchat:animations` font. No `.png.mcmeta` animation or obfuscated text is used. State order is `idle`, `tear`, `echo`, `fragment`, `recovery`; the static model/background glyph remains the safe fallback.
+These static glyphs in the `qchat:animations` font are retained only for compatibility with older QChat builds. QChat 2.2 never switches them at runtime: current glitch bursts are evaluated by the client text shader. State order is `idle`, `tear`, `echo`, `fragment`, `recovery`; the static model/background glyph remains the safe fallback.
 
 | Category | ID | State | Glyph(s) | Raw advance | Texture |
 |---|---|---|---:|---:|---|

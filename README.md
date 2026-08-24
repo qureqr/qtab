@@ -5,7 +5,7 @@ QChat — Paper-плагин для графического оформлени�
 Плагин предоставляет:
 
 - 30 динамических фонов ника, включая 8 концептуальных тем;
-- единственный обычный префикс `admin` и 19 графических суффиксов;
+- 5 префиксов (`admin`, `ltn`, `mtn`, `htn`, `chad`) и 19 графических суффиксов;
 - постоянные плавные клиентские анимации и редкие GPU glitch-всплески без рассылки кадров сервером;
 - собственный локальный/глобальный Paper-чат: обычное сообщение локальное, `!сообщение` глобальное;
 - выбор оформления через меню `/qchat`;
@@ -23,7 +23,7 @@ QChat — Paper-плагин для графического оформлени�
 
 Фоны: `admin_red`, `white`, `black`, `gray`, `orange`, `yellow`, `green`, `lime`, `cyan`, `blue`, `dark_blue`, `purple`, `pink`, `crimson`, `void`, `glitch_red`, `glitch_blue`, `glitch_purple`, `silver`, `gold`, `ice`, `toxic`, `aqua_float`, `rainbow_flow`, `slime_flow`, `lava_flow`, `void_drift`, `ice_shimmer`, `toxic_bubbles`, `neon_scan`.
 
-Префиксы: только `admin`.
+Префиксы: `admin`, `ltn`, `mtn`, `htn`, `chad`.
 
 Суффиксы: `heart`, `flame`, `spark`, `star`, `diamond`, `cross`, `glitch`, `glitch_red`, `glitch_blue`, `glitch_purple`, `eye`, `moon`, `void`, `lightning`, `pixel_wing`, `crown`, `pentagram`, `wing`, `skull`.
 
@@ -320,11 +320,11 @@ privileges:
 /lp user Test permission set qchat.suffix.glitch_purple true
 ```
 
-Каждая из 50 косметик содержит отдельное уникальное право в соответствующем YAML:
+Каждая из 54 косметик содержит отдельное уникальное право в соответствующем YAML:
 
 ```text
 qchat.background.<id>  # 30 фонов
-qchat.prefix.admin     # единственный обычный префикс
+qchat.prefix.<id>      # 5 префиксов (admin, ltn, mtn, htn, chad)
 qchat.suffix.<id>      # 19 суффиксов
 ```
 

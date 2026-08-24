@@ -32,7 +32,7 @@ class CosmeticPermissionContractTest {
     void bundledCosmeticsAndPluginYmlExposeTheSameLeafPermissions() throws IOException {
         Map<String, Integer> expectedCounts = Map.of(
                 "background", 30,
-                "prefix", 1,
+                "prefix", 5,
                 "suffix", 19
         );
         Map<String, String> resources = Map.of(

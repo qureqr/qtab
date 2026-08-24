@@ -104,18 +104,27 @@ float qchat_soft_pulse(float value, float start, float peak, float end) {
     return smoothstep(start, peak, value) * (1.0 - smoothstep(peak, end, value));
 }
 
-vec3 qchat_aqua_float(vec2 pixel) {
+// Every continuous effect below now works as BASE (the authored pixel-art
+// texel, already baked with border/highlight/blob/vein detail by the asset
+// generator) + EFFECT (a small traveling tint, blended in only where the
+// mask says the phenomenon is actually happening). This keeps the shipped
+// artwork dominant and visible at all times instead of replacing it outright.
+
+vec3 qchat_aqua_float(vec2 pixel, out float mask) {
     float angle = qchat_phase(QCHAT_AQUA_PERIOD_TICKS) * QCHAT_TAU;
     float wave_a = sin(pixel.x * 0.085 + pixel.y * 0.24 + angle);
     float wave_b = sin(pixel.x * 0.052 - pixel.y * 0.31 - angle * 2.0);
-    float refraction = 0.50 + wave_a * 0.25 + wave_b * 0.25;
     float caustic = smoothstep(0.55, 0.92, abs(wave_a * 0.58 + wave_b * 0.42));
-
-    vec3 water = mix(vec3(0.012, 0.20, 0.25), vec3(0.10, 0.66, 0.72), refraction);
-    water = mix(water, vec3(0.60, 1.0, 0.94), caustic * 0.20);
-    return water * 0.94;
+    // A faint constant refraction sheen plus brighter traveling caustic glints.
+    mask = 0.16 + caustic * 0.30;
+    return vec3(0.60, 1.0, 0.94);
 }
 
+// Rainbow, Slime and Toxic stayed as fully procedural fields (not BASE+EFFECT):
+// their authored idle texture already bakes a fixed rainbow/blob/ring layout,
+// so blending a second, independently-traveling pattern on top produced two
+// mismatched patterns fighting each other instead of one coherent effect. A
+// clean, fully analytic field reads better in-game for these three specifically.
 vec3 qchat_rainbow_flow(vec2 pixel) {
     float phase = qchat_phase(QCHAT_RAINBOW_PERIOD_TICKS);
     float angle = phase * QCHAT_TAU;
@@ -147,7 +156,7 @@ vec3 qchat_slime_flow(vec2 pixel) {
     return slime * 0.94;
 }
 
-vec3 qchat_lava_flow(vec2 pixel) {
+vec3 qchat_lava_flow(vec2 pixel, out float mask) {
     float angle = qchat_phase(QCHAT_LAVA_PERIOD_TICKS) * QCHAT_TAU;
     float warp = sin(pixel.x * 0.055 + pixel.y * 0.19 + angle) * 0.65
         + sin(-pixel.x * 0.083 + pixel.y * 0.27 - angle * 2.0) * 0.35;
@@ -155,13 +164,12 @@ vec3 qchat_lava_flow(vec2 pixel) {
     float vein = 1.0 - smoothstep(0.06, 0.30, vein_distance);
     float hot_core = 1.0 - smoothstep(0.025, 0.12, vein_distance);
     float pulse = 0.82 + sin(angle + pixel.x * 0.031 + pixel.y * 0.11) * 0.18;
-
-    vec3 lava = mix(vec3(0.19, 0.012, 0.003), vec3(0.92, 0.16, 0.008), vein * pulse);
-    lava = mix(lava, vec3(1.0, 0.76, 0.10), hot_core * pulse * 0.82);
-    return lava * 0.94;
+    // Molten glow pulsing along the authored crack pattern.
+    mask = vein * pulse * 0.45 + hot_core * pulse * 0.40;
+    return vec3(1.0, 0.76, 0.10);
 }
 
-vec3 qchat_void_drift(vec2 pixel) {
+vec3 qchat_void_drift(vec2 pixel, out float mask) {
     float angle = qchat_phase(QCHAT_VOID_PERIOD_TICKS) * QCHAT_TAU;
     vec2 offset_a = vec2(sin(angle) * 1.45, cos(angle) * 0.48);
     vec2 offset_b = vec2(cos(angle) * 0.68, -sin(angle) * 1.02);
@@ -173,32 +181,19 @@ vec3 qchat_void_drift(vec2 pixel) {
     float stars_b = qchat_pow8(
         sin(dot(point_b, vec2(0.19, -0.31))) * sin(dot(point_b, vec2(0.41, 0.11)))
     );
-    float nebula = 0.5 + 0.5 * sin(
-        pixel.x * 0.025 + pixel.y * 0.040 + sin(angle) * 0.12
-    );
-
-    vec3 void_color = mix(vec3(0.018, 0.005, 0.035), vec3(0.095, 0.025, 0.16), nebula * 0.34);
-    void_color += vec3(0.30, 0.055, 0.52) * stars_a * 0.34;
-    void_color += vec3(0.62, 0.16, 0.88) * stars_b * 0.22;
-    return void_color * 0.94;
+    // Sparse drifting sparks over the authored dark/violet base; no full-field tint.
+    mask = stars_a * 0.42 + stars_b * 0.30;
+    return vec3(0.62, 0.16, 0.88);
 }
 
-vec3 qchat_ice_shimmer(vec2 pixel) {
+vec3 qchat_ice_shimmer(vec2 pixel, out float mask) {
     float phase = qchat_phase(QCHAT_ICE_PERIOD_TICKS);
-    float angle = phase * QCHAT_TAU;
     float sweep_distance = qchat_cycle_distance((pixel.x - pixel.y * 1.60) / 96.0 - phase);
     float core = 1.0 - smoothstep(0.006, 0.022, sweep_distance);
     float halo = 1.0 - smoothstep(0.022, 0.075, sweep_distance);
-    float crystal = qchat_pow8(
-        sin(pixel.x * 0.37 + pixel.y * 0.21)
-        * sin(pixel.x * 0.19 - pixel.y * 0.43)
-    );
-    crystal *= 0.28 + (0.5 + 0.5 * cos(angle)) * 0.18;
-
-    vec3 ice = vec3(0.025, 0.31, 0.42) * 0.94;
-    ice = mix(ice, vec3(0.36, 0.82, 0.91), halo * 0.42);
-    ice = mix(ice, vec3(0.94, 1.0, 1.0), max(core * 0.88, crystal));
-    return ice;
+    // One diagonal highlight band sweeping over the authored crystalline base.
+    mask = core * 0.85 + halo * 0.30;
+    return vec3(0.94, 1.0, 1.0);
 }
 
 float qchat_toxic_bubble(
@@ -240,16 +235,14 @@ vec3 qchat_toxic_bubbles(vec2 pixel) {
     return toxic;
 }
 
-vec3 qchat_neon_scan(vec2 pixel) {
+vec3 qchat_neon_scan(vec2 pixel, out float mask) {
     float phase = qchat_phase(QCHAT_NEON_PERIOD_TICKS);
     float scan_distance = qchat_cycle_distance((pixel.x + pixel.y * 0.45) / 100.0 - phase);
     float core = 1.0 - smoothstep(0.004, 0.018, scan_distance);
     float halo = 1.0 - smoothstep(0.018, 0.070, scan_distance);
-
-    vec3 neon = vec3(0.012, 0.065, 0.12) * 0.94;
-    neon = mix(neon, vec3(0.018, 0.53, 0.65), halo * 0.56);
-    neon = mix(neon, vec3(0.52, 1.0, 1.0), core * 0.92);
-    return neon;
+    // One scan line traveling over the authored neon base; nothing else moves.
+    mask = core * 0.85 + halo * 0.35;
+    return vec3(0.52, 1.0, 1.0);
 }
 
 int qchat_glitch_style(int mode) {
@@ -259,31 +252,21 @@ int qchat_glitch_style(int mode) {
     return 3; // generic RGB suffix
 }
 
-vec3 qchat_glitch_base(int style, float source_luma, vec2 pixel) {
-    if (style == 0) {
-        return mix(vec3(0.115, 0.004, 0.014), vec3(0.66, 0.028, 0.075), 0.16 + source_luma * 0.68);
-    }
-    if (style == 1) {
-        return mix(vec3(0.003, 0.035, 0.13), vec3(0.018, 0.42, 0.78), 0.14 + source_luma * 0.70);
-    }
-    if (style == 2) {
-        return mix(vec3(0.045, 0.006, 0.09), vec3(0.48, 0.035, 0.66), 0.14 + source_luma * 0.64);
-    }
-    float split = 0.5 + 0.5 * sin(pixel.x * 0.11 + pixel.y * 0.07);
-    vec3 cyber = mix(vec3(0.0, 0.58, 0.66), vec3(0.72, 0.02, 0.48), split);
-    return mix(vec3(0.018, 0.055, 0.075), cyber, 0.16 + source_luma * 0.54);
-}
-
 vec4 qchat_glitch_burst(
     sampler2D sampler,
     vec2 uv,
     vec4 texel,
     int mode,
-    vec2 pixel,
-    float source_luma
+    vec2 pixel
 ) {
     int style = qchat_glitch_style(mode);
     bool suffix = qchat_is_glitch_suffix(texel);
+    // The sampled texel is the authored pixel-art asset itself. Every branch
+    // below must keep it as the dominant signal instead of inventing a fresh
+    // procedural color, or the corruption effect erases the artwork it is
+    // supposed to be corrupting.
+    vec3 base = texel.rgb;
+
     float ticks = GameTime * 24000.0;
     float slot = floor(ticks / QCHAT_GLITCH_SLOT_TICKS);
     float slot_phase = fract(ticks / QCHAT_GLITCH_SLOT_TICKS);
@@ -297,32 +280,38 @@ vec4 qchat_glitch_burst(
     float echo = qchat_soft_pulse(event_phase, 0.24, 0.48, 0.76) * enabled;
     float fragment = qchat_soft_pulse(event_phase, 0.54, 0.69, 0.91) * enabled;
     float recovery = qchat_soft_pulse(event_phase, 0.78, 0.88, 1.0) * enabled;
-    float strength = suffix ? 1.0 : 0.72;
-    float base_luma = suffix ? source_luma : 0.58;
-    vec3 base = qchat_glitch_base(style, base_luma, pixel);
     float activity = max(max(tear, echo), max(fragment, recovery));
     if (activity <= 0.0) {
+        // Idle 90%+ of the time: return the authored pixel exactly as drawn.
         return vec4(clamp(base, 0.0, 1.0), 1.0);
     }
 
+    float strength = suffix ? 1.0 : 0.72;
     float direction = qchat_hash11(seed * 23.90 + 1.70) < 0.5 ? -1.0 : 1.0;
-    float left_luma = base_luma;
-    float right_luma = base_luma;
+
+    // A suffix glyph is one self-contained atlas region, so borrowing its own
+    // neighboring texel is safe. A background segment sits next to unrelated
+    // glyphs in the shared atlas, so it must never leave its own texel.
+    vec3 left = base;
+    vec3 right = base;
     if (suffix) {
         vec2 atlas_pixel = 1.0 / vec2(textureSize(sampler, 0));
         float offset = direction * 2.0 * atlas_pixel.x;
         vec4 sample_left = texture(sampler, uv - vec2(offset, 0.0));
         vec4 sample_right = texture(sampler, uv + vec2(offset, 0.0));
         if (qchat_animation_mode(sample_left) == mode) {
-            left_luma = dot(sample_left.rgb, vec3(0.2126, 0.7152, 0.0722));
+            left = sample_left.rgb;
         }
         if (qchat_animation_mode(sample_right) == mode) {
-            right_luma = dot(sample_right.rgb, vec3(0.2126, 0.7152, 0.0722));
+            right = sample_right.rgb;
         }
     }
-    float color_tear_luma = clamp(base_luma + direction * 0.18, 0.0, 1.0);
-    float tear_left_luma = suffix ? left_luma : color_tear_luma;
-    float tear_right_luma = suffix ? right_luma : color_tear_luma;
+    // A background cannot borrow a neighbor, so its "torn" pixel instead
+    // rotates its own RGB channels: a real digital-corruption look that
+    // still carries every bit of the authored per-pixel detail.
+    vec3 rotated_forward = base.gbr;
+    vec3 rotated_back = base.brg;
+
     float band_center = 0.12 + seed * 0.76;
     float band_distance = qchat_cycle_distance(pixel.y / 10.0 - band_center);
     float band = 1.0 - smoothstep(0.045, 0.16, band_distance);
@@ -335,29 +324,28 @@ vec4 qchat_glitch_burst(
     vec3 animated = base;
 
     if (style == 0) {
-        // Red: one torn band, a hard red echo and a few hot edge fragments.
-        vec3 torn = qchat_glitch_base(style, tear_right_luma, pixel);
+        // Red: one torn band swaps in a real shifted/rotated pixel, a hard red echo tints it, hot fragments flash.
+        vec3 torn = suffix ? right : rotated_forward;
         animated = mix(animated, torn, band * tear * strength);
-        animated += vec3(0.90, 0.015, 0.045) * band * echo * strength * 0.52;
-        animated = mix(animated, vec3(1.0, 0.12, 0.17), fragment * fragment_mask * strength * 0.64);
+        animated += vec3(0.90, 0.015, 0.045) * band * echo * strength * 0.42;
+        animated = mix(animated, vec3(1.0, 0.12, 0.17), fragment * fragment_mask * strength * 0.55);
     } else if (style == 1) {
-        // Blue: narrow scanline desynchronization followed by a cyan echo.
-        vec3 delayed = qchat_glitch_base(style, tear_left_luma, pixel);
+        // Blue: narrow scanline desynchronization borrows a real shifted/rotated pixel, then a cyan echo.
+        vec3 delayed = suffix ? left : rotated_back;
         animated = mix(animated, delayed, scanline * tear * strength);
-        animated += vec3(0.02, 0.64, 1.0) * scanline * echo * strength * 0.46;
-        animated = mix(animated, vec3(0.12, 0.90, 1.0), fragment * fragment_mask * strength * 0.46);
+        animated += vec3(0.02, 0.64, 1.0) * scanline * echo * strength * 0.38;
+        animated = mix(animated, vec3(0.12, 0.90, 1.0), fragment * fragment_mask * strength * 0.40);
     } else if (style == 2) {
-        // Purple: the softest variant, a faint ghost and sparse void fragments.
+        // Purple: the softest variant, a faint ghost from a real shifted/rotated pixel and sparse fragments.
         float ghost_mask = max(band * 0.58, scanline * 0.32);
-        vec3 ghost = mix(qchat_glitch_base(style, tear_left_luma, pixel), vec3(0.82, 0.11, 1.0), 0.24);
-        animated = mix(animated, ghost, ghost_mask * max(tear, echo) * strength * 0.52);
-        animated = mix(animated, vec3(0.48, 0.01, 0.72), fragment * fragment_mask * strength * 0.38);
+        vec3 ghost = suffix ? mix(left, right, 0.5) : mix(base, rotated_forward, 0.5);
+        animated = mix(animated, ghost, ghost_mask * max(tear, echo) * strength * 0.45);
+        animated = mix(animated, vec3(0.48, 0.01, 0.72), fragment * fragment_mask * strength * 0.30);
     } else {
-        // Generic: restrained cyan/magenta RGB separation, never a rainbow flow.
-        vec3 separated = vec3(right_luma, source_luma * 0.72, left_luma);
-        separated *= mix(vec3(0.10, 0.88, 1.0), vec3(1.0, 0.08, 0.70), step(0.5, fragment_hash));
-        animated = mix(animated, separated, band * max(tear, echo) * strength * 0.62);
-        animated = mix(animated, vec3(0.92, 0.92, 1.0), fragment * fragment_mask * strength * 0.42);
+        // Generic: restrained RGB channel separation sampled from the real neighboring pixels.
+        vec3 separated = vec3(right.r, base.g, left.b);
+        animated = mix(animated, separated, band * max(tear, echo) * strength * 0.55);
+        animated = mix(animated, vec3(0.92, 0.92, 1.0), fragment * fragment_mask * strength * 0.35);
     }
 
     // Recovery only lowers the final echo; outside the short event every term
@@ -373,27 +361,41 @@ vec4 qchat_animate_text(
     int mode,
     vec2 pixel
 ) {
+    // The authored pixel-art texel is the base for every continuous effect
+    // below; each one only blends a small traveling tint on top of it
+    // through its own mask instead of replacing the artwork outright.
+    vec3 base = texel.rgb;
     vec3 animated;
+    float mask;
 
+    // Each effect writes `mask` as a completed statement before it is read by
+    // the following mix(): GLSL does not guarantee argument evaluation order,
+    // so folding the out-parameter call and its use into one expression would
+    // risk reading `mask` before the effect function ever wrote it.
+    vec3 effect;
     if (mode == QCHAT_AQUA_FLOAT) {
-        animated = qchat_aqua_float(pixel);
+        effect = qchat_aqua_float(pixel, mask);
+        animated = mix(base, effect, clamp(mask, 0.0, 1.0));
     } else if (mode == QCHAT_RAINBOW_FLOW) {
         animated = qchat_rainbow_flow(pixel);
     } else if (mode == QCHAT_SLIME_FLOW) {
         animated = qchat_slime_flow(pixel);
     } else if (mode == QCHAT_LAVA_FLOW) {
-        animated = qchat_lava_flow(pixel);
+        effect = qchat_lava_flow(pixel, mask);
+        animated = mix(base, effect, clamp(mask, 0.0, 1.0));
     } else if (mode == QCHAT_VOID_DRIFT) {
-        animated = qchat_void_drift(pixel);
+        effect = qchat_void_drift(pixel, mask);
+        animated = mix(base, effect, clamp(mask, 0.0, 1.0));
     } else if (mode == QCHAT_ICE_SHIMMER) {
-        animated = qchat_ice_shimmer(pixel);
+        effect = qchat_ice_shimmer(pixel, mask);
+        animated = mix(base, effect, clamp(mask, 0.0, 1.0));
     } else if (mode == QCHAT_TOXIC_BUBBLES) {
         animated = qchat_toxic_bubbles(pixel);
     } else if (mode == QCHAT_NEON_SCAN) {
-        animated = qchat_neon_scan(pixel);
+        effect = qchat_neon_scan(pixel, mask);
+        animated = mix(base, effect, clamp(mask, 0.0, 1.0));
     } else {
-        float source_luma = dot(texel.rgb, vec3(0.2126, 0.7152, 0.0722));
-        return qchat_glitch_burst(sampler, uv, texel, mode, pixel, source_luma);
+        return qchat_glitch_burst(sampler, uv, texel, mode, pixel);
     }
 
     return vec4(clamp(animated, 0.0, 1.0), 1.0);

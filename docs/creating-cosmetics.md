@@ -77,15 +77,16 @@ Prefix и suffix используют сырой `advance-width`. Background р�
 | `U+E100–U+E1C5` | 22 старых background family по 9 glyph |
 | `U+E200–U+E207` | positive spaces `1…128` |
 | `U+E210–U+E217` | negative spaces `-1…-128` |
-| `U+E300` | единственный обычный Admin prefix |
+| `U+E300` | Admin prefix |
 | `U+E301…` и `U+E400…` | suffixes с сохранёнными legacy glyph |
-| `U+E700–U+E93F` | свободно; старые серверные LOOP-кадры удалены |
+| `U+E700–U+E703` | general-access prefixes (`ltn`, `mtn`, `htn`, `chad`), `PREFIX_EXTRA_BASE` |
+| `U+E704–U+E93F` | свободно; старые серверные LOOP-кадры удалены |
 | `U+E940–U+E987` | glyph восьми непрерывных client-shader backgrounds |
 
 Следующие свободные позиции при текущем состоянии:
 
 - background: выделяйте новый полный диапазон из 9 частей после проверки `glyph-map.md`;
-- prefix: новые обычные prefix не добавляются; эта категория зарезервирована для Admin;
+- prefix: `admin` occupies `U+E300`; new general-access prefixes continue the `PREFIX_EXTRA_BASE` (`U+E700`) block — next free is `U+E704`;
 - suffix: `U+E40F`.
 
 Списки `THEMES`, `PREFIX_NAMES` и `SUFFIX_NAMES` в generator определяют allocation по индексу. Новые элементы добавляйте **только в конец** соответствующего списка. Вставка в середину или перестановка существующих записей изменит их glyph и сломает уже развёрнутые конфиги/resource pack.
@@ -94,10 +95,15 @@ Prefix и suffix используют сырой `advance-width`. Background р�
 
 ## Новый prefix
 
-Категория prefix намеренно содержит только `admin`. Новые обычные модели создавайте как
-suffix: это предотвращает дублирование одной и той же косметики слева и справа. Не меняйте
-ID/кодпоинт Admin и не добавляйте бывшие `crown`, `pentagram`, `star`, `eye`, `glitch` и
-другие перенесённые элементы обратно в `prefixes.yml`.
+Prefix больше не зарезервирован только под `admin`: `ltn`/`mtn`/`htn`/`chad` — обычные
+general-access модели в стиле `admin` (белый фон, чёрные буквы), выданные ролям
+`default`/`vip`/`premium`/`admin` через `unlocks.prefixes`. Не меняйте ID/кодпоинт `admin`
+и не добавляйте бывшие `crown`, `pentagram`, `star`, `eye`, `glitch` и другие перенесённые
+элементы обратно в `prefixes.yml` — они остаются suffix. Новую модель добавляйте в конец
+`PREFIX_NAMES`, glyph — в `PREFIX_GLYPHS` из блока `PREFIX_EXTRA_BASE` (`U+E700`), maker — в
+диспетчер `make_prefix`. Для бейджа в стиле `admin`/`ltn` используйте `make_prefix_badge(text,
+outline, base, light, dark, accent, text_color)`: он повторяет геометрию `make_admin` и сам
+считает ширину канвы по `text_pixel_width(text) + 7`.
 
 ## Новый suffix
 
@@ -337,7 +343,7 @@ Generator перезаписывает известные PNG, font JSON, `resou
 Успешный текущий результат сообщает:
 
 ```text
-Generated 30 backgrounds (270 PNGs), 1 prefixes, 19 suffixes, ... legacy frame assets, 8 continuous shader backgrounds, four fonts, and an 8x preview.
+Generated 30 backgrounds (270 PNGs), 5 prefixes, 19 suffixes, ... legacy frame assets, 8 continuous shader backgrounds, four fonts, and an 8x preview.
 ```
 
 После добавления cosmetic числа увеличатся.

@@ -76,6 +76,10 @@ permissions:
     default: false
     children:
       qchat.prefix.admin: true
+      qchat.prefix.ltn: true
+      qchat.prefix.mtn: true
+      qchat.prefix.htn: true
+      qchat.prefix.chad: true
   qchat.suffix.*:
     default: false
     children:
@@ -129,6 +133,10 @@ permissions:
   qchat.background.toxic_bubbles: { default: false }
   qchat.background.neon_scan: { default: false }
   qchat.prefix.admin: { default: false }
+  qchat.prefix.ltn: { default: false }
+  qchat.prefix.mtn: { default: false }
+  qchat.prefix.htn: { default: false }
+  qchat.prefix.chad: { default: false }
   qchat.suffix.heart: { default: false }
   qchat.suffix.flame: { default: false }
   qchat.suffix.spark: { default: false }

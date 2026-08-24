@@ -44,7 +44,7 @@ final class GuiItemFactory {
             lore.add(muted("Игрок: " + targetName));
             lore.add(Component.empty());
         }
-        lore.add(muted("Админ-префикс: " + selectedDisplayName(view, CosmeticType.PREFIX)));
+        lore.add(muted("Префикс: " + selectedDisplayName(view, CosmeticType.PREFIX)));
         lore.add(muted("Фон: " + selectedDisplayName(view, CosmeticType.BACKGROUND)));
         lore.add(muted("Суффикс: " + selectedDisplayName(view, CosmeticType.SUFFIX)));
         lore.add(muted("GPU-анимации: всегда включены"));
@@ -114,7 +114,7 @@ final class GuiItemFactory {
 
     static String categoryName(CosmeticType type) {
         return switch (type) {
-            case PREFIX -> "Админ-префикс";
+            case PREFIX -> "Префикс";
             case BACKGROUND -> "Фоны";
             case SUFFIX -> "Суффиксы";
         };

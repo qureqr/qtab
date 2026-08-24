@@ -131,12 +131,42 @@ class ContinuousShaderAnimationTest {
         assertTrue(shader.contains("qchat_cycle_distance"));
         assertTrue(shader.contains("qchat_torus_delta"));
         for (String function : EFFECT_FUNCTIONS) {
-            assertTrue(shader.contains("vec3 " + function + "(vec2 pixel)"), function);
+            assertTrue(shader.contains("vec3 " + function + "("), function);
             assertEquals(2, occurrences(shader, function + "("),
                     function + " must have one definition and one call");
         }
         assertFalse(shader.contains("qchat_shape_shade"),
                 "Local piece luma must not leak seams into continuous fields");
+
+        // Aqua/Lava/Void/Ice/Neon preserve the authored pixel-art texel as their
+        // dominant color, blending a traveling effect on top through a mask instead
+        // of replacing the artwork with a purely procedural gradient (regression guard
+        // for the bug where in-game rendering diverged from the resource-pack preview).
+        // Rainbow/Slime/Toxic were deliberately kept fully procedural: their authored
+        // idle texture already bakes a fixed rainbow/blob/ring layout at a fixed
+        // position, so a second, independently-traveling BASE+EFFECT overlay produced
+        // two mismatched patterns fighting each other and looked worse in-game.
+        List<String> maskedEffects = List.of(
+                "qchat_aqua_float", "qchat_lava_flow",
+                "qchat_void_drift", "qchat_ice_shimmer", "qchat_neon_scan"
+        );
+        for (String function : maskedEffects) {
+            assertTrue(shader.contains("vec3 " + function + "(vec2 pixel, out float mask)"),
+                    function + " must expose its traveling effect as a mask, not the final color");
+        }
+        for (String function : List.of("qchat_rainbow_flow", "qchat_slime_flow", "qchat_toxic_bubbles")) {
+            assertTrue(shader.contains("vec3 " + function + "(vec2 pixel)"),
+                    function + " is deliberately fully procedural, not BASE+EFFECT");
+        }
+        assertTrue(shader.contains("vec3 base = texel.rgb;"),
+                "qchat_animate_text must start the masked continuous effects from the real sampled pixel");
+        for (String function : maskedEffects) {
+            int call = shader.indexOf(function + "(pixel, mask)");
+            assertTrue(call >= 0, function + " must be called with the shared mask out-parameter");
+            int mixAfter = shader.indexOf("mix(base, effect, clamp(mask, 0.0, 1.0))", call);
+            assertTrue(mixAfter >= 0 && mixAfter < call + 400,
+                    function + " must blend its effect onto base right after computing the mask");
+        }
         CONTINUOUS_PERIODS.forEach((constant, expected) -> {
             double actual = shaderConstant(shader, constant);
             assertEquals(expected, actual, 0.0, constant);
@@ -179,7 +209,7 @@ class ContinuousShaderAnimationTest {
         assertTrue(shader.contains("// Red: one torn band"));
         assertTrue(shader.contains("// Blue: narrow scanline desynchronization"));
         assertTrue(shader.contains("// Purple: the softest variant"));
-        assertTrue(shader.contains("// Generic: restrained cyan/magenta RGB separation"));
+        assertTrue(shader.contains("// Generic: restrained RGB channel separation"));
 
         SEMANTIC_EFFECT_IDS.forEach((constant, expected) ->
                 assertEquals(expected, shaderIntConstant(shader, constant), constant));
@@ -196,7 +226,11 @@ class ContinuousShaderAnimationTest {
         assertTrue(shader.contains("bool suffix = qchat_is_glitch_suffix(texel)"));
         assertTrue(shader.contains("if (qchat_animation_mode(sample_left) == mode)"));
         assertTrue(shader.contains("if (qchat_animation_mode(sample_right) == mode)"));
-        assertTrue(shader.contains("float base_luma = suffix ? source_luma : 0.58"));
+        assertTrue(shader.contains("vec3 base = texel.rgb;"),
+                "Idle and active glitch fragments must both start from the real sampled pixel, not an "
+                        + "invented procedural color, or the authored pixel-art detail is discarded");
+        assertTrue(shader.indexOf("vec3 base = texel.rgb;") < shader.indexOf("if (activity <= 0.0)"),
+                "The real texel must back the idle return value");
         int suffixGuard = shader.indexOf("if (suffix) {");
         int neighborSample = shader.indexOf("vec4 sample_left = texture");
         assertTrue(suffixGuard >= 0 && suffixGuard < neighborSample,

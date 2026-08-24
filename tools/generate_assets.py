@@ -39,6 +39,7 @@ BACKGROUND_BASE = 0xE100
 POSITIVE_SPACE_BASE = 0xE200
 NEGATIVE_SPACE_BASE = 0xE210
 PREFIX_BASE = 0xE300
+PREFIX_EXTRA_BASE = 0xE700
 SUFFIX_BASE = 0xE400
 ANIMATED_PREFIX_BASE = 0xE500
 ANIMATED_SUFFIX_BASE = 0xE520
@@ -156,7 +157,7 @@ if set(GLITCH_SUFFIX_NAMES) != set(SUFFIX_SHADER_EFFECTS):
     raise AssertionError("Every glitch suffix needs one explicit shader effect")
 
 
-PREFIX_NAMES = ("admin",)
+PREFIX_NAMES = ("admin", "ltn", "mtn", "htn", "chad")
 
 SUFFIX_NAMES = (
     "heart", "flame", "spark", "star", "diamond", "cross", "glitch",
@@ -164,7 +165,16 @@ SUFFIX_NAMES = (
     "lightning", "pixel_wing", "crown", "pentagram", "wing", "skull",
 )
 
-PREFIX_GLYPHS = {"admin": PREFIX_BASE}
+PREFIX_GLYPHS = {
+    "admin": PREFIX_BASE,
+    # E301-E306 in the historical prefix range are claimed by migrated suffix
+    # glyphs (crown/pentagram/wing/skull), so new general-access prefixes use
+    # the free E700 block instead of extending PREFIX_BASE.
+    "ltn": PREFIX_EXTRA_BASE,
+    "mtn": PREFIX_EXTRA_BASE + 1,
+    "htn": PREFIX_EXTRA_BASE + 2,
+    "chad": PREFIX_EXTRA_BASE + 3,
+}
 SUFFIX_GLYPHS = {
     **{name: SUFFIX_BASE + index for index, name in enumerate(SUFFIX_NAMES[:15])},
     # Preserve the original prefix glyphs for migrated cosmetics.
@@ -193,10 +203,27 @@ def shade_rows(theme: Theme) -> tuple[tuple[int, int, int, int], ...]:
     )
 
 
+GLITCH_NOISE_SALTS = {"glitch_red": 101, "glitch_blue": 102, "glitch_purple": 103}
+GLITCH_SUFFIX_NOISE_SALTS = {"rgb": 201, "red": 202, "blue": 203, "purple": 204}
+
+
+def qchat_static_bucket(x: int, y: int, salt: int, buckets: int) -> int:
+    """Deterministic pseudo-random bucket, stable across OS/interpreter/run.
+
+    A pure integer hash (no `random` module) keeps generator output
+    byte-identical on every rerun while still looking like TV-static noise.
+    """
+    h = (x * 374761393 + y * 668265263 + salt * 2246822519) & 0xFFFFFFFF
+    h = (h ^ (h >> 13)) * 1274126177 & 0xFFFFFFFF
+    h ^= h >> 16
+    return h % buckets
+
+
 def decorate_background(img: Image.Image, theme: Theme) -> None:
     """Add low-contrast, tile-safe detail without opening alpha holes."""
     width = img.width
     px = img.load()
+    outline = color(theme.outline)
     accent = color(theme.accent)
     highlight = color(theme.highlight)
     shadow = color(theme.shadow)
@@ -275,27 +302,20 @@ def decorate_background(img: Image.Image, theme: Theme) -> None:
                 px[x, 6] = highlight
             if x % 8 == 7:
                 px[x, 2] = shadow
-        elif pattern == "glitch_red":
-            if x % 8 in (0, 1, 5):
-                px[x, 2] = accent
-            if x % 8 in (3, 4):
-                px[x, 6] = highlight
-            if x % 8 == 6:
-                px[x, 4] = shadow
-        elif pattern == "glitch_blue":
-            if x % 8 in (2, 3, 7):
-                px[x, 2] = accent
-            if x % 8 in (0, 5):
-                px[x, 7] = highlight
-            if x % 8 == 4:
-                px[x, 4] = shadow
-        elif pattern == "glitch_purple":
-            if x % 8 in (1, 4, 5):
-                px[x, 3] = accent
-            if x % 8 in (2, 6):
-                px[x, 7] = highlight
-            if x % 8 == 0:
-                px[x, 5] = shadow
+        elif pattern in ("glitch_red", "glitch_blue", "glitch_purple"):
+            salt = GLITCH_NOISE_SALTS[pattern]
+            for y in range(2, 8):
+                bucket = qchat_static_bucket(x, y, salt, 10)
+                if bucket < 3:
+                    continue  # let the base fill show through as dark cells
+                elif bucket < 5:
+                    px[x, y] = accent
+                elif bucket < 7:
+                    px[x, y] = highlight
+                elif bucket < 9:
+                    px[x, y] = shadow
+                else:
+                    px[x, y] = outline
         elif pattern == "metal":
             if x % 8 < 4:
                 px[x, 2] = accent
@@ -372,11 +392,24 @@ def make_background_piece(theme: Theme, piece: str) -> Image.Image:
 
 TINY_FONT = {
     "A": ("010", "101", "111", "101", "101"),
+    "C": ("011", "100", "100", "100", "011"),
     "D": ("110", "101", "101", "101", "110"),
+    "H": ("101", "101", "111", "101", "101"),
     "I": ("111", "010", "010", "010", "111"),
+    "L": ("100", "100", "100", "100", "111"),
     "M": ("10001", "11011", "10101", "10001", "10001"),
     "N": ("1001", "1101", "1011", "1001", "1001"),
+    "T": ("111", "010", "010", "010", "010"),
 }
+
+
+def text_pixel_width(text: str) -> int:
+    width = 0
+    for index, char in enumerate(text):
+        width += len(TINY_FONT[char][0])
+        if index != len(text) - 1:
+            width += 1
+    return width
 
 
 def draw_tiny_text(draw: ImageDraw.ImageDraw, xy: tuple[int, int], text: str, fill: tuple[int, int, int, int]) -> None:
@@ -412,6 +445,35 @@ def make_admin() -> Image.Image:
     draw.point((1, 2), fill=color("#ffb228"))
     draw.point((27, 7), fill=color("#ffb228"))
     draw_tiny_text(draw, (3, 2), "ADMIN", color("#fff2c7"))
+    return crop_horizontal(img)
+
+
+def make_prefix_badge(
+    text: str,
+    outline_hex: str,
+    base_hex: str,
+    light_hex: str,
+    dark_hex: str,
+    accent_hex: str,
+    text_hex: str,
+) -> Image.Image:
+    """General-access prefix badge, drawn with the same bevel geometry as `make_admin`."""
+    width = text_pixel_width(text) + 7
+    img = Image.new("RGBA", (width, 10), TRANSPARENT)
+    draw = ImageDraw.Draw(img)
+    outline, base, light, dark, accent, text_color = (
+        color(value) for value in (outline_hex, base_hex, light_hex, dark_hex, accent_hex, text_hex)
+    )
+    right = width - 1
+    draw.polygon(
+        ((1, 0), (right - 1, 0), (right, 1), (right, 8), (right - 1, 9), (1, 9), (0, 8), (0, 1)), fill=outline
+    )
+    draw.rectangle((1, 1, right - 1, 8), fill=base)
+    draw.line((2, 1, right - 2, 1), fill=light)
+    draw.line((2, 8, right - 2, 8), fill=dark)
+    draw.point((1, 2), fill=accent)
+    draw.point((right - 1, 7), fill=accent)
+    draw_tiny_text(draw, (3, 2), text, text_color)
     return crop_horizontal(img)
 
 
@@ -531,42 +593,28 @@ def make_flame(width: int = 10) -> Image.Image:
 
 
 def make_glitch(width: int = 15, variant: str = "rgb") -> Image.Image:
+    """A dense, deterministic static/corruption noise block, not a clean icon silhouette."""
     img = Image.new("RGBA", (width, 10), TRANSPARENT)
-    d = ImageDraw.Draw(img)
     palettes = {
         "rgb": ("#03070b", "#11deed", "#ed28dc", "#fafafa"),
         "red": ("#190307", "#ff213f", "#851020", "#ffd5d8"),
         "blue": ("#020c22", "#22bcff", "#1d4fdd", "#d8f7ff"),
         "purple": ("#10021c", "#d62fff", "#6414b9", "#f4c9ff"),
     }
-    o, a, b, hi = map(color, palettes[variant])
-    if variant == "rgb":
-        d.rectangle((2, 1, 11, 2), fill=o)
-        d.rectangle((0, 3, 9, 4), fill=a)
-        d.rectangle((5, 5, 14, 6), fill=b)
-        d.rectangle((2, 7, 11, 8), fill=o)
-        d.rectangle((4, 2, 8, 7), fill=o)
-        d.line((5, 3, 10, 3), fill=hi)
-    elif variant == "red":
-        d.rectangle((0, 1, 8, 2), fill=a)
-        d.rectangle((4, 3, 13, 4), fill=o)
-        d.rectangle((2, 5, 10, 6), fill=b)
-        d.rectangle((6, 7, 14, 8), fill=a)
-        d.point((11, 5), fill=hi)
-    elif variant == "blue":
-        d.rectangle((3, 0, 12, 1), fill=b)
-        d.rectangle((0, 2, 8, 3), fill=a)
-        d.rectangle((5, 4, 14, 5), fill=o)
-        d.rectangle((1, 6, 11, 7), fill=a)
-        d.rectangle((4, 8, 13, 9), fill=b)
-        d.line((6, 4, 9, 4), fill=hi)
-    else:
-        d.rectangle((1, 1, 11, 2), fill=b)
-        d.rectangle((4, 3, 14, 4), fill=a)
-        d.rectangle((0, 5, 8, 6), fill=o)
-        d.rectangle((3, 7, 12, 8), fill=a)
-        d.point((13, 6), fill=hi)
-        d.point((1, 8), fill=hi)
+    dark, primary, secondary, hi = map(color, palettes[variant])
+    salt = GLITCH_SUFFIX_NOISE_SALTS[variant]
+    px = img.load()
+    for y in range(10):
+        for x in range(width):
+            bucket = qchat_static_bucket(x, y, salt, 10)
+            if bucket < 4:
+                px[x, y] = dark
+            elif bucket < 6:
+                px[x, y] = secondary
+            elif bucket < 8:
+                px[x, y] = primary
+            else:
+                px[x, y] = hi
     return crop_horizontal(img)
 
 
@@ -642,8 +690,14 @@ def make_pixel_wing(width: int = 13) -> Image.Image:
 
 
 def make_prefix(name: str) -> Image.Image:
+    # White background / black letters, matching the "white" background theme's bevel palette.
+    white_badge = ("#343943", "#e8edf2", "#ffffff", "#aab2bd", "#cbd4df", "#151a21")
     makers = {
         "admin": make_admin,
+        "ltn": lambda: make_prefix_badge("LTN", *white_badge),
+        "mtn": lambda: make_prefix_badge("MTN", *white_badge),
+        "htn": lambda: make_prefix_badge("HTN", *white_badge),
+        "chad": lambda: make_prefix_badge("CHAD", *white_badge),
         "crown": make_crown,
         "pentagram": make_pentagram,
         "star": make_star,
@@ -1464,7 +1518,7 @@ def validate(
     animated_suffixes: dict[tuple[str, str], Image.Image],
     animated_backgrounds: dict[tuple[str, str, str], Image.Image],
 ) -> None:
-    if len(THEMES) != 30 or PREFIX_NAMES != ("admin",) or len(SUFFIX_NAMES) != 19:
+    if len(THEMES) < 30 or len(PREFIX_NAMES) < 5 or len(SUFFIX_NAMES) < 19:
         raise AssertionError("Minimum cosmetic counts were not met")
 
     allocations: list[int] = []
