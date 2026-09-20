@@ -1,4 +1,5 @@
-# Основная конфигурация QChat для Paper 1.21.11
+# Основная конфигурация QChat для Paper 1.20.6–1.21.11
+config-version: 1
 update-period-ticks: 20
 
 rendering:
@@ -23,7 +24,7 @@ chat:
   global:
     enabled: true
     trigger: "!"
-    marker: "<gold>[G]</gold>"
+    marker: "<aqua>[G]</aqua>"
   separator: "<gray> » </gray>"
   message-color: "#AAAAAA"
 
@@ -31,10 +32,11 @@ resource-pack:
   enabled: false
   # Если пак отправляет server.properties, укажите там такой же UUID в resource-pack-id.
   id: "6b3f10f2-4348-40c1-9f72-946668f7e7e1"
-  url: "http://195.58.152.222:8123/qtab.zip"
-  sha1: "d5f355a58aece47d8642130653224b35bc6a7ae1"
+  # Прямой HTTP(S)-адрес вашего ZIP и SHA-1 из build/*.sha1.
+  url: ""
+  sha1: ""
   required: true
-  prompt: "<yellow>Для правильного отображения TAB требуется ресурспак.</yellow>"
+  prompt: "<white>QChat</white><gray> — оформление имён и чата.</gray>"
 
 spaces:
   font: "qchat:spaces"

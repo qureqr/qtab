@@ -4,5 +4,7 @@ out/
 .idea/
 *.iml
 run/
-qtab.jar
-qtab.zip
+bin/
+backups/
+__pycache__/
+*.pyc

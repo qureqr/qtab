@@ -168,7 +168,7 @@ Glitch cosmetics remain visually stable for more than 90% of the time. The text 
 | Suffix | `glitch_blue` | `GLITCH_BLUE` | `22` | `237` |
 | Suffix | `glitch_purple` | `GLITCH_PURPLE` | `23` | `238` |
 
-The shader overrides `rendertype_text` and `rendertype_text_intensity` for Minecraft 1.21.11. Aqua Float keeps the vanilla `minecraft:default` nickname font and applies only a small vertex displacement to explicitly marked nickname characters.
+The pack overrides the four text shader programs; Gradle builds separate core interfaces for Minecraft 1.20.6 and 1.21.11, sharing the same animation includes. Aqua Float keeps the vanilla `minecraft:default` nickname font and applies only a small vertex displacement to explicitly marked nickname characters.
 
 ## Spaces
 

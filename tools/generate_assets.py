@@ -1485,7 +1485,7 @@ def write_glyph_map(
 
     lines.extend((
         "",
-        "The shader overrides `rendertype_text` and `rendertype_text_intensity` for Minecraft 1.21.11. Aqua Float keeps the vanilla `minecraft:default` nickname font and applies only a small vertex displacement to explicitly marked nickname characters.",
+        "The pack overrides the four text shader programs; Gradle builds separate core interfaces for Minecraft 1.20.6 and 1.21.11, sharing the same animation includes. Aqua Float keeps the vanilla `minecraft:default` nickname font and applies only a small vertex displacement to explicitly marked nickname characters.",
     ))
 
     lines.extend((

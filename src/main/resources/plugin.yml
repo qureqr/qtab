@@ -1,18 +1,15 @@
-name: TABUpgrade
+name: QChat
 version: '${version}'
-main: dev.tabupgrade.TabUpgradePlugin
+main: dev.qchat.QChatPlugin
 description: Пиксельная косметика имён в TAB и чате с поддержкой LuckPerms, NEZNAMY/TAB и EssentialsXChat
-api-version: '1.21.11'
-author: TABUpgrade
+api-version: '1.20.6'
+author: QChat
 softdepend: [LuckPerms, TAB, Essentials, EssentialsChat]
 
 commands:
   qchat:
     description: Открывает меню QChat или выполняет административные действия
     usage: /qchat [игрок|animations|reload|refresh|debug|debugstyle]
-  customtab:
-    description: Устаревший административный псевдоним команды QChat
-    usage: /customtab <reload|refresh|debug> [игрок]
 
 permissions:
   qchat.use:

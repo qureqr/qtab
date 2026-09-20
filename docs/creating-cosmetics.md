@@ -399,7 +399,7 @@ Unix-варианты используют `./gradlew` вместо `.\gradlew.b
 (Get-FileHash .\build\qchat-resource-pack.zip -Algorithm SHA1).Hash.ToLowerInvariant()
 ```
 
-Опубликуйте новый ZIP по прямому HTTP(S)-URL и замените старый SHA-1. Если pack отправляет сам плагин (`resource-pack.enabled: true`), меняйте deployed `plugins/TABUpgrade/config.yml`. Файл `src/main/resources/config.yml` — default, копируемый при установке; его изменение само по себе не заменяет уже существующий серверный config.
+Опубликуйте новый ZIP по прямому HTTP(S)-URL и замените старый SHA-1. Если pack отправляет сам плагин (`resource-pack.enabled: true`), меняйте deployed `plugins/QChat/config.yml`. Файл `src/main/resources/config.yml` — default, копируемый при установке; его изменение само по себе не заменяет уже существующий серверный config.
 
 Если `resource-pack.enabled: false`, pack должен отправляться через `server.properties`; тогда обновите там `resource-pack` и `resource-pack-sha1`. Не включайте одновременно два независимых отправителя pack.
 
@@ -427,3 +427,9 @@ Unix-варианты используют `./gradlew` вместо `.\gradlew.b
 - YAML использует тот же ID, glyph, font и размеры;
 - cosmetic разблокирован privilege или permission;
 - preview, build, tests, ZIP root и SHA-1 проверены.
+
+## Сборка для двух версий клиента
+
+Основные PNG, font JSON и общие эффекты находятся в `resource-pack/`. Его core shaders рассчитаны на Minecraft 1.21.11 (GLSL 330, pack format 75). Для Minecraft 1.20.6 используются core shaders и JSON программ из `resource-pack-1.20.6/` (GLSL 150, pack format 32); остальные файлы Gradle берёт из общего каталога. Генератор не заменяет этот слой совместимости.
+
+После изменения общего эффекта проверьте обе версии. `gradlew build` создаёт оба ZIP и SHA-1. Не копируйте современные uniform blocks в вариант 1.20.6. Дополнительная проверка синтаксиса и связки GLSL выполняется `tools/validate_shaders.py` с glslang и официальным client JAR соответствующей версии; проверка внешнего вида в Minecraft по-прежнему нужна.
